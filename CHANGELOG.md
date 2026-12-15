@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.5 — 2026-12-14
+
+- Integrate guest-address static MIPS dispatch, aligned PS1 RAM mirrors, scratchpad and fail-closed I/O callbacks.
+- Add reference 4/8-bit CLUT and direct texture sampling plus STP/modulation/blending/mask pixel math.
+- Add owned PS-X EXE to C99 benchmark, CLI entry points, native Makefile and full regression/native CI workflow.
+- Four new tests and 19 locally available prior tests passed; two ARM11 object builds passed.
+- Full checkout/CI results, actual SDK link, native GPU integration and console gameplay remain unverified.
+
+
 ## 0.4.4 — 2026-12-14
 
 - Add scoped MIPS-I RAM-aware lifting with aligned loads/stores, delayed load cancellation and resumable branches.
