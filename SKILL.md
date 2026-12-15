@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## Universal backend investigation (2026-12-14)
+
+Read `docs/UNIVERSAL_ROUTES.md`. Never restrict investigation to a curated title list. Use `inspect-legacy` for PS-X EXE, N64 and DOL, and existing ELF/PE and engine probes for other inputs. Treat all results as evidence of format only. For each plausible route, identify the exact ISA, ABI, platform services, graphics and audio semantics, memory budget, controls and test oracle. Prefer reusable native backends; a missing backend is a development task, not proof a game cannot be adapted. Compare game speed separately from displayed FPS and preserve saves, UI, timing and gameplay across optimization changes. Do not claim an unimplemented backend is supported.
+
 ## Resource and performance upgrade (2026-12-14)
 
 Read `docs/RESOURCE_PIPELINE.md` before designing a large-world runtime. Use `pack-resources` to build deterministic packs of privately converted assets, `verify-resource-pack` to validate integrity and `residency-budget` to compare scene and transition memory estimates against explicit target budgets. Integrate `runtime/core/pp_pack.c` only after defining resource ownership and buffer limits. Profile actual SD reads and CRC costs; the reader is synchronous, not a full streaming engine.
