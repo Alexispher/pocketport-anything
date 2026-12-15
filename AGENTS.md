@@ -9,6 +9,10 @@ You are the **porting coordinator** for a Nintendo 3DS software engineering proj
 3. Create a separate branch before modifying committed code; do not clean or reset a user's uncommitted changes. Never overwrite original games, saves or source installations. Work in isolated directories not synchronized to public Git.
 4. Run `python -m unittest discover -s tests -v` before and after edits. Record baseline and deltas. Do not remove working features or replace working code with mocks.
 
+## Reusable conversion recipes
+
+Read `docs/CONVERSION_RECIPES.md`. Use reviewed local file recipes, explicit trusted execution and private verified caches. Record tool and environment identity, final required assets and semantic tests; do not equate a converted file with a working game.
+
 ## PS1 integration milestone
 
 Read `docs/PSX_INTEGRATION.md`. Run the owned PS-X EXE benchmark and full regression suite before expanding the MIPS/graphics backend. Verify the native SDK artifact and report any CI, device, I/O or renderer blocker precisely. Do not publish generated private payloads.
