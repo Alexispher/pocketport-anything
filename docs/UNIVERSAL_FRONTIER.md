@@ -84,3 +84,7 @@ These bridges increase actual CPU and executable-format coverage without claimin
 ## PowerPC64 and RAM-aware translation
 
 `lift-ppc64` extends the existing integer decoder with full 64-bit GPR widths, sign-extended ADDI/ADDIS immediates and modulo-64 arithmetic. `lift-ppc-memory --bits 32|64` emits an isolated C99 function with caller-owned, bounded big-endian RAM and explicit guest base. It supports the previous integer operations plus non-update D-form LWZ, LBZ, LHZ, LHA, STW, STB, STH. Memory errors are explicit (-2 alignment/below base, -3 extent; -1 null pointer); earlier completed instructions are not rolled back. No LD/STD, indexed/update forms, flags, branch, exception, SPU, VMX, MMIO, OS, GPU or commercial compatibility is claimed. Separate runtime integration is required for Wii, GameCube, Wii U, Xbox 360 and PS3.
+
+## Xbox, Switch and PSP executable/container mapping
+
+The same image-map command now understands XBE section tables, NSO stored and decoded segment sizes, NRO segment extents and PBP member ranges. XBE entry encoding and kernel imports are not resolved; NSO compressed segments are mapped but cannot be extracted as code; NRO reports module-relative addresses; PBP members are not automatically treated as executable code. No signature verification, decryption, decompression or relocation. Sources: https://xboxdevwiki.net/Xbe ; https://switchbrew.org/wiki/NSO0 ; https://switchbrew.org/wiki/NRO ; https://playstationdev.wiki/ps3/PBP .

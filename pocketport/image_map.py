@@ -75,6 +75,62 @@ def _map(f,n):
             fl=struct.unpack_from("<I",v,36)[0]
             seg(name,off if fs else 0,fs,imagebase+va,max(ms,fs),"".join(c for bit,c in ((0x40000000,"r"),(0x80000000,"w"),(0x20000000,"x")) if fl&bit),bits)
         return result("PE",{0x14c:"x86",0x8664:"x86-64",0x1c0:"arm32",0x1c4:"thumb",0xaa64:"arm64"}.get(machine,"unknown"),imagebase+entry,"virtual-address-before-relocation")
+    if h[:4]==b"XBEH":
+        base,headers,image,hs=struct.unpack("<4I",read(0x104,16))
+        count,table=struct.unpack("<2I",read(0x11c,8))
+        table-=base
+        if not 0x178<=hs<=headers<=n or not 1<=count<=MAX_SEGMENTS or table<hs or table+56*count>headers:
+            raise ValueError("Invalid XBE section table")
+        for i in range(count):
+            fl,va,ms,off,fs=struct.unpack("<5I",read(table+i*56,20))
+            if fs and off<headers: raise ValueError("XBE section overlaps headers")
+            seg("section-"+str(i),off if fs else 0,fs,va,ms,"r"+("w" if fl&1 else "")+("x" if fl&4 else ""),32)
+        return result("XBE","x86",None,"virtual-address-before-relocation")
+    if h[:4]==b"NSO0":
+        h=read(0,0x100)
+        version,flags=struct.unpack_from("<I",h,4)[0],struct.unpack_from("<I",h,12)[0]
+        if version!=0: raise ValueError("Unsupported NSO version")
+        bss=struct.unpack_from("<I",h,0x3c)[0]
+        for i,(name,perm) in enumerate((("text","rx"),("rodata","r"),("data","rw"))):
+            off,va,ms=struct.unpack_from("<3I",h,0x10+i*16)
+            stored=struct.unpack_from("<I",h,0x60+i*4)[0]
+            compressed=bool(flags&(1<<i))
+            if stored and off<0x100 or stored>n or off>n-stored or (not compressed and stored!=ms):
+                raise ValueError("Invalid NSO segment storage")
+            if va+ms+(bss if i==2 else 0)>2**32:
+                raise ValueError("Invalid NSO memory extent")
+            if ms or stored or (i==2 and bss):
+                segments.append({"name":name,"offset":off,"file_bytes":stored,"address":va,
+                                 "memory_bytes":ms+(bss if i==2 else 0),"permissions":perm,
+                                 "compressed":compressed,"decoded_bytes":ms})
+        if not segments or segments[0]["name"]!="text" or not segments[0]["decoded_bytes"]:
+            raise ValueError("Missing NSO code")
+        return result("NSO","arm64",None,"module-relative-unrelocated")
+    if h[0x10:0x14]==b"NRO0":
+        h=read(0,0x80)
+        version,total,flags=struct.unpack_from("<3I",h,0x14)
+        if version or not 0x80<=total<=n: raise ValueError("Invalid NRO header")
+        bss=struct.unpack_from("<I",h,0x38)[0]
+        ranges=[]
+        for i,(name,perm) in enumerate((("text","rx"),("rodata","r"),("data","rw"))):
+            off,size=struct.unpack_from("<2I",h,0x20+i*8)
+            if off+size>total or any(size and a<off+size and off<b for a,b in ranges):
+                raise ValueError("Invalid NRO segment extent")
+            if size: ranges.append((off,off+size))
+            seg(name,off,size,off,size+(bss if i==2 else 0),perm,32)
+        if not segments or segments[0]["name"]!="text" or not segments[0]["file_bytes"]:
+            raise ValueError("Missing NRO code")
+        return result("NRO","arm64",None,"module-relative-unrelocated")
+    if h[:4]==b"\x00PBP":
+        h=read(0,40)
+        offsets=struct.unpack_from("<8I",h,8)
+        if offsets[0]<40 or offsets[-1]>n or list(offsets)!=sorted(offsets):
+            raise ValueError("Invalid PBP member offsets")
+        for name,off,end in zip(("PARAM.SFO","ICON0.PNG","ICON1.PMF","PIC0.PNG","PIC1.PNG","SND0.AT3","DATA.PSP","DATA.PSAR"),offsets,(*offsets[1:],n)):
+            if end>off:
+                segments.append({"name":name,"offset":off,"file_bytes":end-off,"address":None,
+                                 "memory_bytes":None,"permissions":"","container_member":True})
+        return result("PBP","unknown",None,"container-members-not-executable-map")
     if h[:4]==b"3DSX":
         hs,rs,ver,flags,code,ro,data,bss=struct.unpack("<HH6I",read(4,28))
         if hs<32 or rs<8 or rs%4 or data<bss or not code or hs+3*rs>n:
@@ -118,6 +174,7 @@ def extract_code(path, dest, segment, offset, count):
         found=[s for s in m["segments"] if s["name"]==segment and "x" in s["permissions"]]
         if len(found)!=1: raise ValueError("Expected one uniquely named executable segment")
         s=found[0]
+        if s.get("compressed"): raise ValueError("Compressed code must be decoded by a reviewed external tool first")
         if offset+count>s["file_bytes"]: raise ValueError("Code slice outside file-backed segment")
         payload=_read(f,s["offset"]+offset,count,n)
     with Path(dest).open("xb") as f: f.write(payload)

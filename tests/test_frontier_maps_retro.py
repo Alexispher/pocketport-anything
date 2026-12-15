@@ -83,3 +83,40 @@ int main(void) {
     def test_rejects(self):
         for isa,code in (("sm83",b"\x76"),("sm83",b"\x3e"),("sm83",b"\x7e"),("thumb",b"\x00\xe0"),("thumb",b"\x00")):
             with self.assertRaises(ValueError): emit_c(code,isa)
+
+class AdditionalContainerTests(unittest.TestCase):
+    def test_xbe(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"a.xbe"; q=Path(d)/"code"; h=bytearray(0x200)
+            h[:4]=b"XBEH"
+            struct.pack_into("<4I",h,0x104,0x10000,0x200,0x2000,0x178)
+            struct.pack_into("<2I",h,0x11c,1,0x10178)
+            struct.pack_into("<5I",h,0x178,4,0x11000,8,0x200,4)
+            p.write_bytes(h+b"CODE")
+            self.assertEqual(image_map(p)["architecture"],"x86")
+            extract_code(p,q,"section-0",0,4)
+            self.assertEqual(q.read_bytes(),b"CODE")
+    def test_nso(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"a.nso"; q=Path(d)/"code"; h=bytearray(0x100)
+            h[:4]=b"NSO0"
+            struct.pack_into("<3I",h,0x10,0x100,0,4)
+            struct.pack_into("<I",h,0x60,4)
+            p.write_bytes(h+b"CODE")
+            self.assertEqual(image_map(p)["segments"][0]["decoded_bytes"],4)
+            extract_code(p,q,"text",0,4)
+            struct.pack_into("<I",h,12,1)
+            p.write_bytes(h+b"CODE")
+            with self.assertRaises(ValueError): extract_code(p,q,"text",0,4)
+    def test_nro_and_pbp(self):
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/"a.nro"; h=bytearray(0x80)
+            h[0x10:0x14]=b"NRO0"
+            struct.pack_into("<I",h,0x18,0x84)
+            struct.pack_into("<2I",h,0x20,0,0x84)
+            p.write_bytes(h+b"CODE")
+            self.assertEqual(image_map(p)["format"],"NRO")
+            p=Path(d)/"a.pbp"
+            p.write_bytes(b"\x00PBP"+struct.pack("<9I",0x10000,*([40]*7),44)+b"CODE")
+            self.assertEqual(image_map(p)["segments"][0]["name"],"DATA.PSP")
+            with self.assertRaises(ValueError): extract_code(p,Path(d)/"code","DATA.PSP",0,4)

@@ -278,7 +278,7 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
-    im = commands.add_parser("image-map", help="Map bounded ELF, PE, DOL and 3DSX load segments")
+    im = commands.add_parser("image-map", help="Map bounded ELF, PE, DOL, 3DSX, XBE, NSO, NRO and PBP")
     im.add_argument("file")
     ex = commands.add_parser("extract-code", help="Extract an explicitly named file-backed code range")
     ex.add_argument("file")
