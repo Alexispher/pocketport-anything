@@ -1,5 +1,7 @@
 # Current release evidence — v0.5.0 Universal Frontier
 
+Follow-up PR #17 (implementation revision `5cfc12ef6e0b006ea72559ae7e3b1b3e7bd1a4b9`): [CI run 49618594867](https://github.com/Alexispher/pocketport-anything/actions/runs/49618594867) passed 224/224 host tests and native fixture build. Emulator and hardware gameplay remain unverified. The port precedents manual records external reports, not PPA observations.
+
 Tested implementation revision: `abaef2b0763a9a07aa318e1e2e5a7adc7ecb2555`, merged in PR #16 as `954a62407f0e706b6bd2fb2cb1e57aa9ab7c08e6`. Subsequent release metadata changes are not the tested implementation hash.
 
 | Evidence | Result |

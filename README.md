@@ -48,6 +48,14 @@ python -m pocketport rage-inventory /private/rage-export
 python -m pocketport mesh-obj /private/mesh.obj --out /private/mesh.ppmg
 ```
 
+### Make a port possible — REA + PPA
+
+**Reverse engineering is the beginning. Native adaptation is the goal.** PPA is designed to complement [REA](https://github.com/morluto/rea) for developers building Nintendo 3DS ports, independent runtime reconstructions and demakes: investigate the original, recover testable behavior, select a lighter source edition where appropriate, adapt CPU/API/asset dependencies, build a playable slice and validate it.
+
+Read the new **[How to make a port possible](docs/MAKE_A_PORT_POSSIBLE.md)** manual and [machine-readable third-party precedents](knowledge/port_precedents.json). It includes Dark Souls, Hollow Knight, GTA, RE4, Halo, Dreamcast examples, an edition-first routing procedure, hardware budgets, and fidelity levels N0–N5. Third-party reports are research leads, not PPA test results. Streaming is a separate fallback, never a native port.
+
+The integrated agent workflow has also been merged (PR #17): **224/224 host regression tests passed**, with successful native fixture compilation in [CI run 49618594867](https://github.com/Alexispher/pocketport-anything/actions/runs/49618594867). Physical device and emulator gameplay remain unverified.
+
 ### Integrated agent workflow
 
 ```sh

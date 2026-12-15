@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-15",
+  "provenance": "Maintainer-supplied external research survey; not independently reproduced or re-audited in this update",
+  "scope": "Research leads only; no PPA compatibility claim or license conclusion",
+  "cases": [
+    {
+      "game": "Dark Souls Remastered",
+      "target": "Old 3DS",
+      "reported_method": "Native runtime, custom Citro3D/PICA200 renderer, local-copy converter",
+      "reported_status": "Reported proof of concept; low FPS, heavily reduced textures",
+      "source": "https://frvr.com/blog/news/dark-souls-comes-to-3ds-in-new-homebrew-port-and-it-looks-as-scruffy-as-youd-expect/",
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "Hollow Knight",
+      "target": "3DS; HD reported for New 3DS only",
+      "reported_method": "Custom engine; reportedly 480 scenes converted from user-owned data",
+      "reported_status": "Reported complete map coverage; fixes ongoing",
+      "source": "https://github.com/silviognotti/HK3DS/wiki",
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "GTA III / Vice City / Liberty City Stories",
+      "target": "New 3DS",
+      "reported_method": "re3/reVC reverse-engineering base; converted PS2 data for LCS",
+      "reported_status": "Reported playable with FPS drops",
+      "source": "https://github.com/Epic0522/REGTA-3DSPort-Complete/wiki",
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "GTA IV",
+      "target": "Switch",
+      "reported_method": "Static recompilation of Xbox 360 edition",
+      "reported_status": "Reported private test build",
+      "source": "https://github.com/kabba536/Grand-Theft-Auto-IV-Native-Port-Nintendo-Switch/wiki",
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "GTA V",
+      "target": "Modified Switch",
+      "reported_method": "Reported PC-engine adaptation with reduced settings",
+      "reported_status": "Reported approximately 30 FPS on modified/overclocked Switch; not 3DS evidence",
+      "source": "https://www.tomshardware.com/video-games/nintendo/you-can-now-play-gta-v-natively-on-a-nintendo-switch-thanks-to-unofficial-homebrew-port-game-runs-at-30-fps-but-requires-a-jailbroken-overclocked-switch",
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "Remote game streaming",
+      "target": "New 3DS",
+      "reported_method": "Kasumi client / GeForce NOW",
+      "reported_status": "Reported working for supported remote games; not arbitrary-title or native execution",
+      "source": "https://www.hardwareluxx.de/index.php/news/software/spiele/70477-cloudgaming-auf-altem-handheld-geforce-now-auf-dem-new-nintendo-3ds.html",
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "Resident Evil 4",
+      "target": "3DS",
+      "reported_method": "Lighter Zeebo edition",
+      "reported_status": "Reported very low FPS on Old 3DS",
+      "source": "https://gbatemp.net/posts/10908685/",
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "Halo: Combat Evolved",
+      "target": "New 3DS",
+      "reported_method": "Original Xbox decompilation/reconstruction route",
+      "reported_status": "Reported 20–30 FPS; incomplete",
+      "source": "https://frvr.com/blog/news/halo-combat-evolved-is-coming-to-nintendo-3ds-and-im-blinded-by-its-majesty/",
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "World of Warcraft (classic)",
+      "target": "Dreamcast",
+      "reported_method": "Custom port",
+      "reported_status": "Reported playable",
+      "source": "https://frvr.com/blog/news/world-of-warcraft-is-now-fully-playable-on-sega-dreamcast-as-console-players-everywhere-wait-for-an-official-port/",
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "Morrowind",
+      "target": "Dreamcast",
+      "reported_method": "Custom port",
+      "reported_status": "Reported in progress; separate direct source needed",
+      "source": null,
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    },
+    {
+      "game": "Silksong",
+      "target": "3DS",
+      "reported_method": "No route identified in supplied survey",
+      "reported_status": "No port identified in that survey; not an exhaustive absence claim",
+      "source": null,
+      "ppa_gameplay_verified": false,
+      "license_reviewed": false
+    }
+  ],
+  "additional_repository_leads": {
+    "source": "https://trendshift.io/repositories/374071",
+    "games": [
+      "Silent Hill 2",
+      "Morrowind",
+      "Persona 3 Portable",
+      "Stardew Valley",
+      "The Legend of Zelda: A Link to the Past",
+      "The Legend of Zelda: The Minish Cap",
+      "The Legend of Zelda: Ocarina of Time",
+      "Mario Kart 64"
+    ]
+  },
+  "references": {
+    "sdl": "https://wiki.libsdl.org/SDL3/README-n3ds/raw",
+    "rea": "https://github.com/morluto/rea"
+  },
+  "fidelity_levels": {
+    "N0": "No validated route yet",
+    "N1": "Remote streaming; not native",
+    "N2": "Native playable vertical slice",
+    "N3": "Native playable with heavy cuts",
+    "N4": "Complete with cuts",
+    "N5": "Faithful and stable within tested scope"
+  }
+}

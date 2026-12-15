@@ -9,6 +9,8 @@
 - Verified 220/220 host tests and nine fixture checks; native devkitARM builds succeeded in CI run 49617076590. Skyrim workflow 49617094868 succeeded separately.
 - Emulator and physical hardware execution, commercial gameplay and full system backends remain unverified.
 - Merge PR #16; synchronize README, Python package metadata and MCP server version.
+- Merge PR #17: integrated investigation, persistent attempt journal, proof readiness gate and six read-only MCP tools; 224/224 host tests and native build passed (49618594867).
+- Add the REA + PPA port/demake engineering manual and machine-readable externally reported port precedents. No new game compatibility or automatic router is claimed.
 
 ## 0.4.6 — 2026-12-14
 

@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## Route to a playable port or demake — REA + PPA
+
+Read `docs/MAKE_A_PORT_POSSIBLE.md` and `knowledge/port_precedents.json` before choosing a route for a difficult title. Compare exact authorized editions, review and pin external source/decomp/recomp candidates, select the lightest suitable source with explicit fidelity tradeoffs, and use REA only with verified provider/architecture and lawful inputs. REA-assisted recovered behavior feeds PPA's native adaptation, resource conversion, measured hardware budgets, build and test workflow. For demakes define preserved mechanics and intentional cuts explicitly; keep independent runtime, native port and streaming labels distinct. Report N0 (no validated route), N1 (demonstrated streaming, not native), or N2–N5 native fidelity with actual evidence, plus the next executable experiment. Never equate third-party reports, compiled fixtures or evidence packets with observed gameplay. Treat the router and streaming-client backlog as future work, not implemented functionality.
+
 ## Resumable conversion recipes (2026-12-14)
 
 Read `docs/CONVERSION_RECIPES.md`. Use `run-recipe` to execute reviewed, explicitly authorized local converters or adapters, with declared file inputs and outputs and content-addressed cache stages. Inspect licenses and pin tool/dependency versions. Do not execute untrusted recipes or upload commercial assets or generated proprietary code. Reuse suitable source/decompilation, external ISA-specific lifters, and engine-specific extraction tools instead of reinventing every component. Verify file contracts, reference behavior, native build and device execution separately.
