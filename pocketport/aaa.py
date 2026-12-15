@@ -33,7 +33,7 @@ def inspect_executable(path: Path) -> dict:
         return {**base, "format": "ELF", "bits": bits, "endianness": order,
                 "machine_id": machine, "entry_address": entry,
                 "architecture": {3: "x86", 8: "MIPS", 40: "ARM32",
-                                 62: "x86-64", 183: "ARM64"}.get(machine, "unknown")}
+                                 20: "PowerPC32", 21: "PowerPC64", 62: "x86-64", 183: "ARM64"}.get(machine, "unknown")}
     if data.startswith(b"MZ"):
         if len(data) < 0x40:
             raise ValueError("Truncated DOS header")
@@ -101,7 +101,7 @@ def detect_engine(directory: Path, *, max_files: int = MAX_FILES) -> dict:
     img = any(p.endswith(".img") and h[:4] in (b"VER2", b"VER3") for p, h in seen)
     if rw and img:
         add("RenderWare-era GTA candidate", ["TXD chunk signature", "IMG archive signature"])
-    if any(h[:4] in (b"RPF7", b"RPF8") for _, h in seen):
+    if any(h[:4] in (b"RPF7", b"RPF8", b"7FPR", b"8FPR", b"RPF2", b"RPF3", b"2FPR", b"3FPR") for _, h in seen):
         add("RAGE family", ["RPF header signature"])
     if any(h.startswith(b"CR2W") for _, h in seen):
         add("REDengine asset family", ["CR2W asset header"])

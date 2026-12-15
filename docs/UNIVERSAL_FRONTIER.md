@@ -56,3 +56,15 @@ For GTA V, world complexity, graphics, resource streaming, CPU throughput and me
 ## Validation
 
 Run `python -m unittest discover -s tests -v` and the existing native CI. New tests exercise routing, headers, RPF bounds, inventory, OBJ round trip and generated C versus known PPC results, plus CLI dispatch. Record actual results before release. No test or physical device result is claimed by this document.
+
+## Cross-ISA executable fixture
+
+`lift-isa FILE --isa arm32|arm64|x86|x86-64 --out OUT` translates documented straight-line register operations into portable C99. A32: unconditional little-endian ADD/SUB/AND/EOR/ORR/MOV/MVN, unshifted register or rotated immediate, no S bit or PC. A64: ADD/SUB immediate without flags/SP, MOVZ/MOVK with W/X width semantics. x86/x64: MOV immediate, MOV register-register and NOT register, with supported REX decoding and 32-bit destination zero extension. No memory, branching, flags, ABI, Thumb, vector or exception support. The Python interpreter checks register results; it is not a full CPU oracle.
+
+The original five-ISA benchmark uses synthetic PPC32, ARM32, ARM64, x86 and x86-64 instruction streams. It generates C functions and compares known outputs on a host, then CI attempts real ARM11 packaging. The native 3DSX displays each result when actually run; compilation does not prove its on-device execution.
+
+    PYTHONPATH=. python examples/frontier-benchmark/generate.py /tmp/frontier.c
+    cc -std=c99 -Wall -Wextra -Werror /tmp/frontier.c examples/frontier-benchmark/main.c -o /tmp/frontier
+    /tmp/frontier
+
+The bridge is a starting point for architecture-specific expansion, not a full binary recompiler.

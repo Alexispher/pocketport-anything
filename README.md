@@ -23,13 +23,14 @@
 
 ## Universal Frontier — development branch (December 15, 2026)
 
-PocketPort remains a command-line, agent-oriented engineering framework, with the Nintendo 3DS as its primary native target. This branch introduces bidirectional platform research, bounded executable probes, an original PPC32 block translator and RAGE asset preparation. These are concrete tools, not a claim that AAA games or new destination SDK builds are already supported.
+PocketPort remains a command-line, agent-oriented engineering framework, with the Nintendo 3DS as its primary native target. This branch introduces bidirectional platform research, bounded executable probes, original PPC32, ARM32, ARM64, x86 and x86-64 block translators and RAGE asset preparation. These are concrete tools, not a claim that AAA games or new destination SDK builds are already supported.
 
     python -m pocketport frontier-platforms
     python -m pocketport frontier-route xbox360 new3ds
     python -m pocketport frontier-route new3ds pc --has-source
     python -m pocketport frontier-probe /private/game.bin
     python -m pocketport lift-ppc32 /private/block.bin --out /private/ppc.c
+    python -m pocketport lift-isa /private/block.bin --isa arm64 --out /private/arm.c
     python -m pocketport research "GTA IV"
     python -m pocketport research "GTA V"
     python -m pocketport rage-inventory /private/rage-export

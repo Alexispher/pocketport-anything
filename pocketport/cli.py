@@ -41,6 +41,7 @@ from .psx_pipeline import fixture as psx_fixture, prepare_psx
 from .recipes import run_recipe
 from .frontier import platform_matrix, route as frontier_route, probe as frontier_probe, rpf_header, rage_inventory, obj_to_ppmg
 from .ppc_block import lift_file as lift_ppc_file
+from .isa_blocks import lift_file as lift_isa_file, ISAS
 from subprocess import TimeoutExpired
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,6 +65,8 @@ def run(args: argparse.Namespace) -> dict:
         return rage_inventory(Path(args.directory), max_files=args.max_files)
     if args.cmd == "mesh-obj":
         return obj_to_ppmg(Path(args.file), Path(args.out))
+    if args.cmd == "lift-isa":
+        return lift_isa_file(Path(args.file), Path(args.out), args.isa)
     if args.cmd == "lift-ppc32":
         return lift_ppc_file(Path(args.file), Path(args.out))
     if args.cmd == "run-recipe":
@@ -277,6 +280,10 @@ def parser() -> argparse.ArgumentParser:
     obj = commands.add_parser("mesh-obj", help="Convert strict triangular OBJ to PPMG")
     obj.add_argument("file")
     obj.add_argument("--out", required=True)
+    isa = commands.add_parser("lift-isa", help="Translate a documented ARM32/ARM64/x86/x64 register subset to C99")
+    isa.add_argument("file")
+    isa.add_argument("--isa", choices=ISAS, required=True)
+    isa.add_argument("--out", required=True)
     ppc = commands.add_parser("lift-ppc32", help="Translate scoped big-endian PPC32 GPR block to C99")
     ppc.add_argument("file")
     ppc.add_argument("--out", required=True)
