@@ -29,6 +29,7 @@ from .source_audit import inspect_source_project
 from .port_assessment import assess_project, load_controls, control_coverage
 from .build_diagnostics import diagnose_file
 from .field_lab import analyze_frames, audit_field_manifest
+from .performance import diagnose as perf_diagnose, compare as perf_compare
 from .port_build import native_build, package_native
 from .screens import load_profile, assess_profile, write_header
 from .translation import parse, verify_host, write_c
@@ -111,6 +112,11 @@ def run(args: argparse.Namespace) -> dict:
         return analyze_residency(Path(args.manifest))
     if args.cmd == "doctor":
         return doctor()
+    if args.cmd == "perf-diagnose":
+        reserve={k:v for k,v in (("heap_free_kb",args.heap_reserve),("linear_free_kb",args.linear_reserve),("vram_free_kb",args.vram_reserve)) if v is not None}
+        return perf_diagnose(Path(args.csv),args.target_fps,reserve)
+    if args.cmd == "perf-compare":
+        return perf_compare(Path(args.before),Path(args.after),args.target_fps)
     if args.cmd == "profile-frames":
         return analyze_frames(Path(args.csv), target_fps=args.target_fps)
     if args.cmd == "field-audit":
@@ -375,6 +381,16 @@ def parser() -> argparse.ArgumentParser:
     verify_pack_cmd.add_argument("pack")
     residency = commands.add_parser("residency-budget", help="Analyze declared scene and transition memory budgets")
     residency.add_argument("manifest")
+    pd = commands.add_parser("perf-diagnose",help="Identify measured bottleneck candidates and next experiments")
+    pd.add_argument("csv")
+    pd.add_argument("--target-fps",type=int,choices=(20,30,60),default=30)
+    pd.add_argument("--heap-reserve",type=float)
+    pd.add_argument("--linear-reserve",type=float)
+    pd.add_argument("--vram-reserve",type=float)
+    pc = commands.add_parser("perf-compare",help="Compare matched-phase telemetry captures")
+    pc.add_argument("before")
+    pc.add_argument("after")
+    pc.add_argument("--target-fps",type=int,choices=(20,30,60),default=30)
     profile = commands.add_parser("profile-frames", help="Analyze measured per-frame CSV from an actual run (no capture performed)")
     profile.add_argument("csv")
     profile.add_argument("--target-fps", type=int, choices=(30, 60), default=30)

@@ -13,8 +13,11 @@ from .source_audit import inspect_source_project
 from .port_workflow import investigate, project_status, proof_gate
 from .frontier import platform_matrix, route
 from .image_map import image_map
+from .performance import diagnose as perf_diagnose, compare as perf_compare
 
 TOOLS = {
+    "perf_diagnose":{"path":{"type":"string"}},
+    "perf_compare":{"before":{"type":"string"},"after":{"type":"string"}},
     "platforms": {},
     "route": {"source": {"type":"string"}, "target": {"type":"string"}},
     "investigate": {"path":{"type":"string"}, "source":{"type":"string"}, "target":{"type":"string"}},
@@ -74,7 +77,11 @@ def handle(message: dict, workspace: Path) -> dict | None:
             raise ValueError("Unknown tool or invalid arguments")
         if set(args) != set(TOOLS[name]):
             raise ValueError("Expected exactly the declared input parameters")
-        if name == "platforms":
+        if name == "perf_diagnose":
+            data = perf_diagnose(safe_path(workspace,args["path"]))
+        elif name == "perf_compare":
+            data = perf_compare(safe_path(workspace,args["before"]),safe_path(workspace,args["after"]))
+        elif name == "platforms":
             data = platform_matrix()
         elif name == "route":
             data = route(args["source"],args["target"])
