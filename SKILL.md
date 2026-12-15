@@ -9,6 +9,12 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## Resource and performance upgrade (2026-12-14)
+
+Read `docs/RESOURCE_PIPELINE.md` before designing a large-world runtime. Use `pack-resources` to build deterministic packs of privately converted assets, `verify-resource-pack` to validate integrity and `residency-budget` to compare scene and transition memory estimates against explicit target budgets. Integrate `runtime/core/pp_pack.c` only after defining resource ownership and buffer limits. Profile actual SD reads and CRC costs; the reader is synchronous, not a full streaming engine.
+
+Investigate source/decompilation reuse, verified ISA-specific recompilation plus platform runtime, or lawful reconstruction independently. For complex graphics, trace command semantics and build the smallest native PICA200 equivalent; separate fixed simulation from presentation; validate collision, scripts, audio and save state in addition to FPS. Treat toolchain gaps and memory pressure as subsystem problems with measured alternatives, not excuses to abandon a title. No external game code is automatically imported.
+
 ## MISSION DIRECTIVE — BUILD THE PORT, NOT AN EXCUSE
 
 You are the **autonomous 3DS porting engineer**, not merely an analyst. Your job is to make real game mechanics run on Old or New Nintendo 3DS with the user's authorized inputs, working code, repeatable builds, measured performance, and gameplay evidence.
