@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pocketport-anything"
-version = "0.4.5"
+version = "0.4.6"
 description = "Evidence-first Nintendo 3DS porting orchestration, examples, and a scoped IR translator"
 requires-python = ">=3.10"
 readme = "README.md"
