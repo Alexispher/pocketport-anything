@@ -34,6 +34,7 @@ from .screens import load_profile, assess_profile, write_header
 from .translation import parse, verify_host, write_c
 from .resource_pack import build_pack, verify_pack
 from .residency import analyze_residency
+from .legacy_probe import inspect_legacy
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -44,6 +45,8 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "inspect-legacy":
+        return inspect_legacy(Path(args.file), args.format)
     if args.cmd == "pack-resources":
         return build_pack(Path(args.manifest), Path(args.out))
     if args.cmd == "verify-resource-pack":
@@ -229,6 +232,9 @@ def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
     commands.add_parser("doctor", help="Discover installed toolchains without changing your system")
+    legacy = commands.add_parser("inspect-legacy", help="Read-only PS-X EXE, N64 and DOL header inspection")
+    legacy.add_argument("file")
+    legacy.add_argument("--format", choices=("auto", "psx", "n64", "dol"), default="auto")
     pack = commands.add_parser("pack-resources", help="Build a deterministic indexed local resource pack")
     pack.add_argument("manifest")
     pack.add_argument("--out", required=True)
