@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## Resumable conversion recipes (2026-12-14)
+
+Read `docs/CONVERSION_RECIPES.md`. Use `run-recipe` to execute reviewed, explicitly authorized local converters or adapters, with declared file inputs and outputs and content-addressed cache stages. Inspect licenses and pin tool/dependency versions. Do not execute untrusted recipes or upload commercial assets or generated proprietary code. Reuse suitable source/decompilation, external ISA-specific lifters, and engine-specific extraction tools instead of reinventing every component. Verify file contracts, reference behavior, native build and device execution separately.
+
 ## PS1 end-to-end integration (2026-12-14)
 
 Read `docs/PSX_INTEGRATION.md` first for PS1 targets. Reproduce the owned `psx-fixture` → `inspect-legacy` → `prepare-psx` → C99 benchmark and native build before expanding the backend. Preserve exact guest addresses, branch and load delays, use the explicit RAM/scratchpad/MMIO bus, and reject missing devices. Use the reference texture/CLUT and pixel helpers as an oracle, not as a claim of PICA200 parity. Keep generated commercial payloads private. Verify full CI, actual SDK artifact, emulator and hardware separately.
