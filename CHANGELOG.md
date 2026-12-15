@@ -1,10 +1,12 @@
 # Changelog
 
-## Unreleased — Performance Engineering
+## 0.5.0 follow-up — Performance Engineering (2026-12-15)
 
 - Add external port bottleneck catalogue (15 game cases in the initial survey), stage-level telemetry triage, matched-phase comparison, explicit FSM C99 dispatch, adjacent draw-range merging and bounded prefetch planning; host tests included, actual game integration and hardware profiling pending.
 
 - Performance follow-up: exact static PPMG compaction, explicit texture payload budgeting, conservative AABB visibility and SNES research profile; add Mario Kart 64 and Zelda3 precedents. Device speedups are not measured.
+
+- PR #18 merged after 237/237 host tests, three helper checks and native 3DSX packaging succeeded ([CI](https://github.com/Alexispher/pocketport-anything/actions/runs/49625463648)).
 
 ## 0.5.0 — 2026-12-15 — Universal Frontier
 

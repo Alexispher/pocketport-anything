@@ -1,5 +1,9 @@
 # Current release evidence — v0.5.0 Universal Frontier
 
+Performance Engineering PR #18, tested revision `60bbda4b5d61775b4ff732e38c45c013c6c645c7`: **Verified:** 237/237 host regression tests passed, all three performance-helper fixture checks passed on the host, and devkitARM compiled and packaged the native performance fixture. [CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/49625463648) · [Download performance.3dsx artifact](https://github.com/Alexispher/pocketport-anything/actions/runs/49625463648/artifacts/16919657716). The artifact has not been executed on hardware or in an emulator; real per-game FPS gains remain unmeasured.
+
+Unzipped performance.3dsx SHA-256: `60e6c99775c2a5a8796bd401f52e7e21c78a292c577ed345de5326e40a4b6327`.
+
 External recompiler adapter revision `8c6457118f795b08f8c4527517887d1148342daa`: [CI run 49619889672](https://github.com/Alexispher/pocketport-anything/actions/runs/49619889672) host job passed all 227 tests, including three synthetic adapter contract tests. The separate Skyrim workflow succeeded, with one host test skipped and the optional real-game packaging job skipped. Native fixture job in 49619889672 was still running when this entry was recorded. Real upstream recompilation and device gameplay remain unverified.
 
 Follow-up PR #17 (implementation revision `5cfc12ef6e0b006ea72559ae7e3b1b3e7bd1a4b9`): [CI run 49618594867](https://github.com/Alexispher/pocketport-anything/actions/runs/49618594867) passed 224/224 host tests and native fixture build. Emulator and hardware gameplay remain unverified. The port precedents manual records external reports, not PPA observations.

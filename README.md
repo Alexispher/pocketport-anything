@@ -25,6 +25,8 @@
 
 Use PPA to diagnose and improve existing 3DS ports as well as create new ones. The new [performance engineering guide](docs/PERFORMANCE_ENGINEERING.md) surveys 17 third-party cases and source-adaptation precedents, with source links and concrete next experiments. New tools include measured bottleneck triage, matched-phase comparisons, explicit FSM-to-C99 dispatch, order-preserving adjacent draw merging and bounded required-first prefetch planning, exact static mesh compaction, texture payload budgets and conservative AABB visibility. SNES joins the platform research matrix (22 profiles). See the guide for scope. Real per-game speedups are not yet measured.
 
+**Verified:** 237/237 host regression tests passed, all three performance-helper fixture checks passed on the host, and devkitARM compiled and packaged the native performance fixture. [CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/49625463648) · [Download performance.3dsx artifact](https://github.com/Alexispher/pocketport-anything/actions/runs/49625463648/artifacts/16919657716). The artifact has not been executed on hardware or in an emulator; real per-game FPS gains remain unmeasured.
+
 ```sh
 pocketport perf-diagnose frames.csv --target-fps 30
 pocketport perf-compare before.csv after.csv
