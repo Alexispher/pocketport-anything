@@ -14,7 +14,7 @@ typedef struct {
 static inline uint32_t read_reg(PPMipsState *s, unsigned r) { return r ? s->r[r] : 0; }
 static inline void retire(PPMipsState *s, unsigned dest, uint32_t value,
                           unsigned load, uint32_t loaded) {
-    if (s->pending_reg && s->pending_reg != dest) s->r[s->pending_reg] = s->pending_value;
+    if (s->pending_reg && s->pending_reg != dest && s->pending_reg != load) s->r[s->pending_reg] = s->pending_value;
     if (dest) s->r[dest] = value;
     s->r[0] = 0; s->pending_reg = load; s->pending_value = loaded;
 }
