@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.2 — 2026-12-14
+
+- Add original C99 fixed-tick accounting with bounded work and retained simulation debt.
+- Add original C99 fixed-capacity pinned LRU resource cache with caller-owned storage.
+- Add native fixture and unittest wrapper; focused host checks passed, including a UBSan C run.
+- Document AAA field failure responses, runtime integration and validation gates.
+- Full repository regression, console build, actual game integration and device testing remain outstanding.
+
+
 ## 0.4.1 — 2026-12-14
 
 - Add bounded PS-X EXE, N64 byte-order and DOL header inspection with four passing synthetic host tests.
