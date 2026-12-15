@@ -21,6 +21,25 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## Universal Frontier — development branch (December 15, 2026)
+
+PocketPort remains a command-line, agent-oriented engineering framework, with the Nintendo 3DS as its primary native target. This branch introduces bidirectional platform research, bounded executable probes, original PPC32, ARM32, ARM64, x86 and x86-64 block translators and RAGE asset preparation. These are concrete tools, not a claim that AAA games or new destination SDK builds are already supported.
+
+    python -m pocketport frontier-platforms
+    python -m pocketport frontier-route xbox360 new3ds
+    python -m pocketport frontier-route new3ds pc --has-source
+    python -m pocketport frontier-probe /private/game.bin
+    python -m pocketport image-map /private/game.elf
+    python -m pocketport lift-retro /private/block.bin --isa sm83 --out /private/gb.c
+    python -m pocketport lift-ppc32 /private/block.bin --out /private/ppc.c
+    python -m pocketport lift-isa /private/block.bin --isa arm64 --out /private/arm.c
+    python -m pocketport research "GTA IV"
+    python -m pocketport research "GTA V"
+    python -m pocketport rage-inventory /private/rage-export
+    python -m pocketport mesh-obj /private/mesh.obj --out /private/mesh.ppmg
+
+See [Universal Frontier](docs/UNIVERSAL_FRONTIER.md) for exact capabilities, references, validation requirements and the GTA IV/V engineering tracks. Native targets beyond 3DS are research profiles, not implemented platform backends. Test status is pending for this branch; historical release evidence below is unchanged.
+
 ## 🚀 New Update — December 14, 2026 (v0.4.6)
 
 **Reusable external tool integration and resumable asset conversion.**

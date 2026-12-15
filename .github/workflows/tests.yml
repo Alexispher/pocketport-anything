@@ -54,6 +54,16 @@ jobs:
               assert (w.getnchannels(), w.getframerate(), w.getsampwidth(), w.getnframes()) == (1, 16000, 2, 1600)
           print("FFmpeg recipe CLI: PASS")
           PY
+      - name: Generate and run original multi-ISA fixture
+        run: |
+          PYTHONPATH=. python examples/frontier-benchmark/generate.py "$RUNNER_TEMP/frontier.c"
+          cc -std=c99 -Wall -Wextra -Werror "$RUNNER_TEMP/frontier.c" examples/frontier-benchmark/main.c -o "$RUNNER_TEMP/frontier"
+          "$RUNNER_TEMP/frontier"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frontier-generated-c
+          path: ${{ runner.temp }}/frontier.c
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: owned-psx-fixture-c
@@ -117,4 +127,20 @@ jobs:
         with:
           name: pocketport-psx-fixture-3dsx
           path: examples/psx-benchmark/benchmark.3dsx
+          if-no-files-found: error
+      - uses: actions/download-artifact@v4
+        with:
+          name: frontier-generated-c
+          path: examples/frontier-benchmark
+      - name: Build original multi-ISA native fixture
+        run: |
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          mv examples/frontier-benchmark/frontier.c examples/frontier-benchmark/generated.c
+          make -C examples/frontier-benchmark
+          test "$(head -c 4 examples/frontier-benchmark/frontier.3dsx)" = "3DSX"
+          sha256sum examples/frontier-benchmark/frontier.3dsx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketport-frontier-3dsx
+          path: examples/frontier-benchmark/frontier.3dsx
           if-no-files-found: error

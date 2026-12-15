@@ -88,12 +88,18 @@
         "GTA 5"
       ],
       "engine": "RAGE",
-      "recommended_strategy": "Feasibility and original demake/reconstruction",
+      "recommended_strategy": "Investigate exact PC/PS3/Xbox 360 build; private RAGE inventory and RPF7 bounds, export authorized static meshes via reviewed external tools, build streaming and original runtime vertical slices; separately investigate external static recompilation",
       "known_ports": [],
       "blockers": [
-        "No validated 3DS runtime"
+        "No authorized complete original engine source or validated 3DS runtime identified",
+        "RAGE script, physics, animation, graphics and streaming services require integration; asset conversion is not gameplay"
       ],
-      "sources": []
+      "sources": [
+        "https://github.com/dexyfex/CodeWalker",
+        "https://github.com/Two-Play/openRAGE",
+        "https://github.com/hedge-dev/XenonRecomp",
+        "https://github.com/sp00nznet/ps3recomp"
+      ]
     },
     {
       "game": "The Legend of Zelda: Breath of the Wild",
@@ -190,6 +196,25 @@
         "No verified 3DS runtime"
       ],
       "sources": []
+    },
+    {
+      "game": "Grand Theft Auto IV",
+      "aliases": [
+        "GTA IV",
+        "GTA 4"
+      ],
+      "engine": "RAGE",
+      "recommended_strategy": "Investigate independent Liberty engine reconstruction and lawful asset tools, portable native services and target budgets; use private original data",
+      "known_ports": [],
+      "blockers": [
+        "No verified 3DS port",
+        "Liberty target integration, full gameplay, license and resource requirements must be verified"
+      ],
+      "sources": [
+        "https://github.com/Funkapppeee/liberty",
+        "https://github.com/Two-Play/openRAGE",
+        "https://github.com/hedge-dev/XenonRecomp"
+      ]
     }
   ]
 }

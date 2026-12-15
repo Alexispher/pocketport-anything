@@ -39,6 +39,12 @@ from .mips_lift import lift_file
 from .mips_memory import lift_memory_file
 from .psx_pipeline import fixture as psx_fixture, prepare_psx
 from .recipes import run_recipe
+from .frontier import platform_matrix, route as frontier_route, probe as frontier_probe, rpf_header, rage_inventory, obj_to_ppmg
+from .ppc_block import lift_file as lift_ppc_file
+from .ppc_memory import lift_file as lift_ppc_memory
+from .isa_blocks import lift_file as lift_isa_file, ISAS
+from .image_map import image_map, extract_code
+from .retro_blocks import lift_file as lift_retro_file, ISAS as RETRO_ISAS
 from subprocess import TimeoutExpired
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,6 +56,32 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "image-map":
+        return image_map(Path(args.file))
+    if args.cmd == "extract-code":
+        return extract_code(Path(args.file), Path(args.out), args.segment, args.offset, args.count)
+    if args.cmd == "lift-retro":
+        return lift_retro_file(Path(args.file), Path(args.out), args.isa)
+    if args.cmd == "frontier-platforms":
+        return platform_matrix()
+    if args.cmd == "frontier-route":
+        return frontier_route(args.source, args.target, has_source=args.has_source)
+    if args.cmd == "frontier-probe":
+        return frontier_probe(Path(args.file))
+    if args.cmd == "rage-rpf":
+        return rpf_header(Path(args.file))
+    if args.cmd == "rage-inventory":
+        return rage_inventory(Path(args.directory), max_files=args.max_files)
+    if args.cmd == "mesh-obj":
+        return obj_to_ppmg(Path(args.file), Path(args.out))
+    if args.cmd == "lift-isa":
+        return lift_isa_file(Path(args.file), Path(args.out), args.isa)
+    if args.cmd == "lift-ppc64":
+        return lift_ppc_file(Path(args.file), Path(args.out), 64)
+    if args.cmd == "lift-ppc-memory":
+        return lift_ppc_memory(Path(args.file), Path(args.out), args.bits)
+    if args.cmd == "lift-ppc32":
+        return lift_ppc_file(Path(args.file), Path(args.out))
     if args.cmd == "run-recipe":
         return run_recipe(Path(args.manifest), Path(args.source), Path(args.cache), trusted=args.execute_trusted_tools)
     if args.cmd == "psx-fixture":
@@ -246,6 +278,47 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    im = commands.add_parser("image-map", help="Map bounded ELF, PE, DOL, 3DSX, XBE, NSO, NRO and PBP")
+    im.add_argument("file")
+    ex = commands.add_parser("extract-code", help="Extract an explicitly named file-backed code range")
+    ex.add_argument("file")
+    ex.add_argument("--segment", required=True)
+    ex.add_argument("--offset", type=lambda x:int(x,0), required=True)
+    ex.add_argument("--count", type=lambda x:int(x,0), required=True)
+    ex.add_argument("--out", required=True)
+    retro = commands.add_parser("lift-retro", help="Translate scoped SM83 or Thumb register/flag operations")
+    retro.add_argument("file")
+    retro.add_argument("--isa", choices=RETRO_ISAS, required=True)
+    retro.add_argument("--out", required=True)
+    commands.add_parser("frontier-platforms", help="Multi-platform research profiles")
+    fr = commands.add_parser("frontier-route", help="Plan a source-to-destination investigation")
+    fr.add_argument("source")
+    fr.add_argument("target")
+    fr.add_argument("--has-source", action="store_true")
+    fp = commands.add_parser("frontier-probe", help="Read-only multi-platform header probe")
+    fp.add_argument("file")
+    rpf = commands.add_parser("rage-rpf", help="Inspect RPF archive header, without extraction")
+    rpf.add_argument("file")
+    rage = commands.add_parser("rage-inventory", help="Inventory private RAGE assets and archive headers")
+    rage.add_argument("directory")
+    rage.add_argument("--max-files", type=int, default=10000)
+    obj = commands.add_parser("mesh-obj", help="Convert strict triangular OBJ to PPMG")
+    obj.add_argument("file")
+    obj.add_argument("--out", required=True)
+    isa = commands.add_parser("lift-isa", help="Translate a documented ARM32/ARM64/x86/x64 register subset to C99")
+    isa.add_argument("file")
+    isa.add_argument("--isa", choices=ISAS, required=True)
+    isa.add_argument("--out", required=True)
+    p64 = commands.add_parser("lift-ppc64", help="Translate scoped 64-bit PowerPC register operations")
+    p64.add_argument("file")
+    p64.add_argument("--out", required=True)
+    pm = commands.add_parser("lift-ppc-memory", help="Translate bounded PPC32/PPC64 scalar RAM operations")
+    pm.add_argument("file")
+    pm.add_argument("--bits", choices=(32,64), type=int, required=True)
+    pm.add_argument("--out", required=True)
+    ppc = commands.add_parser("lift-ppc32", help="Translate scoped big-endian PPC32 GPR block to C99")
+    ppc.add_argument("file")
+    ppc.add_argument("--out", required=True)
     commands.add_parser("doctor", help="Discover installed toolchains without changing your system")
     mips = commands.add_parser("lift-mips", help="Generate C99 for a bounded register-only MIPS-I block")
     mips.add_argument("file")

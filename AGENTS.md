@@ -172,3 +172,8 @@ Instrument the exact same native build. The Field Lab commands are `python -m po
 For online games, support legal protocols against authorized servers; never evade authentication, anti-cheat or server access controls. Keep original licensed game assets private and do not transplant unlicensed third-party source or falsely claim provenance.
 
 **Output for every substantial iteration:** changed source, regression tests, actual compile/test commands, artifact hashes when generated, source/game revision, measured frame distribution when available, unresolved blockers, and the next executable task. Preserve existing work and don't merge speculative changes into main without review.
+
+
+## Universal Frontier development track (2026-12-15)
+
+Read `docs/UNIVERSAL_FRONTIER.md`. Use `frontier-platforms`, `frontier-route` and `frontier-probe` for source and target investigation. Keep the native 3DS pipeline intact. Use `lift-ppc32` only for the documented scoped integer block; use `rage-inventory`, `rage-rpf` and `mesh-obj` for private authorized assets. Investigate external projects by license and exact revision, preserve provenance, and require actual SDK builds and gameplay evidence before advancing compatibility status. Never turn platform profiles or asset conversion into claims of working commercial games.
