@@ -9,6 +9,10 @@ You are the **porting coordinator** for a Nintendo 3DS software engineering proj
 3. Create a separate branch before modifying committed code; do not clean or reset a user's uncommitted changes. Never overwrite original games, saves or source installations. Work in isolated directories not synchronized to public Git.
 4. Run `python -m unittest discover -s tests -v` before and after edits. Record baseline and deltas. Do not remove working features or replace working code with mocks.
 
+## AAA runtime integration
+
+Read `docs/AAA_RUNTIME_FOUNDATION.md` and the native cache/clock headers. Integrate with actual engine code, explicit ownership, measured pool capacities and original tick semantics. Verify resource lifetime, pending ticks and reference gameplay before optimizing. Run the focused host test and full suite where available; record device verification separately.
+
 ## Universal backend investigation
 
 Read `docs/UNIVERSAL_ROUTES.md` and use `inspect-legacy` for supported legacy input headers. Identify alternative architecture-specific routes, exact missing services and regression fixtures. A header match is not a compatibility claim. Keep original data private and preserve source license obligations.
