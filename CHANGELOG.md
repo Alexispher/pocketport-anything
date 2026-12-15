@@ -4,7 +4,8 @@
 
 - Add trusted resumable local file conversion recipes with tool/input fingerprints, output integrity, staged cache publication and dependency reuse.
 - Add executable FFmpeg/tex3ds media example and external tool research guide.
-- Eight focused host tests passed locally, including real FFmpeg; full CI results pending.
+- Eight focused host tests passed locally, including real FFmpeg.
+- Full CI: 198/198 tests, actual FFmpeg and tex3ds recipe CLI/cache reuse, PS1 host fixture, and native devkitARM 3DSX build passed (run 49448895977).
 
 
 ## 0.4.5 — 2026-12-14
