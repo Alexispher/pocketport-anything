@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0 — 2026-12-14
+
+- Add deterministic resource pack builder, content deduplication and host SHA-256/CRC32 verification.
+- Add portable C99 bounded selective reader with CRC32 checks and caller-owned memory.
+- Add scene/transition residency estimation for heap, linear, VRAM and shared application memory.
+- Integrate three CLI commands and expand resource/performance guidance.
+- Synchronize package and Python module version metadata.
+- Seven new host tests passed; full repository regression, console cross-build and device validation not performed.
+
+
 ## 0.2.0 — 2026-11-11
 
 - Audited the actual public GitHub baseline: only README, MIT LICENSE and `.gitignore` were present. Retained the project's identity and license.
