@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## External recompilation first
+
+Prefer maintained, license-compatible external recompilers and existing decompilations to expanding PPA's minimal lifters into a universal CPU translator. Use XenonRecomp, N64Recomp and ps3recomp through reviewed private recipes when applicable; see `docs/EXTERNAL_RECOMPILERS.md`. Preserve the internal lifters as scoped reference tests and fallbacks. Generated code still needs native runtime, API, graphics and memory adaptation plus device validation.
+
 ## Route to a playable port or demake — REA + PPA
 
 Read `docs/MAKE_A_PORT_POSSIBLE.md` and `knowledge/port_precedents.json` before choosing a route for a difficult title. Compare exact authorized editions, review and pin external source/decomp/recomp candidates, select the lightest suitable source with explicit fidelity tradeoffs, and use REA only with verified provider/architecture and lawful inputs. REA-assisted recovered behavior feeds PPA's native adaptation, resource conversion, measured hardware budgets, build and test workflow. For demakes define preserved mechanics and intentional cuts explicitly; keep independent runtime, native port and streaming labels distinct. Report N0 (no validated route), N1 (demonstrated streaming, not native), or N2–N5 native fidelity with actual evidence, plus the next executable experiment. Never equate third-party reports, compiled fixtures or evidence packets with observed gameplay. Treat the router and streaming-client backlog as future work, not implemented functionality.

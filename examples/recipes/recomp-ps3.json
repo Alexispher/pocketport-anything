@@ -1,0 +1,32 @@
+{
+  "environment_id": "REPLACE_WITH_REVIEWED_UPSTREAM_REVISION_AND_DEPENDENCY_FINGERPRINT",
+  "steps": [
+    {
+      "id": "recompile-ps3",
+      "tool": "python",
+      "args": [
+        "{in:adapter}",
+        "ps3",
+        "--execute-trusted-tools",
+        "--elf",
+        "{in:elf}",
+        "--loader",
+        "{in:loader}",
+        "--lifter",
+        "{in:lifter}",
+        "--out",
+        "{out:code}"
+      ],
+      "inputs": {
+        "adapter": "source:recomp_bundle.py",
+        "elf": "source:game/EBOOT.ELF",
+        "loader": "source:ps3recomp/tools/ppu_loader.py",
+        "lifter": "source:ps3recomp/tools/ppu_lifter.py"
+      },
+      "outputs": {
+        "code": "ps3-private-code.zip"
+      },
+      "timeout": 3600
+    }
+  ]
+}

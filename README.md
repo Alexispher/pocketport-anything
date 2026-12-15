@@ -56,6 +56,10 @@ Read the new **[How to make a port possible](docs/MAKE_A_PORT_POSSIBLE.md)** man
 
 The integrated agent workflow has also been merged (PR #17): **224/224 host regression tests passed**, with successful native fixture compilation in [CI run 49618594867](https://github.com/Alexispher/pocketport-anything/actions/runs/49618594867). Physical device and emulator gameplay remain unverified.
 
+### External recompilation first
+
+PPA now includes a trusted local adapter and example recipes for **XenonRecomp, N64Recomp and ps3recomp**, wrapping generated code directories into private, cacheable ZIPs. See [External recompilers](docs/EXTERNAL_RECOMPILERS.md). Reuse established recompilers and REA-assisted recovery rather than reinventing full CPU translation. Synthetic adapter tests are included; actual upstream game recompilation and native 3DS runtime integration remain unverified.
+
 ### Integrated agent workflow
 
 ```sh

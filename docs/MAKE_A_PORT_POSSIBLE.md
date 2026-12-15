@@ -64,6 +64,10 @@ Record outcome type separately (native port, engine reconstruction, demake, or r
 
 N1 and N2–N5 are distinct delivery modes. Never claim a streaming result proves native execution. A build or screenshot alone cannot qualify as N2. Each report records achieved level, target level, evidence, omissions and the next experiment.
 
+## External recompilation first
+
+Prefer maintained, license-compatible external recompilers and existing decompilations to expanding PPA's minimal lifters into a universal CPU translator. Use XenonRecomp, N64Recomp and ps3recomp through reviewed private recipes when applicable; see `docs/EXTERNAL_RECOMPILERS.md`. Preserve the internal lifters as scoped reference tests and fallbacks. Generated code still needs native runtime, API, graphics and memory adaptation plus device validation. The adapter and example recipes are documented in [External recompilers](EXTERNAL_RECOMPILERS.md).
+
 ## 6. Backlog (priority order)
 
 1. A dedicated `router.py` with fidelity-level assessments and measured per-target budgets.

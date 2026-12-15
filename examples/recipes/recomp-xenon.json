@@ -1,0 +1,40 @@
+{
+  "environment_id": "REPLACE_WITH_REVIEWED_UPSTREAM_REVISION_AND_DEPENDENCY_FINGERPRINT",
+  "steps": [
+    {
+      "id": "recompile-xenon",
+      "tool": "python",
+      "args": [
+        "{in:adapter}",
+        "xenon",
+        "--execute-trusted-tools",
+        "--tool",
+        "{in:tool}",
+        "--config",
+        "{in:config}",
+        "--context",
+        "{in:context}",
+        "--bind",
+        "XEX",
+        "{in:xex}",
+        "--bind",
+        "TABLES",
+        "{in:tables}",
+        "--out",
+        "{out:code}"
+      ],
+      "inputs": {
+        "adapter": "source:recomp_bundle.py",
+        "tool": "source:tools/XenonRecomp",
+        "config": "source:game/xenon.toml.in",
+        "context": "source:game/ppc_context.h",
+        "xex": "source:game/default.xex",
+        "tables": "source:game/jump_tables.toml"
+      },
+      "outputs": {
+        "code": "xenon-private-code.zip"
+      },
+      "timeout": 3600
+    }
+  ]
+}

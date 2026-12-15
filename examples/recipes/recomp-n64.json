@@ -1,0 +1,33 @@
+{
+  "environment_id": "REPLACE_WITH_REVIEWED_UPSTREAM_REVISION_AND_DEPENDENCY_FINGERPRINT",
+  "steps": [
+    {
+      "id": "recompile-n64",
+      "tool": "python",
+      "args": [
+        "{in:adapter}",
+        "n64",
+        "--execute-trusted-tools",
+        "--tool",
+        "{in:tool}",
+        "--config",
+        "{in:config}",
+        "--bind",
+        "ELF",
+        "{in:elf}",
+        "--out",
+        "{out:code}"
+      ],
+      "inputs": {
+        "adapter": "source:recomp_bundle.py",
+        "tool": "source:tools/N64Recomp",
+        "config": "source:game/n64.toml.in",
+        "elf": "source:game/game.elf"
+      },
+      "outputs": {
+        "code": "n64-private-code.zip"
+      },
+      "timeout": 3600
+    }
+  ]
+}
