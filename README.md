@@ -21,6 +21,10 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## Performance Engineering — December 15, 2026
+
+Use PPA to diagnose and improve existing 3DS ports as well as create new ones. The new [performance engineering guide](docs/PERFORMANCE_ENGINEERING.md) surveys 15 third-party game cases, with source links and concrete next experiments. New tools include measured bottleneck triage, matched-phase comparisons, explicit FSM-to-C99 dispatch, order-preserving adjacent draw merging and bounded required-first prefetch planning. See the guide for scope. Real per-game speedups are not yet measured.
+
 ## 🚀 Latest update — REA + external recompilation (December 15, 2026)
 
 **Build ports and demakes with established reverse-engineering and recompilation tools, not a universal lifter.**

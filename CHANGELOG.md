@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — Performance Engineering
+
+- Add external port bottleneck catalogue (15 game cases), stage-level telemetry triage, matched-phase comparison, explicit FSM C99 dispatch, adjacent draw-range merging and bounded prefetch planning; host tests included, actual game integration and hardware profiling pending.
+
 ## 0.5.0 — 2026-12-15 — Universal Frontier
 
 - Add 21 bidirectional platform investigation profiles and eight executable/container mappers.

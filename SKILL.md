@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## Performance engineering
+
+Read `docs/PERFORMANCE_ENGINEERING.md` and `knowledge/port_bottlenecks.json`. Reproduce a specific workload, collect stage timings and memory, use `perf-diagnose` and `perf-compare`, and test semantic equivalence before adopting any optimization. Use `fsm-compile` only for explicit, verified state/event mappings; `pp_perf` helpers require valid render state and resource contracts. Do not copy upstream implementations without license review or claim FPS improvements without matched real-device evidence.
+
 ## External recompilation first
 
 Prefer maintained, license-compatible external recompilers and existing decompilations to expanding PPA's minimal lifters into a universal CPU translator. Use XenonRecomp, N64Recomp and ps3recomp through reviewed private recipes when applicable; see `docs/EXTERNAL_RECOMPILERS.md`. Preserve the internal lifters as scoped reference tests and fallbacks. Generated code still needs native runtime, API, graphics and memory adaptation plus device validation.

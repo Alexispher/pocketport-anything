@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-15",
+  "scope": "Non-exhaustive external source survey, not PPA measurements; some historical issues are fixed upstream. Do not assume current open status or copy upstream code.",
+  "cases": [
+    {
+      "project": "Resident Evil 4 / PuebloCTR",
+      "source": "https://github.com/lonelyversemaker/PuebloCTR",
+      "categories": [
+        "gpu",
+        "draw-submission"
+      ],
+      "observation": "Heavy rain and large fights reduce reported frame rate; native renderer already exists.",
+      "next_experiment": "Compare opaque/transparent timings, draw-state changes and GPU wait in identical fights.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Hollow Knight / HK3DS",
+      "source": "https://github.com/silviognotti/HK3DS/releases",
+      "categories": [
+        "logic",
+        "memory",
+        "correctness"
+      ],
+      "observation": "Release notes include fixes to boss behavior, hitboxes and Old 3DS False Knight arena. Earlier developer report identified slow game logic.",
+      "next_experiment": "Measure per-room logic and allocation peaks; specialize explicit state dispatch only after reference tests.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Dark Souls / DarkSouls3DS",
+      "source": "https://github.com/bukovinianforest/DarkSouls3DS",
+      "categories": [
+        "streaming",
+        "memory",
+        "geometry"
+      ],
+      "observation": "Runtime exposes stage timing, chunk and resource residency metrics; no single measured universal bottleneck established.",
+      "next_experiment": "Collect frame-stage telemetry and prioritize collision-critical resources.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Persona 3 Portable / P3P3DS",
+      "source": "https://github.com/endercodezz/P3P3DS",
+      "categories": [
+        "memory",
+        "hle",
+        "video",
+        "correctness"
+      ],
+      "observation": "Maintainer reports early New 3DS gameplay at target rate; Old hardware fails memory requirements; callback and numeric differences remain.",
+      "next_experiment": "Measure generated code, heap and guest RAM separately; profile HLE dispatch and callback ordering.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Silent Hill 2 / sh23ds",
+      "source": "https://github.com/ankushKun/sh23ds/blob/main/port/STATUS.md",
+      "categories": [
+        "correctness",
+        "graphics",
+        "conversion"
+      ],
+      "observation": "Recent status notes player-reported interaction/state problems and scripted emulator playtests.",
+      "next_experiment": "Reproduce progression and interaction traces; compare behavior before visual optimization.",
+      "ppa_verified": false
+    },
+    {
+      "project": "GTA III / REGTA",
+      "source": "https://github.com/Epic0522/REGTA-3DSPort-Complete",
+      "categories": [
+        "streaming",
+        "gpu"
+      ],
+      "observation": "Maintainer reports busy-scene frame drops and SD-sensitive streaming.",
+      "next_experiment": "Compare identical routes with SD latency and draw metrics.",
+      "ppa_verified": false
+    },
+    {
+      "project": "GTA Vice City / REGTA",
+      "source": "https://github.com/Epic0522/REGTA-3DSPort-Complete",
+      "categories": [
+        "streaming",
+        "audio",
+        "gpu"
+      ],
+      "observation": "Maintainer reports demanding scenes can cause frame drops and audio interruptions.",
+      "next_experiment": "Profile audio underruns and streaming deadlines.",
+      "ppa_verified": false
+    },
+    {
+      "project": "GTA Liberty City Stories / REGTA",
+      "source": "https://github.com/Epic0522/REGTA-3DSPort-Complete",
+      "categories": [
+        "streaming",
+        "correctness"
+      ],
+      "observation": "Maintainer reports main story completed on New 3DS; optional activities remain unverified.",
+      "next_experiment": "Profile world transitions and validate optional gameplay separately.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Morrowind / mw3ds",
+      "source": "https://github.com/3ds-conspiracy/mw3ds",
+      "categories": [
+        "memory",
+        "animation",
+        "streaming"
+      ],
+      "observation": "Old profile changes visibility, animation frequency and resource residency; emulator memory checks do not measure hardware frame time.",
+      "next_experiment": "Measure outdoors/indoors separately; preserve collision and simulation while reducing visual costs.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Ocarina of Time / native 3DS",
+      "source": "https://github.com/LopezTutoriales/OOT-64-3DS-Port-ESP/blob/main/docs/3ds-native-speed-research.md",
+      "categories": [
+        "draw-submission",
+        "cpu",
+        "geometry"
+      ],
+      "observation": "Project records CPU-side render preparation and state-management optimization experiments.",
+      "next_experiment": "Measure submission and vertex processing; preserve shader and state semantics.",
+      "ppa_verified": false
+    },
+    {
+      "project": "F-Zero X / G-Diffuser",
+      "source": "https://hypnotize.works/gdx-3ds/postmortem/difficulties.html",
+      "categories": [
+        "cpu",
+        "memory",
+        "draw-submission"
+      ],
+      "observation": "Postmortem identifies CPU display-list interpretation as an early bottleneck even when GPU idle.",
+      "next_experiment": "Separate interpreter cost from GPU time; compare matched race traces.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Sonic Mania / 3DS",
+      "source": "https://www.gamebrew.org/wiki/Sonic_Mania_3DS_%28tinaut1986%29",
+      "categories": [
+        "gpu",
+        "cpu",
+        "video"
+      ],
+      "observation": "GPU-rendered adaptation is reported as improving hardware coverage compared with CPU rendering.",
+      "next_experiment": "Measure software versus hardware rendering and verify visual equivalence.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Stardew Valley / SV3DS",
+      "source": "https://github.com/gonzalo-araoz/SV3DS-releases/issues/154",
+      "categories": [
+        "conversion",
+        "correctness",
+        "memory"
+      ],
+      "observation": "Public user issue records interaction and setup difficulties; cause is not independently established.",
+      "next_experiment": "Record exact edition, asset conversion logs and gameplay reproduction.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Gen1Recomp / 3DS",
+      "source": "https://github.com/cohako/gen1recomp-lua-native-3ds-port",
+      "categories": [
+        "logic",
+        "cpu"
+      ],
+      "observation": "Maintainer identifies interpreted Lua as the frame-time cost while GPU is mostly idle.",
+      "next_experiment": "Profile script dispatch and specialize verified hot paths, not arbitrary Lua.",
+      "ppa_verified": false
+    },
+    {
+      "project": "Halo CE / 3DS",
+      "source": "https://www.reddit.com/r/3dshomebrew/comments/1wu53da/halo_ce_available_on_the_nintendo_3ds_now_work_in/",
+      "categories": [
+        "performance",
+        "correctness"
+      ],
+      "observation": "External development reports describe model-specific performance improvements; no comparable PPA trace.",
+      "next_experiment": "Collect identical encounters on exact device revisions before attributing bottlenecks.",
+      "ppa_verified": false
+    }
+  ],
+  "additional_sources": [
+    "https://www.reddit.com/r/u_silviogmz/comments/1y97h47/hk3ds_v111_hollow_knight_fan_port_for_3ds_big/",
+    "https://www.reddit.com/r/u_silviogmz/comments/1y3ke4q/all_changes_from_the_initial_github_release_1021/",
+    "https://www.reddit.com/r/3dshomebrew/comments/1y696z9/pelican_003_alpha_saving_and_loading_a_new_hud/"
+  ]
+}

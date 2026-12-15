@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "states": [
+    "idle",
+    "attack"
+  ],
+  "events": [
+    "hit",
+    "done"
+  ],
+  "actions": [
+    "begin",
+    "finish"
+  ],
+  "transitions": [
+    {
+      "state": "idle",
+      "event": "hit",
+      "next": "attack",
+      "action": "begin"
+    },
+    {
+      "state": "attack",
+      "event": "done",
+      "next": "idle",
+      "action": "finish"
+    }
+  ]
+}

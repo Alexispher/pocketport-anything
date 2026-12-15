@@ -30,6 +30,7 @@ from .port_assessment import assess_project, load_controls, control_coverage
 from .build_diagnostics import diagnose_file
 from .field_lab import analyze_frames, audit_field_manifest
 from .performance import diagnose as perf_diagnose, compare as perf_compare
+from .fsm_compile import compile_file as compile_fsm_file
 from .port_build import native_build, package_native
 from .screens import load_profile, assess_profile, write_header
 from .translation import parse, verify_host, write_c
@@ -112,6 +113,8 @@ def run(args: argparse.Namespace) -> dict:
         return analyze_residency(Path(args.manifest))
     if args.cmd == "doctor":
         return doctor()
+    if args.cmd == "fsm-compile":
+        return compile_fsm_file(Path(args.file),Path(args.out))
     if args.cmd == "perf-diagnose":
         reserve={k:v for k,v in (("heap_free_kb",args.heap_reserve),("linear_free_kb",args.linear_reserve),("vram_free_kb",args.vram_reserve)) if v is not None}
         return perf_diagnose(Path(args.csv),args.target_fps,reserve)
@@ -381,6 +384,9 @@ def parser() -> argparse.ArgumentParser:
     verify_pack_cmd.add_argument("pack")
     residency = commands.add_parser("residency-budget", help="Analyze declared scene and transition memory budgets")
     residency.add_argument("manifest")
+    fs = commands.add_parser("fsm-compile",help="Compile an explicit state/event table to scoped C99 dispatch")
+    fs.add_argument("file")
+    fs.add_argument("--out",required=True)
     pd = commands.add_parser("perf-diagnose",help="Identify measured bottleneck candidates and next experiments")
     pd.add_argument("csv")
     pd.add_argument("--target-fps",type=int,choices=(20,30,60),default=30)
