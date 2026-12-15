@@ -21,6 +21,17 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update — December 14, 2026 (v0.4.6)
+
+**Reusable external tool integration and resumable asset conversion.**
+
+- Explicitly trusted, dependency-ordered conversion recipes with content-addressed caching and checked output contracts.
+- Reuse verified stages after failure or restart; changed inputs or tool fingerprints invalidate affected stages.
+- Real FFmpeg and tex3ds media recipe, with a tool research matrix for architecture-specific recompilers, managed engines, source recovery and 3DS asset preparation.
+- Eight new local tests passed, including real FFmpeg conversion and reuse.
+
+See [Conversion Recipes](docs/CONVERSION_RECIPES.md) for the command, integration boundaries and required validation. Full CI results for this version are pending. No commercial game compatibility is claimed.
+
 ## 🚀 New Update — December 14, 2026 (v0.4.5)
 
 **PS1 integration milestone: from synthetic PS-X EXE to compiled C99.**
@@ -162,7 +173,7 @@ The focus is ambitious: **large, complex 3D games and their engines**. Small ori
 | Full AAA game port | **Not demonstrated** | No commercial game claimed playable |
 | Physical 3DS performance validation | **Not demonstrated here** | Requires device/toolchain and repeatable measurements |
 
-**Version note:** current source package and Python module metadata are synchronized at **0.4.5**. Older archives and historical validation records retain their original version labels.
+**Version note:** current source package and Python module metadata are synchronized at **0.4.6**. Older archives and historical validation records retain their original version labels.
 
 > [!NOTE]
 > Earlier host-side validation reported passing regression tests and a working native demonstration. These do **not** prove that any AAA game—or even the example—has been successfully launched on a physical Nintendo 3DS. See [validation records](docs/VALIDATION_THIS_RELEASE.md).
