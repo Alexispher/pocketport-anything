@@ -30,7 +30,7 @@
 - Real FFmpeg and tex3ds media recipe, with a tool research matrix for architecture-specific recompilers, managed engines, source recovery and 3DS asset preparation.
 - Eight new local tests passed, including real FFmpeg conversion and reuse.
 
-See [Conversion Recipes](docs/CONVERSION_RECIPES.md) for the command, integration boundaries and required validation. Full CI results for this version are pending. No commercial game compatibility is claimed.
+See [Conversion Recipes](docs/CONVERSION_RECIPES.md) for the command, integration boundaries and required validation. **198/198 full regression tests passed**, including real FFmpeg and tex3ds recipe CLI and cache reuse, and the previous native 3DSX benchmark was rebuilt successfully. See [CI run 49448895977](https://github.com/Alexispher/pocketport-anything/actions/runs/49448895977). No commercial game compatibility is claimed.
 
 ## 🚀 New Update — December 14, 2026 (v0.4.5)
 
