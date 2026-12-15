@@ -3,6 +3,9 @@
 #include "pp_perf.h"
 #include "pp_visibility.h"
 #ifdef __3DS__
+#include "pp_telemetry.h"
+#endif
+#ifdef __3DS__
 #include <3ds.h>
 #endif
 int main(void) {
@@ -21,6 +24,12 @@ int main(void) {
     int cull=pp_aabb_visible(&inside,planes)==1 && pp_aabb_visible(&outside,planes)==0;
     printf("PPA Performance checks\nDraw merging: %s\nPrefetch plan: %s\nAABB visibility: %s\n",batch?"PASS":"FAIL",stream?"PASS":"FAIL",cull?"PASS":"FAIL");
 #ifdef __3DS__
+    PPFrameSample storage[1]; PPTelemetry telemetry;
+    uint64_t t0=pp_tick_now();
+    svcSleepThread(1000000);
+    PPFrameSample sample={pp_tick_now()-t0,0,0,0,0,0,0};
+    int tickok=pp_telemetry_init(&telemetry,storage,1,pp_tick_frequency())==0 && pp_telemetry_push(&telemetry,&sample)==0;
+    printf("Telemetry tick capture: %s\n",tickok?"PASS":"FAIL");
     printf("START: exit\n");
     while(aptMainLoop()) {
         hidScanInput(); if(hidKeysDown()&KEY_START) break;
