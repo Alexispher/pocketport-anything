@@ -32,6 +32,7 @@ PLATFORMS = {
     "gb": ("SM83", "DMG PPU", "MBC, PPU, interrupts, APU", "https://github.com/mgba-emu/mgba"),
     "gbc": ("SM83", "CGB PPU", "MBC, banking, palettes, APU", "https://github.com/mgba-emu/mgba"),
     "gba": ("ARM7TDMI", "GBA PPU", "ARM/Thumb, DMA, IRQ, PPU", "https://github.com/mgba-emu/mgba"),
+    "snes": ("Ricoh 5A22 / 65C816", "SNES PPU", "PPU/APU, DMA/HDMA, mapper and optional enhancement chips; prefer existing game-specific C reconstructions", "https://github.com/snesrev/zelda3"),
     "n64": ("MIPS VR4300", "RDP", "RSP, RDP, OS and overlays", "https://github.com/N64Recomp/N64Recomp"),
 }
 

@@ -19,6 +19,10 @@ jobs:
           sudo apt-get install -y ffmpeg
       - run: python -m pip install -e . -r requirements-optional.txt
       - run: python -m unittest discover -s tests -v
+      - name: Run original performance helper fixture on host
+        run: |
+          cc -std=c99 -Wall -Wextra -Werror -I runtime/core examples/performance-benchmark/main.c runtime/core/pp_perf.c runtime/core/pp_visibility.c -lm -o "$RUNNER_TEMP/performance"
+          "$RUNNER_TEMP/performance"
       - name: End-to-end CLI smoke test (owned fixture only)
         run: |
           python -m pocketport psx-fixture "$RUNNER_TEMP/sample.exe"
@@ -143,4 +147,16 @@ jobs:
         with:
           name: pocketport-frontier-3dsx
           path: examples/frontier-benchmark/frontier.3dsx
+          if-no-files-found: error
+
+      - name: Build native performance helper fixture
+        run: |
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          make -C examples/performance-benchmark
+          test "$(head -c 4 examples/performance-benchmark/performance.3dsx)" = "3DSX"
+          sha256sum examples/performance-benchmark/performance.3dsx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketport-performance-3dsx
+          path: examples/performance-benchmark/performance.3dsx
           if-no-files-found: error
