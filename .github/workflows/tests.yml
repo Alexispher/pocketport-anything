@@ -22,6 +22,34 @@ jobs:
           python -m pocketport prepare-psx "$RUNNER_TEMP/sample.exe" --code-bytes 64 --out "$RUNNER_TEMP/generated.c"
           cc -std=c99 -Wall -Wextra -Werror -I runtime/core "$RUNNER_TEMP/generated.c" runtime/core/pp_psx_bus.c examples/psx-benchmark/main.c -o "$RUNNER_TEMP/benchmark"
           "$RUNNER_TEMP/benchmark"
+      - name: Real FFmpeg recipe CLI and cache reuse
+        run: |
+          command -v ffmpeg
+          python - <<'PY'
+          import json, os, wave
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          src = root / "media-input"
+          src.mkdir()
+          with wave.open(str(src / "input.wav"), "wb") as w:
+              w.setparams((2, 2, 32000, 3200, "NONE", "not compressed"))
+              w.writeframes(bytes([1,0,2,0]) * 3200)
+          recipe = json.loads(Path("examples/recipes/media.json").read_text())
+          recipe["steps"] = recipe["steps"][:1]
+          (root / "audio-recipe.json").write_text(json.dumps(recipe))
+          PY
+          python -m pocketport run-recipe "$RUNNER_TEMP/audio-recipe.json" --source "$RUNNER_TEMP/media-input" --cache "$RUNNER_TEMP/media-cache" --execute-trusted-tools > "$RUNNER_TEMP/recipe-first.json"
+          python -m pocketport run-recipe "$RUNNER_TEMP/audio-recipe.json" --source "$RUNNER_TEMP/media-input" --cache "$RUNNER_TEMP/media-cache" --execute-trusted-tools > "$RUNNER_TEMP/recipe-second.json"
+          python - <<'PY'
+          import json, os, wave
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          a, b = (json.loads((root / n).read_text())["steps"][0] for n in ["recipe-first.json", "recipe-second.json"])
+          assert a["status"] == "built" and b["status"] == "reused" and a["key"] == b["key"]
+          with wave.open(a["outputs"]["audio"], "rb") as w:
+              assert (w.getnchannels(), w.getframerate(), w.getsampwidth(), w.getnframes()) == (1, 16000, 2, 1600)
+          print("FFmpeg recipe CLI: PASS")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: owned-psx-fixture-c
@@ -49,6 +77,38 @@ jobs:
           make -C examples/psx-benchmark
           test "$(head -c 4 examples/psx-benchmark/benchmark.3dsx)" = "3DSX"
           sha256sum examples/psx-benchmark/benchmark.3dsx
+      - name: Real tex3ds recipe and cache reuse
+        run: |
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          command -v tex3ds
+          WORK=$(mktemp -d)
+          export WORK
+          python3 - <<'PY'
+          import json, os, struct, zlib
+          from pathlib import Path
+          root = Path(os.environ["WORK"])
+          src = root / "input"
+          src.mkdir()
+          def chunk(kind, data):
+              return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
+          pixels = b"".join(bytes([0]) + bytes([255, 0, 128, 255]) * 8 for _ in range(8))
+          png = bytes([137,80,78,71,13,10,26,10]) + chunk(b"IHDR", struct.pack(">IIBBBBB",8,8,8,6,0,0,0)) + chunk(b"IDAT", zlib.compress(pixels)) + chunk(b"IEND", b"")
+          (src / "input.png").write_bytes(png)
+          recipe = json.loads(Path("examples/recipes/media.json").read_text())
+          recipe["steps"] = recipe["steps"][1:]
+          (root / "texture-recipe.json").write_text(json.dumps(recipe))
+          PY
+          python3 -m pocketport run-recipe "$WORK/texture-recipe.json" --source "$WORK/input" --cache "$WORK/cache" --execute-trusted-tools > "$WORK/first.json"
+          python3 -m pocketport run-recipe "$WORK/texture-recipe.json" --source "$WORK/input" --cache "$WORK/cache" --execute-trusted-tools > "$WORK/second.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["WORK"])
+          a, b = (json.loads((root / n).read_text())["steps"][0] for n in ["first.json", "second.json"])
+          assert a["status"] == "built" and b["status"] == "reused" and a["key"] == b["key"]
+          assert Path(a["outputs"]["texture"]).stat().st_size > 0
+          print("tex3ds recipe CLI: PASS")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: pocketport-psx-fixture-3dsx
