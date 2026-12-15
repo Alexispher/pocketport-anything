@@ -47,6 +47,12 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(f(C.byref(s),ram,4,0,20),0)
         self.assertEqual((s.r[2],s.r[3]),(9,0xffff8000))
 
+    def test_consecutive_load_same_register(self):
+        f=self.compile([ins(35,1,2,0),ins(35,1,2,4),ins(9,2,3,0),0x03e00008,0])
+        s=State(); s.r[2]=99; ram=(C.c_uint8*8)(1,0,0,0,2,0,0,0)
+        self.assertEqual(f(C.byref(s),ram,8,0,10),0)
+        self.assertEqual((s.r[2],s.r[3]),(2,99))
+
     def test_branch_slot_resume_and_fault(self):
         # BEQ r0,r0,target word 3; SW in delay slot; skipped addiu; JR; NOP
         f=self.compile([ins(4,0,0,2),ins(43,1,2,0),ins(9,0,3,9),0x03e00008,0])
