@@ -1,5 +1,9 @@
 # Changelog
 
+## Performance Engineering cycle 2 — 2026-12-15
+
+- Add single-owner telemetry ring, opt-in Core 1 worker lifecycle and protected visual LOD adapter for meshoptimizer; device execution pending.
+
 ## 0.5.0 follow-up — Performance Engineering (2026-12-15)
 
 - Add external port bottleneck catalogue (15 game cases in the initial survey), stage-level telemetry triage, matched-phase comparison, explicit FSM C99 dispatch, adjacent draw-range merging and bounded prefetch planning; host tests included, actual game integration and hardware profiling pending.

@@ -30,6 +30,7 @@ int main(void) {
     PPFrameSample sample={pp_tick_now()-t0,0,0,0,0,0,0};
     int tickok=pp_telemetry_init(&telemetry,storage,1,pp_tick_frequency())==0 && pp_telemetry_push(&telemetry,&sample)==0;
     printf("Telemetry tick capture: %s\n",tickok?"PASS":"FAIL");
+    batch=batch&&tickok;
     printf("START: exit\n");
     while(aptMainLoop()) {
         hidScanInput(); if(hidKeysDown()&KEY_START) break;

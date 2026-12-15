@@ -14,10 +14,12 @@ runtime/3ds/pp_worker.h/.c provides an explicit one-job joinable libctru worker,
 
 Build the original adapter scripts/meshopt_ppmg.cpp against reviewed meshoptimizer v0.25, commit 6daea4695c48338363b08022d2fb15deaef6ac09. For example (from repository root on host):
 
-    c++ -O2 -std=c++17 -I /private/meshoptimizer/src scripts/meshopt_ppmg.cpp /private/meshoptimizer/src/simplifier.cpp /private/meshoptimizer/src/allocator.cpp -o /private/ppa-meshopt
+    c++ -O2 -std=c++17 -I /private/meshoptimizer/src scripts/meshopt_ppmg.cpp /private/meshoptimizer/src/*.cpp -o /private/ppa-meshopt
     pocketport mesh-lod model.ppmg --tool /private/ppa-meshopt --triangles 1000 --error 0.01 --out lod.ppmg --execute-trusted-tools
     pocketport mesh-compact lod.ppmg --out lod-compact.ppmg
 
 No upstream code bundled. The adapter requests attribute-aware simplification using normals and UVs, locks topological border vertices and coincident positions with different attributes, and checks the returned boundary edges and locked vertices. It may stop above the target. Reject unsupported topology and invalid results; original vertices remain unchanged and original collision must be retained. This is not a proof of exact visual appearance or topology equivalence. Review silhouettes, UV seams, normals and the actual 240p render; use different error/LOD thresholds per asset. The subprocess is explicitly trusted, not sandboxed. No automatic game conversion.
 
 References: https://github.com/devkitPro/libctru/blob/master/libctru/include/3ds/thread.h ; https://github.com/devkitPro/libctru/blob/master/libctru/include/3ds/os.h ; https://github.com/devkitPro/citro3d/blob/master/include/c3d/renderqueue.h ; https://www.3dbrew.org/wiki/APT:SetApplicationCpuTimeLimit ; https://github.com/zeux/meshoptimizer/tree/6daea4695c48338363b08022d2fb15deaef6ac09 .
+
+CI attempts a real pinned upstream build and a synthetic planar grid reduction, checking boundary preservation and actual triangle reduction. This is not a commercial game visual test.
