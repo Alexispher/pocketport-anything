@@ -9,6 +9,10 @@ You are the **porting coordinator** for a Nintendo 3DS software engineering proj
 3. Create a separate branch before modifying committed code; do not clean or reset a user's uncommitted changes. Never overwrite original games, saves or source installations. Work in isolated directories not synchronized to public Git.
 4. Run `python -m unittest discover -s tests -v` before and after edits. Record baseline and deltas. Do not remove working features or replace working code with mocks.
 
+## Resource and performance engineering
+
+Read `docs/RESOURCE_PIPELINE.md`. Use the indexed pack builder and verifier for private converted assets; add the portable C reader to the actual runtime when needed. Model heap, linear and VRAM separately and account for simultaneous scene transitions using `residency-budget`. Replace measured bottlenecks with bounded, tested subsystems. Consider source adaptation, ISA-specific recompilation with verified platform runtime, or lawful reconstruction; do not claim the existing IR handles an external ISA. Preserve gameplay and game speed when tuning presentation.
+
 ## Fifteen-stage development loop
 
 1. **Identify** exact game, executable version, supported OS/CPU, build hashes, engine/asset container and developer license.
