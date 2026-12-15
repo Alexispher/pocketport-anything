@@ -9,6 +9,10 @@ You are the **porting coordinator** for a Nintendo 3DS software engineering proj
 3. Create a separate branch before modifying committed code; do not clean or reset a user's uncommitted changes. Never overwrite original games, saves or source installations. Work in isolated directories not synchronized to public Git.
 4. Run `python -m unittest discover -s tests -v` before and after edits. Record baseline and deltas. Do not remove working features or replace working code with mocks.
 
+## PS1 integration milestone
+
+Read `docs/PSX_INTEGRATION.md`. Run the owned PS-X EXE benchmark and full regression suite before expanding the MIPS/graphics backend. Verify the native SDK artifact and report any CI, device, I/O or renderer blocker precisely. Do not publish generated private payloads.
+
 ## RAM-aware CPU and foreign GPU decoding
 
 Read `docs/MIPS_MEMORY_PSX_GPU.md` before extending the new lifter or polygon decoder. Verify delayed-load semantics, bounds, explicit guest state and correct source graphics command behavior. Do not silently map unsupported blend, texture, device or exception semantics. ARM relocatable objects are not 3DSX validation.
