@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.4 — 2026-12-14
+
+- Add scoped MIPS-I RAM-aware lifting with aligned loads/stores, delayed load cancellation and resumable branches.
+- Add PS1 GP0 polygon and individual texel decoding primitives.
+- Eight new and four previous focused tests passed; generated code and decoder compiled to ARM11-targeted objects with Clang.
+- Full regression, CLI integration, actual SDK linking and game/device validation remain outstanding.
+
+
 ## 0.4.3 — 2026-12-14
 
 - Add bounded register-only MIPS-I machine instruction to C99 lifter, local branches and delay slots.
