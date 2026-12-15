@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## CPU/GPU backend foundation (2026-12-14)
+
+Read `docs/CPU_GPU_BACKENDS.md`. The new `lift-mips` command generates C99 for a strictly isolated register-only MIPS-I instruction subset with delay slots. Never mistake it for a complete guest CPU or game recompiler. The portable triangle expander is host tested; the optional native Citro3D adapter remains unbuilt. Use actual verified external lifters and architecture-specific platform runtimes, keep authorized derived data private, and validate each new instruction, device operation and graphics command against reference evidence. Prioritize functional native gameplay over unsupported claims.
+
 ## AAA runtime foundation (2026-12-14)
 
 Read `docs/AAA_RUNTIME_FOUNDATION.md`. For games with demanding streaming and timing, integrate `runtime/core/pp_cache.c` and `runtime/core/pp_frame.c` only after defining measured memory pools and original simulation timing. Keep leases until all GPU/DSP consumers finish, enforce one cache owner/source, reset before changing packs, and never silently discard pending logic ticks to report a higher FPS. Test real physics, audio, UI, save/load, scene transitions and progression against the original. Profile actual SD I/O, hot functions, particles, graphics state and frame debt. Use the focused native host regression harness; do not equate its success with console or game validation.
