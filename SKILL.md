@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## RAM-aware CPU lifting and GP0 decoding (2026-12-14)
+
+Read `docs/MIPS_MEMORY_PSX_GPU.md`. The new `lift-mips-memory` command extends isolated MIPS-I blocks with explicit RAM, byte order, delayed loads and resumable local branch state. The GP0 decoder preserves source polygon and texture metadata; it is not a rasterizer. Treat unsupported CPU instructions, memory-mapped services and graphics states as implementation tasks with reference fixtures. Preserve original timing, exact blend/mask rules and asset lifetimes; never claim a complete backend from host tests or ARM object compilation.
+
 ## CPU/GPU backend foundation (2026-12-14)
 
 Read `docs/CPU_GPU_BACKENDS.md`. The new `lift-mips` command generates C99 for a strictly isolated register-only MIPS-I instruction subset with delay slots. Never mistake it for a complete guest CPU or game recompiler. The portable triangle expander is host tested; the optional native Citro3D adapter remains unbuilt. Use actual verified external lifters and architecture-specific platform runtimes, keep authorized derived data private, and validate each new instruction, device operation and graphics command against reference evidence. Prioritize functional native gameplay over unsupported claims.
