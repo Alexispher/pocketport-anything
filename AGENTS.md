@@ -177,3 +177,8 @@ For online games, support legal protocols against authorized servers; never evad
 ## Universal Frontier development track (2026-12-15)
 
 Read `docs/UNIVERSAL_FRONTIER.md`. Use `frontier-platforms`, `frontier-route` and `frontier-probe` for source and target investigation. Keep the native 3DS pipeline intact. Use `lift-ppc32` only for the documented scoped integer block; use `rage-inventory`, `rage-rpf` and `mesh-obj` for private authorized assets. Investigate external projects by license and exact revision, preserve provenance, and require actual SDK builds and gameplay evidence before advancing compatibility status. Never turn platform profiles or asset conversion into claims of working commercial games.
+
+
+## Persistent port workflow
+
+Read `docs/PORT_WORKFLOW.md`. Use `investigate` for local evidence and structured proposed tasks; maintain private `project-note` records by unique attempt ID and resume from `project-status`. Require `proof-gate` for same-build emulator and hardware packets before human gameplay review. Never treat a complete packet as independent observation. MCP remains read-only; real trusted build/test commands are explicit CLI actions.

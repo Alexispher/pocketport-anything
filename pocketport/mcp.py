@@ -10,8 +10,17 @@ from .nup import inspect_nup
 from .screens import load_profile, assess_profile
 from .source_port import inspect_source
 from .source_audit import inspect_source_project
+from .port_workflow import investigate, project_status, proof_gate
+from .frontier import platform_matrix, route
+from .image_map import image_map
 
 TOOLS = {
+    "platforms": {},
+    "route": {"source": {"type":"string"}, "target": {"type":"string"}},
+    "investigate": {"path":{"type":"string"}, "source":{"type":"string"}, "target":{"type":"string"}},
+    "image_map": {"path":{"type":"string"}},
+    "project_status": {"path":{"type":"string"}},
+    "proof_gate": {"path":{"type":"string"}},
     "detect_engine": {"path": {"type": "string"}},
     "inspect_executable": {"path": {"type": "string"}},
     "inspect_nup": {"path": {"type": "string"}},
@@ -65,7 +74,15 @@ def handle(message: dict, workspace: Path) -> dict | None:
             raise ValueError("Unknown tool or invalid arguments")
         if set(args) != set(TOOLS[name]):
             raise ValueError("Expected exactly the declared input parameters")
-        if name == "research":
+        if name == "platforms":
+            data = platform_matrix()
+        elif name == "route":
+            data = route(args["source"],args["target"])
+        elif name == "investigate":
+            data = investigate(safe_path(workspace,args["path"]),args["target"],args["source"])
+        elif name in ("image_map","project_status","proof_gate"):
+            data = {"image_map":image_map,"project_status":project_status,"proof_gate":proof_gate}[name](safe_path(workspace,args["path"]))
+        elif name == "research":
             data = research_game(args["game"])
         elif name == "display_assessment":
             data = assess_profile(load_profile(safe_path(workspace, args["path"])))
