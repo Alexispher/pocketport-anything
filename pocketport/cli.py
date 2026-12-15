@@ -37,6 +37,7 @@ from .residency import analyze_residency
 from .legacy_probe import inspect_legacy
 from .mips_lift import lift_file
 from .mips_memory import lift_memory_file
+from .psx_pipeline import fixture as psx_fixture, prepare_psx
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -47,6 +48,10 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "psx-fixture":
+        return {"status": "owned-fixture-generated", "code_bytes": psx_fixture(Path(args.output)), "output": args.output}
+    if args.cmd == "prepare-psx":
+        return prepare_psx(Path(args.file), Path(args.out), args.code_bytes)
     if args.cmd == "lift-mips-memory":
         return lift_memory_file(Path(args.file), Path(args.out), args.endian)
     if args.cmd == "lift-mips":
@@ -242,6 +247,12 @@ def parser() -> argparse.ArgumentParser:
     mips.add_argument("file")
     mips.add_argument("--out", required=True)
     mips.add_argument("--endian", choices=("little", "big"), required=True)
+    fixture_psx = commands.add_parser("psx-fixture", help="Generate the original synthetic PS-X EXE benchmark")
+    fixture_psx.add_argument("output")
+    prepare = commands.add_parser("prepare-psx", help="Generate C99 for a bounded PS-X EXE code region")
+    prepare.add_argument("file")
+    prepare.add_argument("--out", required=True)
+    prepare.add_argument("--code-bytes", required=True, type=int)
     mem = commands.add_parser("lift-mips-memory", help="Generate C99 for a scoped MIPS-I block with RAM and load delays")
     mem.add_argument("file")
     mem.add_argument("--out", required=True)
