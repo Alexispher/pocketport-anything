@@ -67,9 +67,10 @@ def texture_budget(spec):
             if used+t["payload_bytes"]<=budget:
                 selected.append(t["id"])
                 used+=t["payload_bytes"]
+    selected_ids=set(selected)
     return {"status":"required-payload-exceeds-budget" if required_bytes>budget else "payload-plan",
             "budget_bytes":budget,"required_bytes":required_bytes,"total_payload_bytes":total,
-            "selected_payload_bytes":used,"selected":selected,"deferred":[t["id"] for t in rows if t["id"] not in set(selected)],
+            "selected_payload_bytes":used,"selected":selected,"deferred":[t["id"] for t in rows if t["id"] not in selected_ids],
             "textures":rows,"scope":"Estimated tiled payload only; excludes allocation overhead, fragmentation, render targets and driver memory. Caller must measure actual residency. No conversion performed."}
 
 def budget_file(path):

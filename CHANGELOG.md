@@ -2,7 +2,9 @@
 
 ## Unreleased — Performance Engineering
 
-- Add external port bottleneck catalogue (15 game cases), stage-level telemetry triage, matched-phase comparison, explicit FSM C99 dispatch, adjacent draw-range merging and bounded prefetch planning; host tests included, actual game integration and hardware profiling pending.
+- Add external port bottleneck catalogue (15 game cases in the initial survey), stage-level telemetry triage, matched-phase comparison, explicit FSM C99 dispatch, adjacent draw-range merging and bounded prefetch planning; host tests included, actual game integration and hardware profiling pending.
+
+- Performance follow-up: exact static PPMG compaction, explicit texture payload budgeting, conservative AABB visibility and SNES research profile; add Mario Kart 64 and Zelda3 precedents. Device speedups are not measured.
 
 ## 0.5.0 — 2026-12-15 — Universal Frontier
 
@@ -88,5 +90,3 @@
 - Added original 3DS rendering/input/RomFS template, 24 host regression tests and a GitHub Actions host CI workflow.
 - Added engineering agent instructions, a reusable skill, platform compatibility/research documentation and Zelda case study.
 - No devkitARM, Azahar or real 3DS build has been claimed in this release; these dependencies were unavailable in the implementation environment.
-
-- Performance follow-up: exact static PPMG compaction, explicit texture payload budgeting, conservative AABB visibility and SNES research profile; add Mario Kart 64 and Zelda3 precedents. Device speedups are not measured.

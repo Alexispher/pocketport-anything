@@ -71,3 +71,8 @@ SNES is now a source/destination research profile (22 total), with Zelda3 as a s
 - Real game integration, device comparisons and upstream contributions after license review.
 
 Never optimize a game by dropping simulation ticks, changing collision, skipping required events or ignoring measured failures. Use the same-build proof gate for gameplay validation. Keep upstream modifications separate and submit improvements with reproducible before/after evidence.
+
+
+## Original native fixture
+
+`examples/performance-benchmark` exercises draw merging, bounded prefetch and AABB visibility. CI runs its host build and attempts devkitARM packaging. The 3DSX prints the checks when launched; it is not a FPS benchmark or proof of physical execution. Use the same C implementation in a real engine only after integrating its contracts and measuring actual performance.
