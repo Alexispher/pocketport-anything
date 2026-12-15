@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.1 — 2026-12-14
+
+- Add bounded PS-X EXE, N64 byte-order and DOL header inspection with four passing synthetic host tests.
+- Add inspect-legacy CLI integration and architecture-specific backend research guide.
+- Expand field failure and regression acceptance criteria.
+- Full regression, CLI execution and console validation remain unperformed.
+
+
 ## 0.4.0 — 2026-12-14
 
 - Add deterministic resource pack builder, content deduplication and host SHA-256/CRC32 verification.
