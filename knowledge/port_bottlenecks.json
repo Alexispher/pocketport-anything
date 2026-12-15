@@ -178,6 +178,31 @@
       "observation": "External development reports describe model-specific performance improvements; no comparable PPA trace.",
       "next_experiment": "Collect identical encounters on exact device revisions before attributing bottlenecks.",
       "ppa_verified": false
+    },
+    {
+      "project": "Mario Kart 64 / native 3DS",
+      "source": "https://estebanpdn.github.io/blog-mario-kart-64-v2-0.html",
+      "categories": [
+        "cpu",
+        "gpu",
+        "memory"
+      ],
+      "observation": "Maintainer describes substantial adaptation work beyond obtaining decompiled code and reports performance improvements across Old and New 3DS builds.",
+      "next_experiment": "Compare matched race traces, draw submissions and texture residency by hardware profile.",
+      "ppa_verified": false
+    },
+    {
+      "project": "SNES / Zelda3 reimplementation",
+      "source": "https://github.com/snesrev/zelda3",
+      "categories": [
+        "correctness",
+        "source-adaptation",
+        "audio",
+        "graphics"
+      ],
+      "observation": "Existing game-specific C reconstruction provides an alternative to translating the entire SNES ISA; this is a research precedent, not a measured 3DS bottleneck.",
+      "next_experiment": "Audit license and runtime dependencies; preserve reference frame and state comparisons during native adaptation.",
+      "ppa_verified": false
     }
   ],
   "additional_sources": [

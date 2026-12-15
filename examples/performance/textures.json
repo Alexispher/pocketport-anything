@@ -1,0 +1,32 @@
+{
+  "budget_bytes": 1048576,
+  "textures": [
+    {
+      "id": "hud",
+      "width": 256,
+      "height": 256,
+      "format": "RGBA8",
+      "levels": 1,
+      "required": true,
+      "priority": 0
+    },
+    {
+      "id": "terrain",
+      "width": 512,
+      "height": 512,
+      "format": "ETC1",
+      "levels": 4,
+      "required": true,
+      "priority": 1
+    },
+    {
+      "id": "decor",
+      "width": 512,
+      "height": 512,
+      "format": "ETC1A4",
+      "levels": 1,
+      "required": false,
+      "priority": 2
+    }
+  ]
+}

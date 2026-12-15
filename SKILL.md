@@ -186,3 +186,5 @@ Read `docs/UNIVERSAL_FRONTIER.md`. Use `frontier-platforms`, `frontier-route` an
 ## Persistent port workflow
 
 Read `docs/PORT_WORKFLOW.md`. Use `investigate` for local evidence and structured proposed tasks; maintain private `project-note` records by unique attempt ID and resume from `project-status`. Require `proof-gate` for same-build emulator and hardware packets before human gameplay review. Never treat a complete packet as independent observation. MCP remains read-only; real trusted build/test commands are explicit CLI actions.
+
+For static PPMG geometry, use `mesh-compact` only when external vertex identity is irrelevant; use `texture-budget` for explicit payload planning, and `runtime/core/pp_visibility.c` only for presentation culling. Preserve collision, game speed and simulation. SNES research uses existing licensed game-specific reconstructions first.

@@ -22,6 +22,9 @@ December 15, 2026. This extension is meant for existing native ports as well as 
 | [Gen1Recomp / 3DS](https://github.com/cohako/gen1recomp-lua-native-3ds-port) | Maintainer identifies interpreted Lua as the frame-time cost while GPU is mostly idle. | Profile script dispatch and specialize verified hot paths, not arbitrary Lua. |
 | [Halo CE / 3DS](https://www.reddit.com/r/3dshomebrew/comments/1wu53da/halo_ce_available_on_the_nintendo_3ds_now_work_in/) | External development reports describe model-specific performance improvements; no comparable PPA trace. | Collect identical encounters on exact device revisions before attributing bottlenecks. |
 
+| [Mario Kart 64 / native 3DS](https://estebanpdn.github.io/blog-mario-kart-64-v2-0.html) | Maintainer reports significant native adaptation work despite available decompiled source. | Compare matched race traces and texture residency on Old/New hardware. |
+| [SNES / Zelda3](https://github.com/snesrev/zelda3) | Existing game-specific C reconstruction is a source-adaptation precedent; no measured 3DS bottleneck asserted. | Audit dependencies and compare reference state/frame traces. |
+
 See [machine-readable catalogue](../knowledge/port_bottlenecks.json). Some reports are historical and may already have been fixed; inspect current source and version before attributing any symptom.
 
 ## Implemented tools
@@ -44,10 +47,25 @@ The FSM compiler converts an explicitly authored state/event/action mapping into
 
 Both have compiled host tests. Native runtime integration and real hardware performance measurements are separate work. The implementation makes no FPS improvement claim.
 
+### Geometry, visibility and texture budgets
+
+```sh
+pocketport mesh-compact /private/model.ppmg --out /private/compact.ppmg
+pocketport texture-budget examples/performance/textures.json
+```
+
+Mesh compaction removes unused vertices and merges only bit-identical float32 position/normal/UV tuples, preserving the ordered triangle attribute stream and seams. It is not decimation and cannot preserve external vertex-index dependencies. Use only for static PPMG data with no such dependencies.
+
+Texture planning estimates payload sizes for explicitly padded 8..1024 power-of-two textures, supported PICA-oriented formats including ETC1/ETC1A4, and declared mip levels down to a minimum 8 pixels per dimension. Required textures must fit first, then optional textures are selected by increasing priority. It is not texture encoding or a measurement of allocator overhead/VRAM; retain explicit reserves for other resources and validate actual allocation.
+
+`runtime/core/pp_visibility.h/.c` supplies a conservative six-plane world-space AABB visibility test. Touching objects remain visible; invalid planes/bounds return -1 (treat as visible). Use only for presentation, never as a reason to skip collision, AI or required simulation. It uses double-precision reference arithmetic; measure CPU cost before adopting it in hot loops.
+
+SNES is now a source/destination research profile (22 total), with Zelda3 as a source-adaptation lead, not a 65C816 lifter or SNES runtime.
+
 ## Next experiments, not yet implemented
 
 - Actual per-engine telemetry import adapters, clock instrumentation and repeatable scripted Azahar captures.
-- Visibility/frustum/portal culling, mesh decimation with collision preservation, GPU texture budgets and presentation-only animation LOD.
+- Engine integration of AABB visibility, portal culling, mesh decimation with collision preservation, real texture allocation validation and presentation-only animation LOD.
 - Real asynchronous SD/audio streaming and deadline-aware threading with bounded ownership.
 - HLE call specialization and PlayMaker/Lua import adapters with reference traces.
 - Real game integration, device comparisons and upstream contributions after license review.

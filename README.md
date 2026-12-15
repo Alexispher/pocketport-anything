@@ -23,7 +23,7 @@
 
 ## Performance Engineering — December 15, 2026
 
-Use PPA to diagnose and improve existing 3DS ports as well as create new ones. The new [performance engineering guide](docs/PERFORMANCE_ENGINEERING.md) surveys 15 third-party game cases, with source links and concrete next experiments. New tools include measured bottleneck triage, matched-phase comparisons, explicit FSM-to-C99 dispatch, order-preserving adjacent draw merging and bounded required-first prefetch planning. See the guide for scope. Real per-game speedups are not yet measured.
+Use PPA to diagnose and improve existing 3DS ports as well as create new ones. The new [performance engineering guide](docs/PERFORMANCE_ENGINEERING.md) surveys 17 third-party cases and source-adaptation precedents, with source links and concrete next experiments. New tools include measured bottleneck triage, matched-phase comparisons, explicit FSM-to-C99 dispatch, order-preserving adjacent draw merging and bounded required-first prefetch planning, exact static mesh compaction, texture payload budgets and conservative AABB visibility. SNES joins the platform research matrix (22 profiles). See the guide for scope. Real per-game speedups are not yet measured.
 
 ## 🚀 Latest update — REA + external recompilation (December 15, 2026)
 
