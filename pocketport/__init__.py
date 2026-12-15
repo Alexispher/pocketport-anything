@@ -1,3 +1,3 @@
 """PocketPort host-side game porting tools; no universal binary execution claim."""
 
-__version__ = "0.4.4"
+__version__ = "0.4.5"
