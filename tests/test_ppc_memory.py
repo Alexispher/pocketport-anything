@@ -37,8 +37,8 @@ int main(void) {
  return r[3]!=UINT64_MAX;
 }
 """
-        with tempfile.TemporaryDirectory() as d:
-            p=Path(d)/"m.c"; e=Path(d)/"m"; p.write_text(source)
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/"m.c"; e=Path(tmp)/"m"; p.write_text(source)
             subprocess.run([cc,"-std=c99","-Wall","-Wextra","-Werror",str(p),"-o",str(e)],check=True)
             subprocess.run([str(e)],check=True)
     def test_rejections(self):
