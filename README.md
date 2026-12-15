@@ -37,7 +37,7 @@ python -m pocketport inspect-legacy /tmp/pp-fixture.exe
 python -m pocketport prepare-psx /tmp/pp-fixture.exe --code-bytes 64 --out /tmp/pp-generated.c
 ```
 
-See [PSX Integration](docs/PSX_INTEGRATION.md). Twenty-three locally available host tests passed, including the synthetic executable benchmark (result 42). Bus and texture objects compiled for ARM11. Full-suite CI, actual SDK link and console execution require confirmation. GPU reference pixel math is not yet a native graphics translator, and no commercial game compatibility is claimed.
+See [PSX Integration](docs/PSX_INTEGRATION.md). **190/190 full host regression tests passed, actual CLI smoke test passed, and a native devkitARM 3DSX benchmark was built and uploaded** in [CI run 49447797887](https://github.com/Alexispher/pocketport-anything/actions/runs/49447797887). Twenty-three locally available tests and two ARM11 object builds also passed. [Synthetic benchmark artifact](https://github.com/Alexispher/pocketport-anything/actions/runs/49447797887/artifacts/16836011950). Emulator and physical console execution remain unverified. GPU reference pixel math is not yet a native graphics translator, and no commercial game compatibility is claimed.
 
 ## 🚀 New Update — December 14, 2026 (v0.4.4)
 
