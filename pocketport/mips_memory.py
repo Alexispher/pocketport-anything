@@ -39,13 +39,27 @@ static inline uint32_t sar(uint32_t v, unsigned n) {
 '''
 
 
-def lift_memory(raw: bytes, endian: str) -> str:
+def lift_memory(raw: bytes, endian: str, *, guest_base: int | None = None) -> str:
     if endian not in ('little', 'big') or not raw or len(raw)%4 or len(raw)>4*MAX_WORDS:
         raise ValueError('Expected 1..4096 aligned MIPS words and explicit endianness')
     words=struct.unpack(('<' if endian=='little' else '>')+'I'*(len(raw)//4),raw)
     n=len(words); big=int(endian=='big'); slots=set(); branches={}
+    psx=guest_base is not None
+    if psx and (endian!='little' or type(guest_base) is not int or guest_base<0 or guest_base%4 or guest_base+4*n>0x100000000):
+        raise ValueError('Invalid PS1 guest code base or byte order')
+    jumps={}
     for i,w in enumerate(words):
         op=w>>26; rs=(w>>21)&31; rt=(w>>16)&31; imm=w&65535
+        if psx and (op in (2,3) or (op==0 and (w&63) in (8,9))):
+            fn=w&63; rd=(w>>11)&31; sh=(w>>6)&31
+            if i in slots or i+1>=n or (op==0 and (rt or sh or (fn==8 and rd) or (fn==9 and rd==rs))):
+                raise ValueError(f'Invalid jump/delay slot at word {i}')
+            slots.add(i+1)
+            link=31 if op==3 else rd if op==0 and fn==9 else 0
+            addr=guest_base+4*i
+            dest=f'UINT32_C({((addr+4)&0xf0000000)|((w&0x3ffffff)<<2)})' if op in (2,3) else f'read_reg(s,{rs})'
+            jumps[i]=(dest,link,addr+8)
+            continue
         if op in (4,5,6,7) or (op==1 and rt in (0,1)) or w==0x03e00008:
             if i in slots or i+1>=n or (op in (6,7) and rt):
                 raise ValueError(f'Invalid branch/delay slot at word {i}')
@@ -65,12 +79,24 @@ def lift_memory(raw: bytes, endian: str) -> str:
           '    if (!s || (!ram && len) || s->pending_reg>31 || s->delay>1 || s->stopped>1) return 2;',
           '    (void)base; (void)range_ok; (void)get_ram; (void)put_ram; (void)sx; (void)sar;',
           '    if (s->stopped) return 0;', '    while (budget--) {', '        switch (s->pc) {']
+    if psx:
+        rows=[PRELUDE, '#include "pp_psx_bus.h"',
+              f'static uint32_t dispatch(uint32_t addr) {{ if(addr==UINT32_C(4294967292)) return {n}u; uint32_t off=addr-UINT32_C({guest_base}); return !(off&3) && off/4 < {n}u ? off/4 : {n+1}u; }}',
+              'int pp_mips_psx(PPMipsState *s, PPPsxBus *bus, uint32_t budget) {',
+              '    if (!s || !bus || s->pending_reg>31 || s->delay>1 || s->stopped>1) return 2;',
+              '    (void)range_ok; (void)get_ram; (void)put_ram; (void)sx; (void)sar; (void)dispatch;',
+              '    if (s->stopped) return 0;', '    while (budget--) {', '        switch (s->pc) {']
     for i,w in enumerate(words):
         op=w>>26; rs=(w>>21)&31; rt=(w>>16)&31; rd=(w>>11)&31; sh=(w>>6)&31; fn=w&63; imm=w&65535
         si=imm if imm<32768 else imm-65536
         a=f'read_reg(s,{rs})'; b=f'read_reg(s,{rt})'; dest=rt
         rows.append(f'        case {i}: {{')
         rows.append(f'            if (s->delay != {int(i in slots)}u) return 2;')
+        if i in jumps:
+            target,link,ret=jumps[i]
+            rows += [f'            s->next=dispatch({target});',f'            retire(s,{link},UINT32_C({ret & 0xffffffff}),0,0);',
+                     f'            s->delay=1; s->pc={i+1}u; break;','        }']
+            continue
         if i in branches:
             target,cond=branches[i]
             rows += [f'            s->next = ({cond}) ? {target}u : {i+2}u;',
@@ -78,12 +104,15 @@ def lift_memory(raw: bytes, endian: str) -> str:
             continue
         if op in (32,33,35,36,37,40,41,43):
             width={32:1,33:2,35:4,36:1,37:2,40:1,41:2,43:4}[op]
-            rows += [f'            uint32_t addr={a}+UINT32_C({si & 0xffffffff});',
-                     f'            if (!range_ok(addr,base,len,{width})) return 3;']
+            rows.append(f'            uint32_t addr={a}+UINT32_C({si & 0xffffffff});')
+            if not psx: rows.append(f'            if (!range_ok(addr,base,len,{width})) return 3;')
             if op in (40,41,43):
-                rows += [f'            put_ram(ram+(addr-base),{width},{big},{b});','            retire(s,0,0,0,0);']
+                rows.append(f'            if (!pp_psx_write(bus,addr,{width},{b})) return 3;' if psx else f'            put_ram(ram+(addr-base),{width},{big},{b});')
+                rows.append('            retire(s,0,0,0,0);')
             else:
-                expr=f'get_ram(ram+(addr-base),{width},{big})'
+                if psx:
+                    rows.append(f'            uint32_t loaded; if (!pp_psx_read(bus,addr,{width},&loaded)) return 3;')
+                expr='loaded' if psx else f'get_ram(ram+(addr-base),{width},{big})'
                 if op in (32,33): expr=f'sx({expr},{width*8})'
                 rows.append(f'            retire(s,0,0,{rt},{expr});')
         else:
