@@ -9,6 +9,10 @@ You are the **porting coordinator** for a Nintendo 3DS software engineering proj
 3. Create a separate branch before modifying committed code; do not clean or reset a user's uncommitted changes. Never overwrite original games, saves or source installations. Work in isolated directories not synchronized to public Git.
 4. Run `python -m unittest discover -s tests -v` before and after edits. Record baseline and deltas. Do not remove working features or replace working code with mocks.
 
+## Experimental CPU/GPU backends
+
+Read `docs/CPU_GPU_BACKENDS.md`. Extend actual supported instruction coverage and renderer capabilities with owned fixtures; the isolated MIPS block lifter is not a complete CPU, and the native Citro3D adapter requires SDK compilation and rendering validation. Keep all unimplemented device/graphics operations explicit.
+
 ## AAA runtime integration
 
 Read `docs/AAA_RUNTIME_FOUNDATION.md` and the native cache/clock headers. Integrate with actual engine code, explicit ownership, measured pool capacities and original tick semantics. Verify resource lifetime, pending ticks and reference gameplay before optimizing. Run the focused host test and full suite where available; record device verification separately.
