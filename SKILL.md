@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## AAA runtime foundation (2026-12-14)
+
+Read `docs/AAA_RUNTIME_FOUNDATION.md`. For games with demanding streaming and timing, integrate `runtime/core/pp_cache.c` and `runtime/core/pp_frame.c` only after defining measured memory pools and original simulation timing. Keep leases until all GPU/DSP consumers finish, enforce one cache owner/source, reset before changing packs, and never silently discard pending logic ticks to report a higher FPS. Test real physics, audio, UI, save/load, scene transitions and progression against the original. Profile actual SD I/O, hot functions, particles, graphics state and frame debt. Use the focused native host regression harness; do not equate its success with console or game validation.
+
 ## Universal backend investigation (2026-12-14)
 
 Read `docs/UNIVERSAL_ROUTES.md`. Never restrict investigation to a curated title list. Use `inspect-legacy` for PS-X EXE, N64 and DOL, and existing ELF/PE and engine probes for other inputs. Treat all results as evidence of format only. For each plausible route, identify the exact ISA, ABI, platform services, graphics and audio semantics, memory budget, controls and test oracle. Prefer reusable native backends; a missing backend is a development task, not proof a game cannot be adapted. Compare game speed separately from displayed FPS and preserve saves, UI, timing and gameplay across optimization changes. Do not claim an unimplemented backend is supported.
