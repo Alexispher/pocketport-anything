@@ -3,6 +3,8 @@ from pathlib import Path
 import struct
 from pocketport.isa_blocks import emit_c
 from pocketport.ppc_block import emit_c as ppc_emit
+from pocketport.retro_blocks import emit_c as retro_emit
+from pocketport.ppc_memory import emit_c as memory_emit
 
 def fixtures():
     return {
@@ -18,6 +20,10 @@ def generate(path):
     text=[]
     for isa,data in fixtures().items():
         text.append(ppc_emit(data) if isa=="ppc32" else emit_c(data,isa))
+    text.append(ppc_emit(struct.pack(">I",(14<<26)|(3<<21)|65535),64))
+    text.append(retro_emit(bytes.fromhex("3effc601"),"sm83"))
+    text.append(retro_emit(struct.pack("<2H",0x2028,0x3002),"thumb"))
+    text.append(memory_emit(struct.pack(">2I",(36<<26)|(3<<21)|(4<<16),(32<<26)|(5<<21)|(4<<16)),64))
     Path(path).write_text("\n".join(text),encoding="utf-8")
 
 if __name__=="__main__":

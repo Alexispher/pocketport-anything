@@ -80,3 +80,7 @@ Use `image-map FILE` for ELF32/64 in either byte order, PE32/PE32+, DOL and 3DSX
 References: https://gabi.xinuos.com/v42/elf/07-pheader.html ; https://learn.microsoft.com/en-us/windows/win32/debug/pe-format ; https://www.3dbrew.org/wiki/3DSX_Format ; https://gbdev.io/pandocs/ ; https://support.arm.com/documentation/dui0473/k/arm-and-thumb-instructions/mov .
 
 These bridges increase actual CPU and executable-format coverage without claiming complete Game Boy, GBA or 3DS binary compatibility.
+
+## PowerPC64 and RAM-aware translation
+
+`lift-ppc64` extends the existing integer decoder with full 64-bit GPR widths, sign-extended ADDI/ADDIS immediates and modulo-64 arithmetic. `lift-ppc-memory --bits 32|64` emits an isolated C99 function with caller-owned, bounded big-endian RAM and explicit guest base. It supports the previous integer operations plus non-update D-form LWZ, LBZ, LHZ, LHA, STW, STB, STH. Memory errors are explicit (-2 alignment/below base, -3 extent; -1 null pointer); earlier completed instructions are not rolled back. No LD/STD, indexed/update forms, flags, branch, exception, SPU, VMX, MMIO, OS, GPU or commercial compatibility is claimed. Separate runtime integration is required for Wii, GameCube, Wii U, Xbox 360 and PS3.

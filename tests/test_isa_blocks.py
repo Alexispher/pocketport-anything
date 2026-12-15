@@ -40,4 +40,4 @@ class ISABlockTests(unittest.TestCase):
             fixture.generate(p/"generated.c")
             subprocess.run([cc,"-std=c99","-Wall","-Wextra","-Werror",str(p/"generated.c"),str(EX/"main.c"),"-o",str(p/"bench")],check=True)
             out=subprocess.check_output([str(p/"bench")],text=True)
-            self.assertEqual(out.count("PASS"),5)
+            self.assertEqual(out.count("PASS"),9)

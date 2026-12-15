@@ -8,6 +8,10 @@ void pp_block_arm64(uint64_t r[32]);
 void pp_block_x86(uint64_t r[32]);
 void pp_block_x86_64(uint64_t r[32]);
 void pp_ppc_block(uint32_t r[32]);
+void pp_ppc64_block(uint64_t r[32]);
+void pp_sm83_block(uint8_t r[9]);
+void pp_thumb_block(uint32_t r[17]);
+int pp_ppc64_memory(uint64_t r[32], uint8_t *ram, size_t size, uint64_t base);
 int main(void) {
 #ifdef __3DS__
     gfxInitDefault(); consoleInit(GFX_TOP,NULL);
@@ -21,6 +25,12 @@ int main(void) {
     int cc=c[0]==40 && c[1]==UINT32_C(4294967255);
     int dd=d[0]==40 && d[1]==UINT64_C(18446744073709551575);
     int pp=p[3]==40 && p[4]==42 && p[5]==298;
+    uint64_t p64[32]={0}; uint8_t gb[9]={0}, ram[4]={0}; uint32_t th[17]={0};
+    pp_ppc64_block(p64); pp_sm83_block(gb); pp_thumb_block(th);
+    int p64ok=p64[3]==UINT64_MAX;
+    int memok=pp_ppc64_memory(p64,ram,4,0)==0 && p64[5]==UINT32_MAX;
+    int gbok=gb[7]==0 && gb[8]==0xb0; int thok=th[0]==42 && th[16]==0;
+    printf("PPC64: %s\nSM83: %s\nThumb: %s\nPPC64 RAM: %s\n",p64ok?"PASS":"FAIL",gbok?"PASS":"FAIL",thok?"PASS":"FAIL",memok?"PASS":"FAIL");
     printf("PocketPort Frontier\nARM32: %s\nARM64: %s\nx86: %s\nx86-64: %s\nPPC32: %s\n",
            aa?"PASS":"FAIL",bb?"PASS":"FAIL",cc?"PASS":"FAIL",dd?"PASS":"FAIL",pp?"PASS":"FAIL");
 #ifdef __3DS__
@@ -31,5 +41,5 @@ int main(void) {
     }
     gfxExit();
 #endif
-    return aa&&bb&&cc&&dd&&pp?0:1;
+    return aa&&bb&&cc&&dd&&pp&&p64ok&&gbok&&thok&&memok?0:1;
 }

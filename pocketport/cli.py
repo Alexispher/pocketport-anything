@@ -41,6 +41,7 @@ from .psx_pipeline import fixture as psx_fixture, prepare_psx
 from .recipes import run_recipe
 from .frontier import platform_matrix, route as frontier_route, probe as frontier_probe, rpf_header, rage_inventory, obj_to_ppmg
 from .ppc_block import lift_file as lift_ppc_file
+from .ppc_memory import lift_file as lift_ppc_memory
 from .isa_blocks import lift_file as lift_isa_file, ISAS
 from .image_map import image_map, extract_code
 from .retro_blocks import lift_file as lift_retro_file, ISAS as RETRO_ISAS
@@ -75,6 +76,10 @@ def run(args: argparse.Namespace) -> dict:
         return obj_to_ppmg(Path(args.file), Path(args.out))
     if args.cmd == "lift-isa":
         return lift_isa_file(Path(args.file), Path(args.out), args.isa)
+    if args.cmd == "lift-ppc64":
+        return lift_ppc_file(Path(args.file), Path(args.out), 64)
+    if args.cmd == "lift-ppc-memory":
+        return lift_ppc_memory(Path(args.file), Path(args.out), args.bits)
     if args.cmd == "lift-ppc32":
         return lift_ppc_file(Path(args.file), Path(args.out))
     if args.cmd == "run-recipe":
@@ -304,6 +309,13 @@ def parser() -> argparse.ArgumentParser:
     isa.add_argument("file")
     isa.add_argument("--isa", choices=ISAS, required=True)
     isa.add_argument("--out", required=True)
+    p64 = commands.add_parser("lift-ppc64", help="Translate scoped 64-bit PowerPC register operations")
+    p64.add_argument("file")
+    p64.add_argument("--out", required=True)
+    pm = commands.add_parser("lift-ppc-memory", help="Translate bounded PPC32/PPC64 scalar RAM operations")
+    pm.add_argument("file")
+    pm.add_argument("--bits", choices=(32,64), type=int, required=True)
+    pm.add_argument("--out", required=True)
     ppc = commands.add_parser("lift-ppc32", help="Translate scoped big-endian PPC32 GPR block to C99")
     ppc.add_argument("file")
     ppc.add_argument("--out", required=True)
