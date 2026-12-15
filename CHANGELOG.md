@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3 — 2026-12-14
+
+- Add bounded register-only MIPS-I machine instruction to C99 lifter, local branches and delay slots.
+- Add validated portable triangle expansion and experimental Citro3D material/triangle adapter.
+- Four focused host tests passed; native SDK adapter, CLI execution, full regression and game/device tests remain outstanding.
+
+
 ## 0.4.2 — 2026-12-14
 
 - Add original C99 fixed-tick accounting with bounded work and retained simulation debt.
