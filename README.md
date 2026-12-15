@@ -48,6 +48,17 @@ python -m pocketport rage-inventory /private/rage-export
 python -m pocketport mesh-obj /private/mesh.obj --out /private/mesh.ppmg
 ```
 
+### Integrated agent workflow
+
+```sh
+pocketport investigate /private/game --source ps1 --target new3ds
+pocketport project-note /private/notes --id attempt-001 --stage build --outcome fail --summary "Missing dependency"
+pocketport project-status /private/notes
+pocketport proof-gate /private/evidence/gate.json
+```
+
+The workflow produces machine-readable tasks, preserves attempts and requires matching emulator/hardware evidence packets before independent review. Read [Port workflow](docs/PORT_WORKFLOW.md). An evidence packet does not certify actual gameplay.
+
 **What remains:** the next acceptance gate is an independently observed end-to-end port of an authorized real game, including emulator execution, representative gameplay and physical 3DS telemetry. No full commercial title or additional native destination runtime is claimed compatible merely because its ISA or format is recognized.
 
 ## 🚀 New Update — December 14, 2026 (v0.4.6)

@@ -92,3 +92,8 @@ The same image-map command now understands XBE section tables, NSO stored and de
 ## Published validation (v0.5.0)
 
 CI run [49617076590](https://github.com/Alexispher/pocketport-anything/actions/runs/49617076590), tested code revision abaef2b0763a9a07aa318e1e2e5a7adc7ecb2555: 220/220 host tests, nine multi-ISA fixture checks, and native 3DSX build passed. Frontier artifact SHA-256: `ba18640be052a843f31d3afc3b2149fce71a947806cb479c0f7b82e0c1e2d0fe`. See the release validation ledger. No emulator/device execution asserted.
+
+
+## Port workflow and proof gates
+
+See [Port workflow](PORT_WORKFLOW.md) for the integrated investigation command, immutable attempt journal, evidence packet requirements and read-only MCP interfaces. No automatic gameplay proof is inferred.

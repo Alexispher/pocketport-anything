@@ -45,6 +45,7 @@ from .ppc_memory import lift_file as lift_ppc_memory
 from .isa_blocks import lift_file as lift_isa_file, ISAS
 from .image_map import image_map, extract_code
 from .retro_blocks import lift_file as lift_retro_file, ISAS as RETRO_ISAS
+from .port_workflow import investigate, record_attempt, project_status, proof_gate
 from subprocess import TimeoutExpired
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,6 +57,14 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "investigate":
+        return investigate(Path(args.input), args.target, args.source, args.game, args.max_files)
+    if args.cmd == "project-note":
+        return record_attempt(Path(args.journal), args.id, args.stage, args.outcome, args.summary, args.evidence)
+    if args.cmd == "project-status":
+        return project_status(Path(args.journal))
+    if args.cmd == "proof-gate":
+        return proof_gate(Path(args.manifest))
     if args.cmd == "image-map":
         return image_map(Path(args.file))
     if args.cmd == "extract-code":
@@ -278,6 +287,23 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    inv = commands.add_parser("investigate", help="Generate structured, read-only port investigation tasks")
+    inv.add_argument("input")
+    inv.add_argument("--target", required=True)
+    inv.add_argument("--source", default="auto")
+    inv.add_argument("--game")
+    inv.add_argument("--max-files", type=int, default=5000)
+    note = commands.add_parser("project-note", help="Record a unique immutable operator-reported attempt")
+    note.add_argument("journal")
+    note.add_argument("--id", required=True)
+    note.add_argument("--stage", required=True)
+    note.add_argument("--outcome", required=True)
+    note.add_argument("--summary", required=True)
+    note.add_argument("--evidence")
+    status = commands.add_parser("project-status", help="Read recorded attempt history")
+    status.add_argument("journal")
+    gate = commands.add_parser("proof-gate", help="Require same-build emulator and hardware evidence packets")
+    gate.add_argument("manifest")
     im = commands.add_parser("image-map", help="Map bounded ELF, PE, DOL, 3DSX, XBE, NSO, NRO and PBP")
     im.add_argument("file")
     ex = commands.add_parser("extract-code", help="Extract an explicitly named file-backed code range")
