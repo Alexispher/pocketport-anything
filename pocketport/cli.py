@@ -32,6 +32,8 @@ from .field_lab import analyze_frames, audit_field_manifest
 from .port_build import native_build, package_native
 from .screens import load_profile, assess_profile, write_header
 from .translation import parse, verify_host, write_c
+from .resource_pack import build_pack, verify_pack
+from .residency import analyze_residency
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -42,6 +44,12 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "pack-resources":
+        return build_pack(Path(args.manifest), Path(args.out))
+    if args.cmd == "verify-resource-pack":
+        return verify_pack(Path(args.pack))
+    if args.cmd == "residency-budget":
+        return analyze_residency(Path(args.manifest))
     if args.cmd == "doctor":
         return doctor()
     if args.cmd == "profile-frames":
@@ -221,6 +229,13 @@ def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
     commands.add_parser("doctor", help="Discover installed toolchains without changing your system")
+    pack = commands.add_parser("pack-resources", help="Build a deterministic indexed local resource pack")
+    pack.add_argument("manifest")
+    pack.add_argument("--out", required=True)
+    verify_pack_cmd = commands.add_parser("verify-resource-pack", help="Verify pack structure and payload checksums")
+    verify_pack_cmd.add_argument("pack")
+    residency = commands.add_parser("residency-budget", help="Analyze declared scene and transition memory budgets")
+    residency.add_argument("manifest")
     profile = commands.add_parser("profile-frames", help="Analyze measured per-frame CSV from an actual run (no capture performed)")
     profile.add_argument("csv")
     profile.add_argument("--target-fps", type=int, choices=(30, 60), default=30)
