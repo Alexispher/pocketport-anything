@@ -21,6 +21,20 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update — December 14, 2026 (v0.4.4)
+
+**CPU memory semantics and foreign GPU command decoding.**
+
+- New MIPS-I RAM-aware static lifter: byte/halfword/word loads and stores, both byte orders, R3000A-style load delay, signed comparisons, variable shifts and resumable local branch slots.
+- PS1 GP0 polygon packet decoder with flat/Gouraud color, texture coordinates, CLUT/page and blend metadata; individual BGR555/STP texel decoding.
+- Eight new focused host tests plus four previous CPU/geometry tests passed. Generated C and GP0 decoder also compiled to ARM11-targeted relocatable objects with Clang.
+
+```sh
+python -m pocketport lift-mips-memory /private/raw-block.bin --endian little --out /private/lifted.c
+```
+
+See [MIPS Memory and PS1 GPU](docs/MIPS_MEMORY_PSX_GPU.md). These are scoped CPU and GPU foundations, not a complete game recompiler or renderer. Full suite, full CLI integration, devkitARM linking, emulator and hardware execution remain unverified.
+
 ## 🚀 New Update — December 14, 2026 (v0.4.3)
 
 **Experimental CPU and graphics backend foundation.**
@@ -126,11 +140,11 @@ The focus is ambitious: **large, complex 3D games and their engines**. Small ori
 | Automated host tests | **Implemented** | Python and native C regression coverage |
 | Engine fingerprinting across AAA games | **Experimental** | Bounded family/header candidates; not full game verification |
 | Public GitHub port candidate discovery | **Experimental** | Optional metadata-only search; no verification of builds, branches or gameplay |
-| General-purpose binary lifting/recompilation | **Research goal** | Not implemented |
+| General-purpose binary lifting/recompilation | **Research goal** | Scoped MIPS-I blocks now lift to C99; complete ISA/runtime not implemented |
 | Full AAA game port | **Not demonstrated** | No commercial game claimed playable |
 | Physical 3DS performance validation | **Not demonstrated here** | Requires device/toolchain and repeatable measurements |
 
-**Version note:** current source package and Python module metadata are synchronized at **0.4.3**. Older archives and historical validation records retain their original version labels.
+**Version note:** current source package and Python module metadata are synchronized at **0.4.4**. Older archives and historical validation records retain their original version labels.
 
 > [!NOTE]
 > Earlier host-side validation reported passing regression tests and a working native demonstration. These do **not** prove that any AAA game—or even the example—has been successfully launched on a physical Nintendo 3DS. See [validation records](docs/VALIDATION_THIS_RELEASE.md).
@@ -251,7 +265,7 @@ python -m pocketport translate examples/translation-demo/score.ppir --out ./outp
 python -m pocketport verify-ir examples/translation-demo/score.ppir
 ```
 
-**This is not an ARM64, MIPS, x86, or x86-64 binary translator.** Function lifting, memory semantics, full control-flow recovery, ABI compatibility, syscalls, and graphics API replacement remain major research and implementation challenges.
+**The original PocketPort IR translator is not an ARM64, MIPS, x86, or x86-64 binary translator.** The separate MIPS-I lifters implement only bounded instruction subsets; see [MIPS Memory and PS1 GPU](docs/MIPS_MEMORY_PSX_GPU.md). Function lifting, memory semantics, full control-flow recovery, ABI compatibility, syscalls, and graphics API replacement remain major research and implementation challenges.
 
 See [Translation Runtime](docs/TRANSLATION_RUNTIME.md).
 
