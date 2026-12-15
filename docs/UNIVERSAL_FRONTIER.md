@@ -68,3 +68,5 @@ The original five-ISA benchmark uses synthetic PPC32, ARM32, ARM64, x86 and x86-
     /tmp/frontier
 
 The bridge is a starting point for architecture-specific expansion, not a full binary recompiler.
+
+For A64 MOVK, test the high halfword at LSL #48 as well as low shifts. Register slots representing stack pointers have no stack/memory semantics in these isolated blocks.

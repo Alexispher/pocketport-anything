@@ -1,5 +1,5 @@
 """Original scoped integer block lifters for A32, A64 and x86/x64.
-No control flow, memory, status flags, PC/SP, ABI or operating system.
+No control flow, memory, status flags, PC/stack semantics, ABI or operating system.
 Instructions with architectural flag side effects are rejected.
 """
 from pathlib import Path
@@ -84,7 +84,7 @@ def interpret(data, isa, registers):
     r=list(registers)
     for op,d,a,b,bits,imm in decode(data,isa):
         mask=(1<<bits)-1
-        x=r[a]&mask
+        x=(r[a]&mask) if op!="insert" else 0
         y=(b if imm else r[b])&mask
         if op=="mov": v=y
         elif op=="not": v=~y
@@ -104,7 +104,7 @@ def emit_c(data,isa):
     for op,d,a,b,bits,imm in ops:
         t=f"uint{bits}_t"
         y=f"UINT64_C({b})" if imm else f"(({t})r[{b}])"
-        x=f"(({t})r[{a}])"
+        x=f"(({t})r[{a}])" if op!="insert" else "0"
         if op=="mov": expr=y
         elif op=="not": expr=f"~({y})"
         elif op=="insert": expr=f"(r[{d}] & ~UINT64_C({65535<<a})) | {y}"

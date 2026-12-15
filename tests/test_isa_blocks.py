@@ -20,6 +20,8 @@ class ISABlockTests(unittest.TestCase):
         self.assertEqual(interpret(inputs["arm64"],"arm64",[0]*32)[:4],[40,42,5,65536])
         self.assertEqual(interpret(inputs["x86"],"x86",[0]*32)[:2],[40,4294967255])
         self.assertEqual(interpret(inputs["x86-64"],"x86-64",[0]*32)[:2],[40,2**64-41])
+        hi=struct.pack("<2I",0xd2800020,0xf2e24680) # MOVZ x0, #1; MOVK x0, #0x1234, LSL #48
+        self.assertEqual(interpret(hi,"arm64",[0]*32)[0],0x1234000000000001)
         r=[0]*32; r[1]=2**64-1
         self.assertEqual(interpret(bytes.fromhex("89c8"),"x86-64",r)[0],2**32-1)
     def test_rejections(self):
