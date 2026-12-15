@@ -12,7 +12,7 @@
 - Merge PR #17: integrated investigation, persistent attempt journal, proof readiness gate and six read-only MCP tools; 224/224 host tests and native build passed (49618594867).
 - Add the REA + PPA port/demake engineering manual and machine-readable externally reported port precedents. No new game compatibility or automatic router is claimed.
 
-- Add external-first recompilation policy and private ZIP recipe adapter/examples for XenonRecomp, N64Recomp and ps3recomp; synthetic contract tests, real upstream integration pending.
+- Add external-first recompilation policy and private ZIP recipe adapter/examples for XenonRecomp, N64Recomp and ps3recomp; 227/227 host tests passed, including three synthetic adapter contract tests (CI 49619889672); real upstream integration pending.
 
 ## 0.4.6 — 2026-12-14
 

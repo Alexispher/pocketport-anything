@@ -1,5 +1,7 @@
 # Current release evidence — v0.5.0 Universal Frontier
 
+External recompiler adapter revision `8c6457118f795b08f8c4527517887d1148342daa`: [CI run 49619889672](https://github.com/Alexispher/pocketport-anything/actions/runs/49619889672) host job passed all 227 tests, including three synthetic adapter contract tests. The separate Skyrim workflow succeeded, with one host test skipped and the optional real-game packaging job skipped. Native fixture job in 49619889672 was still running when this entry was recorded. Real upstream recompilation and device gameplay remain unverified.
+
 Follow-up PR #17 (implementation revision `5cfc12ef6e0b006ea72559ae7e3b1b3e7bd1a4b9`): [CI run 49618594867](https://github.com/Alexispher/pocketport-anything/actions/runs/49618594867) passed 224/224 host tests and native fixture build. Emulator and hardware gameplay remain unverified. The port precedents manual records external reports, not PPA observations.
 
 Tested implementation revision: `abaef2b0763a9a07aa318e1e2e5a7adc7ecb2555`, merged in PR #16 as `954a62407f0e706b6bd2fb2cb1e57aa9ab7c08e6`. Subsequent release metadata changes are not the tested implementation hash.

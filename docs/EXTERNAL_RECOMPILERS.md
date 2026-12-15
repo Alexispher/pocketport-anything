@@ -42,3 +42,8 @@ python -m pocketport run-recipe examples/recipes/recomp-n64.json --source /priva
 The runner hashes the declared files, adapter, tool interpreter and operator-managed environment identity, and can reuse the verified ZIP. It does not automatically hash transitive dynamic dependencies; pin and include those in the environment fingerprint. Use a fresh private cache and inspect generated code before integrating it. The PS3 recipe handles PPU only, not SPU or final HLE table generation. It discards intermediate metadata after bundling the emitted code. Extend recipes for title-specific auxiliary output and upstream variations. No complete title configs or proprietary data are shipped.
 
 The adapter is implemented and has synthetic contract tests using simulated subprocess outputs. Those tests are not execution of the three real upstream tools. Real integration runs with exact authorized inputs, native runtime adaptation, device execution and performance validation remain outstanding. Generated code is private unless redistribution rights are established. Do not treat an upstream desktop port as a working 3DS port.
+
+
+## Verified host regression
+
+At implementation revision `8c6457118f795b08f8c4527517887d1148342daa`, the host job in [CI run 49619889672](https://github.com/Alexispher/pocketport-anything/actions/runs/49619889672) passed 227/227 tests, including all three synthetic adapter tests. No actual upstream recompiler was run by these tests.

@@ -21,6 +21,17 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 Latest update — REA + external recompilation (December 15, 2026)
+
+**Build ports and demakes with established reverse-engineering and recompilation tools, not a universal lifter.**
+
+- Trusted, resumable recipes for **XenonRecomp, N64Recomp and ps3recomp**; a local adapter bundles generated C/C++ into private, integrity-checked archives.
+- A practical [port and demake engineering manual](docs/MAKE_A_PORT_POSSIBLE.md) for REA users, with edition selection, hardware budgets, third-party precedents and fidelity levels N0–N5.
+- Integrated investigation, persistent project history and same-build proof gates, with structured CLI and read-only MCP tools.
+- **227/227 host regression tests passed**, including three synthetic external-recompiler adapter contract tests. See [CI run 49619889672](https://github.com/Alexispher/pocketport-anything/actions/runs/49619889672). Actual upstream game recompilation and on-device gameplay have not been verified.
+
+[External recompilers](docs/EXTERNAL_RECOMPILERS.md) · [REA + PPA manual](docs/MAKE_A_PORT_POSSIBLE.md) · [Port workflow](docs/PORT_WORKFLOW.md) · [Agent skill](SKILL.md)
+
 ## 🚀 Universal Frontier — v0.5.0 (December 15, 2026)
 
 **The largest architecture expansion of PocketPort to date.** PPA is still a CLI and AI-agent engineering framework, not a GUI or an emulator. Nintendo 3DS remains its primary implemented native target.
