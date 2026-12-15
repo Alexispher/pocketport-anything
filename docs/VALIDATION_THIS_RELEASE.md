@@ -1,3 +1,27 @@
+# Current release evidence — v0.5.0 Universal Frontier
+
+Tested implementation revision: `abaef2b0763a9a07aa318e1e2e5a7adc7ecb2555`, merged in PR #16 as `954a62407f0e706b6bd2fb2cb1e57aa9ab7c08e6`. Subsequent release metadata changes are not the tested implementation hash.
+
+| Evidence | Result |
+| --- | --- |
+| [Host and native CI](https://github.com/Alexispher/pocketport-anything/actions/runs/49617076590) | 220/220 unit/integration tests passed |
+| Original host benchmark | Nine PASS checks: ARM32, ARM64, x86, x86-64, PPC32, PPC64, SM83, Thumb, PPC64 RAM |
+| Native build | devkitARM linked and packaged PSX and Frontier fixtures; 3DSX magic checked |
+| [Skyrim workflow](https://github.com/Alexispher/pocketport-anything/actions/runs/49617094868) | Workflow succeeded; not gameplay evidence |
+| Azahar | Not independently executed |
+| Old/New 3DS hardware | Not independently executed |
+| Full commercial game | Not demonstrated |
+| Code coverage percentage | Not measured for this revision |
+
+Artifacts (CI retention applies):
+
+- [Frontier 3DSX](https://github.com/Alexispher/pocketport-anything/actions/runs/49617076590/artifacts/16917696069): SHA-256 of unzipped frontier.3dsx `ba18640be052a843f31d3afc3b2149fce71a947806cb479c0f7b82e0c1e2d0fe`.
+- [PSX fixture 3DSX](https://github.com/Alexispher/pocketport-anything/actions/runs/49617076590/artifacts/16917651032): SHA-256 of unzipped benchmark.3dsx `386db5d6d8fec95f3e816c8d0d02822671594f622f276d4ff7ee751886d31356`.
+
+The test failure in the intermediate PPC memory revision was a Python fixture name-shadowing bug; corrected before the successful run. Do not substitute host benchmark results for native runtime observation.
+
+---
+
 # Release v0.2 — observed validation ledger
 
 **Observed in the implementation environment on November 11, 2026:** Python 3.13.5, Pillow 12.3.0, GCC through `/usr/bin/cc`, Linux host; Nintendo 3DS toolchain (`arm-none-eabi-gcc`, `3dsxtool`, `picasso`, `tex3ds`) unavailable. `python -m pocketport doctor` independently confirmed this in the same session.

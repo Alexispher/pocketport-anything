@@ -21,24 +21,34 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
-## Universal Frontier — development branch (December 15, 2026)
+## 🚀 Universal Frontier — v0.5.0 (December 15, 2026)
 
-PocketPort remains a command-line, agent-oriented engineering framework, with the Nintendo 3DS as its primary native target. This branch introduces bidirectional platform research, bounded executable probes, original PPC32, ARM32, ARM64, x86 and x86-64 block translators and RAGE asset preparation. These are concrete tools, not a claim that AAA games or new destination SDK builds are already supported.
+**The largest architecture expansion of PocketPort to date.** PPA is still a CLI and AI-agent engineering framework, not a GUI or an emulator. Nintendo 3DS remains its primary implemented native target.
 
-    python -m pocketport frontier-platforms
-    python -m pocketport frontier-route xbox360 new3ds
-    python -m pocketport frontier-route new3ds pc --has-source
-    python -m pocketport frontier-probe /private/game.bin
-    python -m pocketport image-map /private/game.elf
-    python -m pocketport lift-retro /private/block.bin --isa sm83 --out /private/gb.c
-    python -m pocketport lift-ppc32 /private/block.bin --out /private/ppc.c
-    python -m pocketport lift-isa /private/block.bin --isa arm64 --out /private/arm.c
-    python -m pocketport research "GTA IV"
-    python -m pocketport research "GTA V"
-    python -m pocketport rage-inventory /private/rage-export
-    python -m pocketport mesh-obj /private/mesh.obj --out /private/mesh.ppmg
+- **21 platform profiles:** PlayStation 1–5, Xbox/Xbox 360/Xbox One, Switch/Switch 2, Wii/Wii U/GameCube/N64, PSP, GB/GBC/GBA, Old/New 3DS and PC. Both source and destination investigation are supported.
+- **Machine-code translation:** scoped MIPS-I, PPC32/PPC64, ARM32/ARM64, Thumb, x86/x86-64 and SM83 subsets to portable C99. Selected guest memory and flag semantics are implemented; full ISA/ABI support is not.
+- **Executable mapping:** ELF32/64, PE32/PE32+, DOL, 3DSX, XBE, NSO, NRO and PBP; bounded extraction of unrelocated file-backed code.
+- **AAA research:** GTA IV and GTA V research tracks, RPF metadata, RAGE asset inventory, and triangulated OBJ to the existing PPMG geometry format.
+- **Validation:** **220/220 host regression tests passed; nine original architecture/memory benchmark checks passed on PC; genuine devkitARM 3DSX builds succeeded.** Skyrim CI also passed separately. The native benchmark has not yet been launched in an emulator or on hardware.
 
-See [Universal Frontier](docs/UNIVERSAL_FRONTIER.md) for exact capabilities, references, validation requirements and the GTA IV/V engineering tracks. Native targets beyond 3DS are research profiles, not implemented platform backends. Test status is pending for this branch; historical release evidence below is unchanged.
+[Full CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/49617076590) · [Download native Frontier benchmark](https://github.com/Alexispher/pocketport-anything/actions/runs/49617076590/artifacts/16917696069) · [Technical documentation](docs/UNIVERSAL_FRONTIER.md) · [Validation ledger](docs/VALIDATION_THIS_RELEASE.md)
+
+```sh
+python -m pocketport frontier-platforms
+python -m pocketport frontier-route xbox360 new3ds
+python -m pocketport frontier-route new3ds pc --has-source
+python -m pocketport image-map /private/game.elf
+python -m pocketport extract-code /private/game.elf --segment load-0 --offset 0 --count 16 --out /private/block.bin
+python -m pocketport lift-isa /private/block.bin --isa arm64 --out /private/arm.c
+python -m pocketport lift-ppc-memory /private/ppc.bin --bits 64 --out /private/ppc.c
+python -m pocketport lift-retro /private/gb.bin --isa sm83 --out /private/gb.c
+python -m pocketport research "GTA IV"
+python -m pocketport research "GTA V"
+python -m pocketport rage-inventory /private/rage-export
+python -m pocketport mesh-obj /private/mesh.obj --out /private/mesh.ppmg
+```
+
+**What remains:** the next acceptance gate is an independently observed end-to-end port of an authorized real game, including emulator execution, representative gameplay and physical 3DS telemetry. No full commercial title or additional native destination runtime is claimed compatible merely because its ISA or format is recognized.
 
 ## 🚀 New Update — December 14, 2026 (v0.4.6)
 
@@ -192,7 +202,7 @@ The focus is ambitious: **large, complex 3D games and their engines**. Small ori
 | Full AAA game port | **Not demonstrated** | No commercial game claimed playable |
 | Physical 3DS performance validation | **Not demonstrated here** | Requires device/toolchain and repeatable measurements |
 
-**Version note:** current source package and Python module metadata are synchronized at **0.4.6**. Older archives and historical validation records retain their original version labels.
+**Version note:** current source package and Python module metadata are synchronized at **0.5.0**. Older archives and historical validation records retain their original version labels.
 
 > [!NOTE]
 > Earlier host-side validation reported passing regression tests and a working native demonstration. These do **not** prove that any AAA game—or even the example—has been successfully launched on a physical Nintendo 3DS. See [validation records](docs/VALIDATION_THIS_RELEASE.md).
@@ -313,7 +323,7 @@ python -m pocketport translate examples/translation-demo/score.ppir --out ./outp
 python -m pocketport verify-ir examples/translation-demo/score.ppir
 ```
 
-**The original PocketPort IR translator is not an ARM64, MIPS, x86, or x86-64 binary translator.** The separate MIPS-I lifters implement only bounded instruction subsets; see [MIPS Memory and PS1 GPU](docs/MIPS_MEMORY_PSX_GPU.md). Function lifting, memory semantics, full control-flow recovery, ABI compatibility, syscalls, and graphics API replacement remain major research and implementation challenges.
+**The original PocketPort IR translator is not an ARM64, MIPS, x86, or x86-64 binary translator.** Separate MIPS-I, PPC, ARM, x86 and SM83/Thumb lifters implement bounded instruction subsets; see [Universal Frontier](docs/UNIVERSAL_FRONTIER.md). Function lifting, memory semantics, full control-flow recovery, ABI compatibility, syscalls, and graphics API replacement remain major research and implementation challenges.
 
 See [Translation Runtime](docs/TRANSLATION_RUNTIME.md).
 
@@ -714,7 +724,7 @@ It inspects an authorized NUP v1 container's metadata and verifies index integri
 <details>
 <summary><strong>Does the translator support ARM64 or x86 executables?</strong></summary>
 
-No. It currently translates a defined PocketPort intermediate representation into C99 and verifies a limited set of semantics on the host.
+The original IR is independent of machine-code lifting. Separate experimental ARM64 and x86/x64 lifters translate a narrowly defined register-only subset into C99 and have passed host tests; they do not translate entire executables or platform APIs. See [Universal Frontier](docs/UNIVERSAL_FRONTIER.md).
 
 </details>
 

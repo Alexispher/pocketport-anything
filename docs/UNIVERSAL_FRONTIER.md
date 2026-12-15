@@ -88,3 +88,7 @@ These bridges increase actual CPU and executable-format coverage without claimin
 ## Xbox, Switch and PSP executable/container mapping
 
 The same image-map command now understands XBE section tables, NSO stored and decoded segment sizes, NRO segment extents and PBP member ranges. XBE entry encoding and kernel imports are not resolved; NSO compressed segments are mapped but cannot be extracted as code; NRO reports module-relative addresses; PBP members are not automatically treated as executable code. No signature verification, decryption, decompression or relocation. Sources: https://xboxdevwiki.net/Xbe ; https://switchbrew.org/wiki/NSO0 ; https://switchbrew.org/wiki/NRO ; https://playstationdev.wiki/ps3/PBP .
+
+## Published validation (v0.5.0)
+
+CI run [49617076590](https://github.com/Alexispher/pocketport-anything/actions/runs/49617076590), tested code revision abaef2b0763a9a07aa318e1e2e5a7adc7ecb2555: 220/220 host tests, nine multi-ISA fixture checks, and native 3DSX build passed. Frontier artifact SHA-256: `ba18640be052a843f31d3afc3b2149fce71a947806cb479c0f7b82e0c1e2d0fe`. See the release validation ledger. No emulator/device execution asserted.

@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from . import __version__
 from .aaa import compatibility, detect_engine, inspect_executable, research_game
 from .nup import inspect_nup
 from .screens import load_profile, assess_profile
@@ -48,7 +49,7 @@ def handle(message: dict, workspace: Path) -> dict | None:
         if method == "initialize":
             return {"jsonrpc": "2.0", "id": mid, "result": {
                 "protocolVersion": "2025-06-18", "capabilities": {"tools": {}},
-                "serverInfo": {"name": "pocketport-readonly", "version": "0.3.2"}}}
+                "serverInfo": {"name": "pocketport-readonly", "version": __version__}}}
         if method == "tools/list":
             return {"jsonrpc": "2.0", "id": mid, "result": {"tools": [
                 {"name": name, "description": "Read-only, unverified game triage",

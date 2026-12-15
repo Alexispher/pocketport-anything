@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 — 2026-12-15 — Universal Frontier
+
+- Add 21 bidirectional platform investigation profiles and eight executable/container mappers.
+- Add scoped PPC32/PPC64, ARM32/ARM64, x86/x64, SM83 and Thumb C99 lifters, including selected flag and big-endian RAM operations.
+- Add RAGE archive metadata, private asset inventory, OBJ-to-PPMG conversion and GTA IV/V research entries.
+- Add original multi-ISA fixture and native 3DSX build.
+- Verified 220/220 host tests and nine fixture checks; native devkitARM builds succeeded in CI run 49617076590. Skyrim workflow 49617094868 succeeded separately.
+- Emulator and physical hardware execution, commercial gameplay and full system backends remain unverified.
+- Merge PR #16; synchronize README, Python package metadata and MCP server version.
+
 ## 0.4.6 — 2026-12-14
 
 - Add trusted resumable local file conversion recipes with tool/input fingerprints, output integrity, staged cache publication and dependency reuse.
