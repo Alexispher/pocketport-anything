@@ -21,6 +21,24 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update — December 14, 2026 (v0.4.5)
+
+**PS1 integration milestone: from synthetic PS-X EXE to compiled C99.**
+
+- Guest-address J/JAL/JR/JALR dispatch within the known code region, preserving delayed load/branch state.
+- Explicit PS1 RAM mirrors, scratchpad and fail-closed MMIO callback bus.
+- Reference CLUT/texture-page sampling and BGR555/STP, color modulation, semi-transparency and mask calculations.
+- Original end-to-end synthetic executable benchmark and devkitARM 3DSX build recipe.
+- CI workflow for full host regression, actual CLI smoke test and native fixture packaging.
+
+```sh
+python -m pocketport psx-fixture /tmp/pp-fixture.exe
+python -m pocketport inspect-legacy /tmp/pp-fixture.exe
+python -m pocketport prepare-psx /tmp/pp-fixture.exe --code-bytes 64 --out /tmp/pp-generated.c
+```
+
+See [PSX Integration](docs/PSX_INTEGRATION.md). Twenty-three locally available host tests passed, including the synthetic executable benchmark (result 42). Bus and texture objects compiled for ARM11. Full-suite CI, actual SDK link and console execution require confirmation. GPU reference pixel math is not yet a native graphics translator, and no commercial game compatibility is claimed.
+
 ## 🚀 New Update — December 14, 2026 (v0.4.4)
 
 **CPU memory semantics and foreign GPU command decoding.**
@@ -144,7 +162,7 @@ The focus is ambitious: **large, complex 3D games and their engines**. Small ori
 | Full AAA game port | **Not demonstrated** | No commercial game claimed playable |
 | Physical 3DS performance validation | **Not demonstrated here** | Requires device/toolchain and repeatable measurements |
 
-**Version note:** current source package and Python module metadata are synchronized at **0.4.4**. Older archives and historical validation records retain their original version labels.
+**Version note:** current source package and Python module metadata are synchronized at **0.4.5**. Older archives and historical validation records retain their original version labels.
 
 > [!NOTE]
 > Earlier host-side validation reported passing regression tests and a working native demonstration. These do **not** prove that any AAA game—or even the example—has been successfully launched on a physical Nintendo 3DS. See [validation records](docs/VALIDATION_THIS_RELEASE.md).
