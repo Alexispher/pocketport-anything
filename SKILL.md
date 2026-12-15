@@ -164,3 +164,8 @@ validate the original title, interactions, level transitions, resource
 ownership, save/load and audio on the SAME native binary. A compilation
 is not gameplay or emulator evidence. GPL game assets/code cannot be
 relicensed as MIT by importing them.
+
+
+## Universal Frontier development track (2026-12-15)
+
+Read `docs/UNIVERSAL_FRONTIER.md`. Use `frontier-platforms`, `frontier-route` and `frontier-probe` for source and target investigation. Keep the native 3DS pipeline intact. Use `lift-ppc32` only for the documented scoped integer block; use `rage-inventory`, `rage-rpf` and `mesh-obj` for private authorized assets. Investigate external projects by license and exact revision, preserve provenance, and require actual SDK builds and gameplay evidence before advancing compatibility status. Never turn platform profiles or asset conversion into claims of working commercial games.

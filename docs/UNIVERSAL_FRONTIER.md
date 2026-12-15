@@ -1,0 +1,58 @@
+# Universal Frontier — engineering track
+
+PPA remains a CLI and agent skill. Nintendo 3DS remains its primary implemented target. The platform matrix is bidirectional research, not a universal runtime. No commercial game or leaked source is included.
+
+## New executable functionality
+
+| Command | Implemented scope |
+| --- | --- |
+| frontier-platforms | 21 source/destination research profiles |
+| frontier-route SOURCE TARGET [--has-source] | Explicit ISA, graphics, services, references and evidence gates; no automatic feasibility guarantee |
+| frontier-probe FILE | Bounded signatures and selected header fields; shared ELF/PE remains ambiguous; existing legacy probe reused |
+| lift-ppc32 FILE --out OUT | Original big-endian straight-line 32-bit GPR subset to C99; Python interpreter for comparison |
+| rage-rpf FILE | RPF7 declared TOC bounds in both byte orders; other recognized RPF versions signature only |
+| rage-inventory DIR | Bounded private inventory of loose/extracted RAGE asset classes and RPF header reports |
+| mesh-obj FILE --out OUT | Convert positive-index, triangulated OBJ v/vt/vn geometry to existing bounded PPMG v1, no material evaluation |
+
+Probes are not cryptographic format verification. No encrypted archive data is read, decrypted or extracted. No user binaries are executed. The PPC subset covers addi/addis, ori/oris, xori/xoris, non-record add/subf/and/or/xor without OE; branches, loads/stores, CR, exceptions, vector and FP are unsupported. PPC64 Xenon/Cell require distinct ABI and register semantics. OBJ ignores material assignments, grouping and smoothing directives, requires explicit normals and UVs, and refuses n-gons, relative indices, out-of-range references and oversized geometry. Existing PPMG native reader can consume the result; no actual GTA scene is demonstrated.
+
+## 3DS -> PC and other targets
+
+Portable homebrew source can be compiled with a replacement platform layer. For ARM11 retail binaries, translation must account for SVC calls, IPC, ARM/Thumb, GPU command lists, shader semantics, audio, filesystem, scheduling and dual-display/touch roles. PC emulation (Azahar) is a reference oracle, not native conversion. The reverse direction requires exact matching behavior and authorized input. A source profile never proves a destination compiler or backend exists.
+
+## Platform research references
+
+- PS1/PS2: https://github.com/plaught-armor/ps-recomp ; https://github.com/PCSX2/pcsx2
+- Xbox: https://github.com/sp00nznet/xboxrecomp ; https://github.com/XboxDev/nxdk
+- Xbox 360: https://github.com/hedge-dev/XenonRecomp
+- PS3: https://github.com/sp00nznet/ps3recomp ; https://github.com/RPCS3/rpcs3
+- PS4: https://github.com/shadps4-emu/shadPS4
+- PS5: https://github.com/InoriRus/Kyty (experimental reference)
+- Xbox One: https://github.com/microsoft/Xbox-GDK-Samples (SDK samples, not a retail-binary runtime)
+- Switch: https://github.com/switchbrew/libnx
+- Switch 2: https://github.com/NeXoNetwork/NeXo2-emu (experimental, independently verify)
+- GameCube/Wii: https://github.com/dolphin-emu/dolphin ; https://github.com/dougchansan/GekkoCTR
+- Wii U: https://github.com/cemu-project/Cemu ; https://github.com/devkitPro/wut
+- PSP: https://github.com/hrydgard/ppsspp
+- GB/GBC/GBA: https://github.com/mgba-emu/mgba
+- PC: https://github.com/libsdl-org/SDL
+- 3DS: https://github.com/azahar-emu/azahar ; https://3dbrew.org/wiki/3DSX_Format ; https://3dbrew.org/wiki/NCCH
+
+These references are leads, not audited dependencies; verify source availability, license, commit, ABI and output independently. Do not import incompatible source into MIT code.
+
+## AAA tracks: GTA IV and GTA V
+
+Use legitimate local game inputs. No complete authorized original GTA IV/V engine source was identified in the research performed for this branch. GTA V asset tooling: https://github.com/dexyfex/CodeWalker ; https://github.com/Two-Play/openRAGE . GTA IV independent reconstruction candidate: https://github.com/Funkapppeee/liberty . RPF7 header reference: https://github.com/dexyfex/CodeWalker/blob/master/CodeWalker.Core/GameFiles/RpfFile.cs ; independently written bounded metadata probe only.
+
+1. Record exact release, platform, private input hashes and licenses.
+2. Run rage-inventory; export reviewed authorized meshes with an external tool. Keep all game files out of git.
+3. Convert one triangulated mesh via mesh-obj; verify PPMG and use existing mesh reader. Extend to materials, texture conversion, world placements and collision separately.
+4. Build a streamed static scene with original coordinates, collision and a measured residency budget using existing pack-resources, residency-budget and cache facilities. Verify on 3DS.
+5. Add movement, vehicles, physics, scripts, mission state, audio, UI and saves against reference behavior. Independently investigate Xbox 360/PS3 recompilation versus source or reconstruction. Recompiling CPU instructions alone cannot implement RAGE or fit a modern game into 3DS memory.
+6. Progress from a verified vertical slice to representative missions and full-game coverage, without conflating a reconstruction, native port, or streamed game.
+
+For GTA V, world complexity, graphics, resource streaming, CPU throughput and memory are substantial unresolved obstacles; no full port or FPS is claimed. Investigate on higher-resource destinations independently.
+
+## Validation
+
+Run `python -m unittest discover -s tests -v` and the existing native CI. New tests exercise routing, headers, RPF bounds, inventory, OBJ round trip and generated C versus known PPC results, plus CLI dispatch. Record actual results before release. No test or physical device result is claimed by this document.
