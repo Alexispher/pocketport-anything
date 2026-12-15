@@ -227,3 +227,8 @@ __marimo__/
 *.dds
 *.ppsc
 work-private/
+
+# Private generated PSX payloads and benchmark build outputs
+examples/psx-benchmark/generated.c
+examples/psx-benchmark/benchmark.elf
+examples/psx-benchmark/benchmark.3dsx
