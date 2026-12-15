@@ -21,6 +21,24 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update — December 14, 2026 (v0.4.0)
+
+**Resource streaming foundation and memory-budget engineering.**
+
+- Deterministic indexed resource packs with content deduplication, SHA-256 and CRC32 verification.
+- Portable C99 selective resource reader: no internal heap allocation, bounded reads and caller-owned buffers.
+- Scene and transition residency analysis for heap, linear memory, VRAM and shared application memory.
+- Expanded engineering workflow for source adaptation, static recompilation research, PICA200 graphics translation, offline asset conversion and performance profiling.
+- Package and module versions synchronized at 0.4.0.
+
+```sh
+python -m pocketport pack-resources assets.json --out world.ppp
+python -m pocketport verify-resource-pack world.ppp
+python -m pocketport residency-budget memory.json
+```
+
+See the [Resource Pipeline guide](docs/RESOURCE_PIPELINE.md) for manifests, runtime integration, limits and acceptance tests. Seven new host tests passed on synthetic inputs; full regression, console builds, emulator and hardware performance remain unverified for this update. This is infrastructure, not a universal recompiler or a claim of newly playable commercial games.
+
 ## 🚀 Autonomous Porting Field Lab
 
 The root [SKILL.md](SKILL.md) now directs coding agents to **implement, adapt, profile and verify genuine 3DS gameplay**, not stop at unsupported "impossible" verdicts. This is an aggressive engineering workflow, **not** an assertion that any arbitrary retail game already runs.
@@ -76,7 +94,7 @@ The focus is ambitious: **large, complex 3D games and their engines**. Small ori
 | Full AAA game port | **Not demonstrated** | No commercial game claimed playable |
 | Physical 3DS performance validation | **Not demonstrated here** | Requires device/toolchain and repeatable measurements |
 
-**Version note:** the supplied integrated archive is labeled **v0.3.1**, while `pyproject.toml` and some documentation still identify the package as **0.2.0**. Version metadata should be synchronized in a separate reviewed change.
+**Version note:** current source package and Python module metadata are synchronized at **0.4.0**. Older archives and historical validation records retain their original version labels.
 
 > [!NOTE]
 > Earlier host-side validation reported passing regression tests and a working native demonstration. These do **not** prove that any AAA game—or even the example—has been successfully launched on a physical Nintendo 3DS. See [validation records](docs/VALIDATION_THIS_RELEASE.md).
