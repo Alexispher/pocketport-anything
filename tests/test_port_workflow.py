@@ -50,9 +50,11 @@ class WorkflowTests(unittest.TestCase):
             gate=root/"gate.json"
             save(gate,{"schema_version":1,"runs":runs[:1]})
             self.assertEqual(proof_gate(gate)["status"],"blocked")
+            self.assertEqual(proof_gate(gate)["returncode"],1)
             save(gate,{"schema_version":1,"runs":runs})
             x=proof_gate(gate)
             self.assertEqual(x["status"],"ready-for-independent-review")
+            self.assertEqual(x["returncode"],0)
             self.assertFalse(x["playable_verified"])
             (root/"screen.png").write_bytes(b"not png")
             self.assertEqual(proof_gate(gate)["status"],"blocked")

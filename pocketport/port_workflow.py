@@ -201,5 +201,6 @@ def proof_gate(path):
         if env not in seen: problems.append("Missing "+env+" run")
     if len(hashes)!=1 or len(targets)!=1: problems.append("Runs must identify the same native binary hash and target")
     return {"schema_version":1,"status":"blocked" if problems else "ready-for-independent-review",
+            "returncode":1 if problems else 0,
             "issues":problems,"runs":runs,"artifact_sha256":next(iter(hashes)) if len(hashes)==1 else None,
             "playable_verified":False,"scope":"Integrity and evidence completeness only. Independent gameplay review is mandatory."}
