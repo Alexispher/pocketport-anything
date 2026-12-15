@@ -1,0 +1,21 @@
+{
+  "environment_id": "media-example-v1-update-for-your-toolchain",
+  "steps": [
+    {
+      "id": "audio",
+      "tool": "ffmpeg",
+      "args": ["-nostdin", "-v", "error", "-i", "{in:source}", "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le", "{out:audio}"],
+      "inputs": {"source": "source:input.wav"},
+      "outputs": {"audio": "audio.wav"},
+      "timeout": 120
+    },
+    {
+      "id": "texture",
+      "tool": "tex3ds",
+      "args": ["-f", "rgba8", "-o", "{out:texture}", "{in:source}"],
+      "inputs": {"source": "source:input.png"},
+      "outputs": {"texture": "texture.t3x"},
+      "timeout": 120
+    }
+  ]
+}
