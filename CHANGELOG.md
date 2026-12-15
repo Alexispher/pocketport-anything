@@ -6,7 +6,7 @@
 - Add reference 4/8-bit CLUT and direct texture sampling plus STP/modulation/blending/mask pixel math.
 - Add owned PS-X EXE to C99 benchmark, CLI entry points, native Makefile and full regression/native CI workflow.
 - Four new tests and 19 locally available prior tests passed; two ARM11 object builds passed.
-- Full checkout/CI results, actual SDK link, native GPU integration and console gameplay remain unverified.
+- Full CI: 190/190 host tests, actual CLI smoke test, devkitARM 16.1.0 link with libctru/Citro3D, 3DSX packaging and artifact upload passed. See run 49447797887 and the integration guide for hashes. Native GPU integration, emulator/hardware execution and game compatibility remain unverified.
 
 
 ## 0.4.4 — 2026-12-14
