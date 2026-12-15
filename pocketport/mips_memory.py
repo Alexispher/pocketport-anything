@@ -63,7 +63,8 @@ def lift_memory(raw: bytes, endian: str) -> str:
         raise ValueError('Branch targets delay slot')
     rows=[PRELUDE,'int pp_mips_memory(PPMipsState *s, uint8_t *ram, size_t len, uint32_t base, uint32_t budget) {',
           '    if (!s || (!ram && len) || s->pending_reg>31 || s->delay>1 || s->stopped>1) return 2;',
-          '    (void)base; if (s->stopped) return 0;', '    while (budget--) {', '        switch (s->pc) {']
+          '    (void)base; (void)range_ok; (void)get_ram; (void)put_ram; (void)sx; (void)sar;',
+          '    if (s->stopped) return 0;', '    while (budget--) {', '        switch (s->pc) {']
     for i,w in enumerate(words):
         op=w>>26; rs=(w>>21)&31; rt=(w>>16)&31; rd=(w>>11)&31; sh=(w>>6)&31; fn=w&63; imm=w&65535
         si=imm if imm<32768 else imm-65536
