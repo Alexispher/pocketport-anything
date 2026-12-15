@@ -35,6 +35,7 @@ from .translation import parse, verify_host, write_c
 from .resource_pack import build_pack, verify_pack
 from .residency import analyze_residency
 from .legacy_probe import inspect_legacy
+from .mips_lift import lift_file
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -45,6 +46,8 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "lift-mips":
+        return lift_file(Path(args.file), Path(args.out), args.endian)
     if args.cmd == "inspect-legacy":
         return inspect_legacy(Path(args.file), args.format)
     if args.cmd == "pack-resources":
@@ -232,6 +235,10 @@ def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
     commands.add_parser("doctor", help="Discover installed toolchains without changing your system")
+    mips = commands.add_parser("lift-mips", help="Generate C99 for a bounded register-only MIPS-I block")
+    mips.add_argument("file")
+    mips.add_argument("--out", required=True)
+    mips.add_argument("--endian", choices=("little", "big"), required=True)
     legacy = commands.add_parser("inspect-legacy", help="Read-only PS-X EXE, N64 and DOL header inspection")
     legacy.add_argument("file")
     legacy.add_argument("--format", choices=("auto", "psx", "n64", "dol"), default="auto")
