@@ -38,6 +38,8 @@ from .legacy_probe import inspect_legacy
 from .mips_lift import lift_file
 from .mips_memory import lift_memory_file
 from .psx_pipeline import fixture as psx_fixture, prepare_psx
+from .recipes import run_recipe
+from subprocess import TimeoutExpired
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -48,6 +50,8 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "run-recipe":
+        return run_recipe(Path(args.manifest), Path(args.source), Path(args.cache), trusted=args.execute_trusted_tools)
     if args.cmd == "psx-fixture":
         return {"status": "owned-fixture-generated", "code_bytes": psx_fixture(Path(args.output)), "output": args.output}
     if args.cmd == "prepare-psx":
@@ -247,6 +251,11 @@ def parser() -> argparse.ArgumentParser:
     mips.add_argument("file")
     mips.add_argument("--out", required=True)
     mips.add_argument("--endian", choices=("little", "big"), required=True)
+    recipe = commands.add_parser("run-recipe", help="Execute an explicitly trusted resumable file conversion recipe")
+    recipe.add_argument("manifest")
+    recipe.add_argument("--source", required=True)
+    recipe.add_argument("--cache", required=True)
+    recipe.add_argument("--execute-trusted-tools", action="store_true")
     fixture_psx = commands.add_parser("psx-fixture", help="Generate the original synthetic PS-X EXE benchmark")
     fixture_psx.add_argument("output")
     prepare = commands.add_parser("prepare-psx", help="Generate C99 for a bounded PS-X EXE code region")
@@ -418,7 +427,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         data = run(args)
-    except (OSError, KeyError, ValueError, RuntimeError, AssertionError,
+    except (OSError, KeyError, ValueError, RuntimeError, AssertionError, TimeoutExpired,
             BSAError, TES5Error, DDSError, SceneError) as exc:
         print(json.dumps({"status": "failed", "error": str(exc)}, indent=2), file=sys.stderr)
         return 2
