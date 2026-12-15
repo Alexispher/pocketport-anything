@@ -70,3 +70,13 @@ The original five-ISA benchmark uses synthetic PPC32, ARM32, ARM64, x86 and x86-
 The bridge is a starting point for architecture-specific expansion, not a full binary recompiler.
 
 For A64 MOVK, test the high halfword at LSL #48 as well as low shifts. Register slots representing stack pointers have no stack/memory semantics in these isolated blocks.
+
+## Executable mapping and retro ISA expansion
+
+Use `image-map FILE` for ELF32/64 in either byte order, PE32/PE32+, DOL and 3DSX. It maps file-backed versus zero-initialized memory, segment permissions, and virtual addresses where present. 3DSX reports segment-relative locations without applying relocations. ELF dynamic linking, PE imports/relocations, compressed/encrypted containers, DOL overlays and 3DSX relocations are not implemented. `extract-code FILE --segment NAME --offset 0 --count 16 --out block.bin` extracts only an explicitly chosen file-backed executable range; the offset is relative to that segment. Output is unrelocated and not guaranteed to start on an instruction boundary.
+
+`lift-retro FILE --isa sm83|thumb --out block.c` implements original C99 emission for selected register and immediate ALU instructions. SM83 implements register LD, immediate LD, ADD/ADC/SUB/SBC/AND/XOR/OR/CP and INC/DEC with ZNHC flags (no [HL] memory operations). Thumb implements MOVS, ADDS, SUBS, CMP immediate and non-PC/SP high-register MOV with NZCV flags. It assumes no IT state and implements no timing, instruction fetch, guest memory, exceptions or branches. The SM83 generated function takes nine uint8_t slots B,C,D,E,H,L,unused,A,F; Thumb takes seventeen uint32_t slots R0..R15,NZCV (bits 31..28).
+
+References: https://gabi.xinuos.com/v42/elf/07-pheader.html ; https://learn.microsoft.com/en-us/windows/win32/debug/pe-format ; https://www.3dbrew.org/wiki/3DSX_Format ; https://gbdev.io/pandocs/ ; https://support.arm.com/documentation/dui0473/k/arm-and-thumb-instructions/mov .
+
+These bridges increase actual CPU and executable-format coverage without claiming complete Game Boy, GBA or 3DS binary compatibility.

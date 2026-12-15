@@ -29,6 +29,8 @@ PocketPort remains a command-line, agent-oriented engineering framework, with th
     python -m pocketport frontier-route xbox360 new3ds
     python -m pocketport frontier-route new3ds pc --has-source
     python -m pocketport frontier-probe /private/game.bin
+    python -m pocketport image-map /private/game.elf
+    python -m pocketport lift-retro /private/block.bin --isa sm83 --out /private/gb.c
     python -m pocketport lift-ppc32 /private/block.bin --out /private/ppc.c
     python -m pocketport lift-isa /private/block.bin --isa arm64 --out /private/arm.c
     python -m pocketport research "GTA IV"

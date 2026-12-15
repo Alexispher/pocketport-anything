@@ -42,6 +42,8 @@ from .recipes import run_recipe
 from .frontier import platform_matrix, route as frontier_route, probe as frontier_probe, rpf_header, rage_inventory, obj_to_ppmg
 from .ppc_block import lift_file as lift_ppc_file
 from .isa_blocks import lift_file as lift_isa_file, ISAS
+from .image_map import image_map, extract_code
+from .retro_blocks import lift_file as lift_retro_file, ISAS as RETRO_ISAS
 from subprocess import TimeoutExpired
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -53,6 +55,12 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "image-map":
+        return image_map(Path(args.file))
+    if args.cmd == "extract-code":
+        return extract_code(Path(args.file), Path(args.out), args.segment, args.offset, args.count)
+    if args.cmd == "lift-retro":
+        return lift_retro_file(Path(args.file), Path(args.out), args.isa)
     if args.cmd == "frontier-platforms":
         return platform_matrix()
     if args.cmd == "frontier-route":
@@ -265,6 +273,18 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    im = commands.add_parser("image-map", help="Map bounded ELF, PE, DOL and 3DSX load segments")
+    im.add_argument("file")
+    ex = commands.add_parser("extract-code", help="Extract an explicitly named file-backed code range")
+    ex.add_argument("file")
+    ex.add_argument("--segment", required=True)
+    ex.add_argument("--offset", type=lambda x:int(x,0), required=True)
+    ex.add_argument("--count", type=lambda x:int(x,0), required=True)
+    ex.add_argument("--out", required=True)
+    retro = commands.add_parser("lift-retro", help="Translate scoped SM83 or Thumb register/flag operations")
+    retro.add_argument("file")
+    retro.add_argument("--isa", choices=RETRO_ISAS, required=True)
+    retro.add_argument("--out", required=True)
     commands.add_parser("frontier-platforms", help="Multi-platform research profiles")
     fr = commands.add_parser("frontier-route", help="Plan a source-to-destination investigation")
     fr.add_argument("source")
