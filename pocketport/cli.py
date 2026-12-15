@@ -36,6 +36,7 @@ from .resource_pack import build_pack, verify_pack
 from .residency import analyze_residency
 from .legacy_probe import inspect_legacy
 from .mips_lift import lift_file
+from .mips_memory import lift_memory_file
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -46,6 +47,8 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "lift-mips-memory":
+        return lift_memory_file(Path(args.file), Path(args.out), args.endian)
     if args.cmd == "lift-mips":
         return lift_file(Path(args.file), Path(args.out), args.endian)
     if args.cmd == "inspect-legacy":
@@ -239,6 +242,10 @@ def parser() -> argparse.ArgumentParser:
     mips.add_argument("file")
     mips.add_argument("--out", required=True)
     mips.add_argument("--endian", choices=("little", "big"), required=True)
+    mem = commands.add_parser("lift-mips-memory", help="Generate C99 for a scoped MIPS-I block with RAM and load delays")
+    mem.add_argument("file")
+    mem.add_argument("--out", required=True)
+    mem.add_argument("--endian", choices=("little", "big"), required=True)
     legacy = commands.add_parser("inspect-legacy", help="Read-only PS-X EXE, N64 and DOL header inspection")
     legacy.add_argument("file")
     legacy.add_argument("--format", choices=("auto", "psx", "n64", "dol"), default="auto")
