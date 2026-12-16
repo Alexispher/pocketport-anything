@@ -1,5 +1,13 @@
 # Changelog
 
+## Community Integration — 2026-12-16 (PR #20)
+
+- Add real emulator CI gate for the owned performance benchmark using MCP-Azahar 0.1.1, debug marker and screenshot evidence; execution pending.
+
+- Add 13-tool catalog, attribution, metadata inspection, trusted PSX2CTR recipe, MCP-Azahar sequence adapter, Luma remote snapshot adapter, RT64 CMake build orchestration and bounded stereo geometry.
+- Previous PSX2CTR adapter commit passed host/native and Skyrim CI; new QA contract tests and real external sessions require separate validation.
+
+
 ## 0.5.0 follow-up — Performance Engineering (2026-12-15)
 
 - Add external port bottleneck catalogue (15 game cases in the initial survey), stage-level telemetry triage, matched-phase comparison, explicit FSM C99 dispatch, adjacent draw-range merging and bounded prefetch planning; host tests included, actual game integration and hardware profiling pending.

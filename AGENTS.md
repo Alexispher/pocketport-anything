@@ -196,3 +196,7 @@ Read `docs/UNIVERSAL_FRONTIER.md`. Use `frontier-platforms`, `frontier-route` an
 Read `docs/PORT_WORKFLOW.md`. Use `investigate` for local evidence and structured proposed tasks; maintain private `project-note` records by unique attempt ID and resume from `project-status`. Require `proof-gate` for same-build emulator and hardware packets before human gameplay review. Never treat a complete packet as independent observation. MCP remains read-only; real trusted build/test commands are explicit CLI actions.
 
 For static PPMG geometry, use `mesh-compact` only when external vertex identity is irrelevant; use `texture-budget` for explicit payload planning, and `runtime/core/pp_visibility.c` only for presentation culling. Preserve collision, game speed and simulation. SNES research uses existing licensed game-specific reconstructions first.
+
+## Community tool selection (2026-12-16)
+
+Read `docs/COMMUNITY_INTEGRATION.md`; use `community-tools`, `community-inspect` and `community-preflight` before selecting upstream tools. Metadata hashes and PATH checks are not runtime evidence. Review licenses, pin revisions and discover real tool interfaces before running external code. Keep Luma remote optional and isolated.

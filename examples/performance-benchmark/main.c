@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include "pp_perf.h"
 #include "pp_visibility.h"
 #ifdef __3DS__
@@ -21,9 +22,22 @@ int main(void) {
     int cull=pp_aabb_visible(&inside,planes)==1 && pp_aabb_visible(&outside,planes)==0;
     printf("PPA Performance checks\nDraw merging: %s\nPrefetch plan: %s\nAABB visibility: %s\n",batch?"PASS":"FAIL",stream?"PASS":"FAIL",cull?"PASS":"FAIL");
 #ifdef __3DS__
+    const char *qa = batch&&stream&&cull ? "PPA_PERFORMANCE_PASS" : "PPA_PERFORMANCE_FAIL";
+    svcOutputDebugString(qa, (int)strlen(qa));
     printf("START: exit\n");
+    unsigned qa_frames = 0;
     while(aptMainLoop()) {
-        hidScanInput(); if(hidKeysDown()&KEY_START) break;
+        if (++qa_frames >= 60) {
+            svcOutputDebugString(qa, (int)strlen(qa));
+            qa_frames = 0;
+        }
+        hidScanInput();
+        u32 pressed = hidKeysDown();
+        if (pressed & KEY_A) {
+            const char *input = "PPA_INPUT_A_RECEIVED";
+            svcOutputDebugString(input, (int)strlen(input));
+        }
+        if (pressed & KEY_START) break;
         gspWaitForVBlank(); gfxSwapBuffers();
     }
     gfxExit();

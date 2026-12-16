@@ -21,6 +21,14 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update — Community Integration (December 16, 2026)
+
+**New real-emulator CI gate:** the owned performance fixture emits a debug success marker; an isolated pinned MCP-Azahar container launches the native artifact, asserts the marker and captures screenshots. Results pending CI; not a commercial-game test.
+
+A community-driven expansion: 13 upstream tools mapped into PS1/N64 recompilation, native graphics, agent-assisted research and validation routes. New CLI commands `community-tools`, `community-inspect` and `community-preflight` provide structured selection, local metadata hashes and executable discovery. A new PSX2CTR trusted recipe invokes the documented PS-X EXE lifter and bundles its private generated C output. Existing recompilation recipes remain intact. New opt-in `azahar-test` and `luma-snapshot` commands invoke reviewed external QA tools and retain local evidence. `rt64-build` orchestrates existing reviewed N64 native projects and `stereo-shift` calculates bounded stereo geometry. External SDK execution and hardware validation remain pending; this is not a claim of complete integration.
+
+[Community integration guide and credits](docs/COMMUNITY_INTEGRATION.md)
+
 ## 🚀 Performance Engineering — December 15, 2026
 
 Use PPA to diagnose and improve existing 3DS ports as well as create new ones. The new [performance engineering guide](docs/PERFORMANCE_ENGINEERING.md) surveys 17 third-party cases and source-adaptation precedents, with source links and concrete next experiments. New tools include measured bottleneck triage, matched-phase comparisons, explicit FSM-to-C99 dispatch, order-preserving adjacent draw merging and bounded required-first prefetch planning, exact static mesh compaction, texture payload budgets and conservative AABB visibility. SNES joins the platform research matrix (22 profiles). See the guide for scope. Real per-game speedups are not yet measured.
