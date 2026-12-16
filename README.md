@@ -23,6 +23,8 @@
 
 ## 🚀 New Update — Community Integration (December 16, 2026)
 
+**New real-emulator CI gate:** the owned performance fixture emits a debug success marker; an isolated pinned MCP-Azahar container launches the native artifact, asserts the marker and captures screenshots. Results pending CI; not a commercial-game test.
+
 A community-driven expansion: 13 upstream tools mapped into PS1/N64 recompilation, native graphics, agent-assisted research and validation routes. New CLI commands `community-tools`, `community-inspect` and `community-preflight` provide structured selection, local metadata hashes and executable discovery. A new PSX2CTR trusted recipe invokes the documented PS-X EXE lifter and bundles its private generated C output. Existing recompilation recipes remain intact. New opt-in `azahar-test` and `luma-snapshot` commands invoke reviewed external QA tools and retain local evidence. `rt64-build` orchestrates existing reviewed N64 native projects and `stereo-shift` calculates bounded stereo geometry. External SDK execution and hardware validation remain pending; this is not a claim of complete integration.
 
 [Community integration guide and credits](docs/COMMUNITY_INTEGRATION.md)

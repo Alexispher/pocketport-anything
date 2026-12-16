@@ -160,3 +160,27 @@ jobs:
           name: pocketport-performance-3dsx
           path: examples/performance-benchmark/performance.3dsx
           if-no-files-found: error
+
+  emulator:
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketport-performance-3dsx
+          path: emulator-qa
+      - name: Run owned fixture in isolated Azahar container
+        run: |
+          cp examples/performance-benchmark/smoke.json emulator-qa/
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/emulator-qa:/work" -w /work --entrypoint sh ghcr.io/michvllni/mcp-azahar:0.1.1 -euc '
+            trap "mcp-azahar stop || true" EXIT
+            mcp-azahar launch performance.3dsx
+            mcp-azahar sequence smoke.json --json > sequence-report.json
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pocketport-azahar-performance-evidence
+          path: emulator-qa/
+          if-no-files-found: error
