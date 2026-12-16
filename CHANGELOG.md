@@ -1,5 +1,9 @@
 # Changelog
 
+## Game Developer Toolkit — 2026-12-16
+
+- Add original bounded world residency planning and optional entity scheduling, native fixture integration and host negative contracts. No game-specific compatibility or hardware speedup claimed.
+
 ## Native Reconstruction — 2026-12-16
 
 - Add trusted local DarkSouls3DS build/verify adapter, artifact hash, synthetic contract test and attribution. No upstream source or game assets imported; real upstream execution pending.

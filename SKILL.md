@@ -197,3 +197,8 @@ Read `docs/COMMUNITY_INTEGRATION.md`; use `community-tools`, `community-inspect`
 ## Native reconstruction route
 
 When direct recompilation is unsuitable, inspect existing native reconstructions before rejecting a title. Use `reconstruct-ds` for a reviewed DarkSouls3DS checkout; see `docs/NATIVE_RECONSTRUCTION.md`. Prefer executable experiments over research-only output; distinguish upstream gameplay from PPA validation and check licensing before reuse.
+
+
+## Original games and existing ports
+
+Read docs/GAME_DEVELOPER_TOOLKIT.md. Use the same reusable native components for original homebrew and existing ports; integrate one measured subsystem at a time. Keep critical simulation independent of optional entity scheduling and actual residency/I/O ownership explicit.
