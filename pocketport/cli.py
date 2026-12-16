@@ -50,6 +50,7 @@ from .image_map import image_map, extract_code
 from .retro_blocks import lift_file as lift_retro_file, ISAS as RETRO_ISAS
 from .port_workflow import investigate, record_attempt, project_status, proof_gate
 from subprocess import TimeoutExpired
+from .community import catalog, inspect_local, preflight
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -60,6 +61,12 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "community-tools":
+        return catalog(args.platform)
+    if args.cmd == "community-inspect":
+        return inspect_local(args.tool, Path(args.root))
+    if args.cmd == "community-preflight":
+        return preflight()
     if args.cmd == "investigate":
         return investigate(Path(args.input), args.target, args.source, args.game, args.max_files)
     if args.cmd == "project-note":
@@ -301,6 +308,12 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    community = commands.add_parser("community-tools", help="List community integration candidates")
+    community.add_argument("--platform", choices=("any", "ps1", "n64", "xbox360"), default="any")
+    inspect_community = commands.add_parser("community-inspect", help="Hash local upstream metadata without execution")
+    inspect_community.add_argument("tool")
+    inspect_community.add_argument("root")
+    commands.add_parser("community-preflight", help="Discover installed tool executable paths")
     inv = commands.add_parser("investigate", help="Generate structured, read-only port investigation tasks")
     inv.add_argument("input")
     inv.add_argument("--target", required=True)

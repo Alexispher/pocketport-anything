@@ -21,6 +21,12 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update — Community Integration (December 16, 2026)
+
+A community-driven expansion: 13 upstream tools mapped into PS1/N64 recompilation, native graphics, agent-assisted research and validation routes. New CLI commands `community-tools`, `community-inspect` and `community-preflight` provide structured selection, local metadata hashes and executable discovery. Existing recompilation recipes remain intact. External SDK execution and hardware validation remain pending; this is not a claim of complete integration.
+
+[Community integration guide and credits](docs/COMMUNITY_INTEGRATION.md)
+
 ## 🚀 Performance Engineering — December 15, 2026
 
 Use PPA to diagnose and improve existing 3DS ports as well as create new ones. The new [performance engineering guide](docs/PERFORMANCE_ENGINEERING.md) surveys 17 third-party cases and source-adaptation precedents, with source links and concrete next experiments. New tools include measured bottleneck triage, matched-phase comparisons, explicit FSM-to-C99 dispatch, order-preserving adjacent draw merging and bounded required-first prefetch planning, exact static mesh compaction, texture payload budgets and conservative AABB visibility. SNES joins the platform research matrix (22 profiles). See the guide for scope. Real per-game speedups are not yet measured.
