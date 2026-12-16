@@ -51,6 +51,7 @@ from .retro_blocks import lift_file as lift_retro_file, ISAS as RETRO_ISAS
 from .port_workflow import investigate, record_attempt, project_status, proof_gate
 from subprocess import TimeoutExpired
 from .community import catalog, inspect_local, preflight
+from .community_qa import azahar_test, luma_snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -61,6 +62,10 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "azahar-test":
+        return azahar_test(args.binary, args.app, args.sequence, args.out, elf=args.elf, trusted=args.execute_trusted_tools, timeout=args.timeout)
+    if args.cmd == "luma-snapshot":
+        return luma_snapshot(args.bridge, args.out, trusted=args.execute_trusted_tools, timeout=args.timeout)
     if args.cmd == "community-tools":
         return catalog(args.platform)
     if args.cmd == "community-inspect":
@@ -308,6 +313,17 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    az = commands.add_parser("azahar-test", help="Run reviewed MCP-Azahar sequence in an isolated session")
+    for name in ("binary", "app", "sequence", "out"):
+        az.add_argument(name)
+    az.add_argument("--elf")
+    az.add_argument("--timeout", type=int, default=120)
+    az.add_argument("--execute-trusted-tools", action="store_true")
+    lu = commands.add_parser("luma-snapshot", help="Capture authorized console QA snapshot via existing remote bridge")
+    lu.add_argument("bridge")
+    lu.add_argument("out")
+    lu.add_argument("--timeout", type=int, default=30)
+    lu.add_argument("--execute-trusted-tools", action="store_true")
     community = commands.add_parser("community-tools", help="List community integration candidates")
     community.add_argument("--platform", choices=("any", "ps1", "n64", "xbox360"), default="any")
     inspect_community = commands.add_parser("community-inspect", help="Hash local upstream metadata without execution")

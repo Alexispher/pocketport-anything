@@ -44,3 +44,14 @@ The existing trusted recipe runner now supports PSX2CTR's documented `lift_ps1.p
 ```sh
 pocketport run-recipe examples/recipes/recomp-psx2ctr.json --source /private/ps1-input --cache /private/ps1-cache --execute-trusted-tools
 ```
+
+## Executable QA adapters
+
+Use the installed, reviewed [mcp-azahar](https://github.com/michvllni/mcp-azahar) binary (michvllni; GPL-3.0-or-later, separate process). The documented launch/sequence/stop CLI is invoked in a unique session with isolated state. Azahar RPC is unauthenticated: isolate the network/firewall before running. Sequence files are trusted inputs and can modify emulator state; keep all outputs private. Exit zero is a sequence result, not gameplay certification. The Luma snapshot adapter invokes the original Python bridge's ping/info/shot commands only, using existing private configuration on an authorized isolated LAN. It never installs firmware, manipulates memory or uploads files.
+
+```sh
+pocketport azahar-test /opt/mcp-azahar game.3dsx smoke.json private-qa --elf game.elf --execute-trusted-tools
+pocketport luma-snapshot /private/luma3ds-remote/bridge/3ds private-console-qa --execute-trusted-tools
+```
+
+Research references: [RT64-3DS port guide](https://github.com/oneup03/rt64-3ds/blob/main/docs/porting-a-game.md), [Donkey Kong 64](https://github.com/oneup03/Donkey-Kong-64-3D), [Banjo](https://github.com/oneup03/BanjoRecomp3D), [Goemon](https://github.com/oneup03/Goemon64Recomp3D), [MCP-Azahar](https://github.com/michvllni/mcp-azahar), [Luma remote](https://github.com/affemitwaffe091/luma3ds-remote). Upstream reports are not PPA validation. New adapter contract tests simulate external calls; real emulator and console tests are pending. Previous PSX2CTR adapter commit passed both host/native and Skyrim CI workflows (49805391561, 49805391681).
