@@ -174,7 +174,7 @@ jobs:
         run: |
           cp examples/performance-benchmark/smoke.json emulator-qa/
           docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/emulator-qa:/work" -w /work --entrypoint sh ghcr.io/michvllni/mcp-azahar:0.1.1 -euc '
-            trap "mcp-azahar stop || true" EXIT
+            trap "mcp-azahar logs --tail 200 > emulator.log 2>&1 || true; mcp-azahar screenshot --screen both -o diagnostic.png || true; mcp-azahar stop || true" EXIT
             mcp-azahar launch performance.3dsx
             mcp-azahar sequence smoke.json --json > sequence-report.json
           '

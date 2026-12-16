@@ -25,7 +25,12 @@ int main(void) {
     const char *qa = batch&&stream&&cull ? "PPA_PERFORMANCE_PASS" : "PPA_PERFORMANCE_FAIL";
     svcOutputDebugString(qa, (int)strlen(qa));
     printf("START: exit\n");
+    unsigned qa_frames = 0;
     while(aptMainLoop()) {
+        if (++qa_frames >= 60) {
+            svcOutputDebugString(qa, (int)strlen(qa));
+            qa_frames = 0;
+        }
         hidScanInput(); if(hidKeysDown()&KEY_START) break;
         gspWaitForVBlank(); gfxSwapBuffers();
     }
