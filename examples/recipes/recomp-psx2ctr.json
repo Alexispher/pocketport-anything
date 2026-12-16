@@ -1,0 +1,32 @@
+{
+  "environment_id": "REPLACE_WITH_REVIEWED_UPSTREAM_REVISION_AND_DEPENDENCY_FINGERPRINT",
+  "steps": [
+    {
+      "id": "recompile-psx2ctr",
+      "tool": "python",
+      "args": [
+        "{in:adapter}",
+        "psx2ctr",
+        "--execute-trusted-tools",
+        "--tool",
+        "{in:tool}",
+        "--config",
+        "{in:config}",
+        "--elf",
+        "{in:exe}",
+        "--out",
+        "{out:code}"
+      ],
+      "inputs": {
+        "adapter": "source:recomp_bundle.py",
+        "tool": "source:PSX2CTR/tools/lift_ps1.py",
+        "config": "source:game/game_config.json",
+        "exe": "source:game/authorized.psxexe"
+      },
+      "outputs": {
+        "code": "psx2ctr-private-code.zip"
+      },
+      "timeout": 3600
+    }
+  ]
+}

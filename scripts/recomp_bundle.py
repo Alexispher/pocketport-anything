@@ -113,6 +113,13 @@ def run(mode, output, *, trusted=False, tool=None, config=None, context=None,
             args=[regular(tool),conf]
             if mode=="xenon": args.append(regular(context))
             invoke(args,work)
+        elif mode=="psx2ctr":
+            if not tool or not config or not elf:
+                raise ValueError("Missing PSX2CTR lifter, game config or authorized PS-X EXE")
+            if bindings or context or loader or lifter:
+                raise ValueError("Unexpected PSX2CTR arguments")
+            invoke([sys.executable, regular(tool), "--config", regular(config),
+                    "--exe", regular(elf), "--out", generated], work)
         elif mode=="ps3":
             if not elf or not loader or not lifter:
                 raise ValueError("Missing authorized ELF or upstream Python scripts")
@@ -133,7 +140,7 @@ def run(mode, output, *, trusted=False, tool=None, config=None, context=None,
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("provider",choices=("n64","xenon","ps3"))
+    p.add_argument("provider",choices=("n64","xenon","ps3","psx2ctr"))
     p.add_argument("--out",required=True)
     p.add_argument("--tool")
     p.add_argument("--config")

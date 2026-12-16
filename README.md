@@ -23,7 +23,7 @@
 
 ## 🚀 New Update — Community Integration (December 16, 2026)
 
-A community-driven expansion: 13 upstream tools mapped into PS1/N64 recompilation, native graphics, agent-assisted research and validation routes. New CLI commands `community-tools`, `community-inspect` and `community-preflight` provide structured selection, local metadata hashes and executable discovery. Existing recompilation recipes remain intact. External SDK execution and hardware validation remain pending; this is not a claim of complete integration.
+A community-driven expansion: 13 upstream tools mapped into PS1/N64 recompilation, native graphics, agent-assisted research and validation routes. New CLI commands `community-tools`, `community-inspect` and `community-preflight` provide structured selection, local metadata hashes and executable discovery. A new PSX2CTR trusted recipe invokes the documented PS-X EXE lifter and bundles its private generated C output. Existing recompilation recipes remain intact. External SDK execution and hardware validation remain pending; this is not a claim of complete integration.
 
 [Community integration guide and credits](docs/COMMUNITY_INTEGRATION.md)
 

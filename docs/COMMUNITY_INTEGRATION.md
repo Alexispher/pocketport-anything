@@ -36,3 +36,11 @@ Thank you to oneup03, Otherwise-Owl-5100, affemitwaffe0 (GitHub affemitwaffe091)
 ## Evidence
 
 New commands are metadata/preflight only; real upstream execution, full CI, emulator and hardware validation pending at commit creation.
+
+## PSX2CTR executable adapter
+
+The existing trusted recipe runner now supports PSX2CTR's documented `lift_ps1.py --config ... --exe ... --out ...` interface. Use `examples/recipes/recomp-psx2ctr.json` after reviewing the actual upstream checkout, Python imports and game config; copy the adapter into your private source workspace. Declare and fingerprint transitive inputs. Only generated C is bundled; the native PAL, disc extraction, overlays and title-specific hooks remain separate steps. The test uses a synthetic stand-in, not the actual upstream lifter.
+
+```sh
+pocketport run-recipe examples/recipes/recomp-psx2ctr.json --source /private/ps1-input --cache /private/ps1-cache --execute-trusted-tools
+```
