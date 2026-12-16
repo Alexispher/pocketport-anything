@@ -52,6 +52,7 @@ from .port_workflow import investigate, record_attempt, project_status, proof_ga
 from subprocess import TimeoutExpired
 from .community import catalog, inspect_local, preflight
 from .community_qa import azahar_test, luma_snapshot
+from .community_native import stereo_shift, rt64_build
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -62,6 +63,10 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "stereo-shift":
+        return stereo_shift(args.depth, args.convergence, args.separation, slider=args.slider)
+    if args.cmd == "rt64-build":
+        return rt64_build(args.cmake, args.source, args.toolchain, args.out, trusted=args.execute_trusted_tools, timeout=args.timeout)
     if args.cmd == "azahar-test":
         return azahar_test(args.binary, args.app, args.sequence, args.out, elf=args.elf, trusted=args.execute_trusted_tools, timeout=args.timeout)
     if args.cmd == "luma-snapshot":
@@ -313,6 +318,15 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    st = commands.add_parser("stereo-shift", help="Calculate bounded symmetric stereo pixel shifts")
+    for name in ("depth", "convergence", "separation"):
+        st.add_argument(name, type=float)
+    st.add_argument("--slider", type=float, default=1.0)
+    rt = commands.add_parser("rt64-build", help="Build reviewed existing RT64-3DS game CMake project")
+    for name in ("cmake", "source", "toolchain", "out"):
+        rt.add_argument(name)
+    rt.add_argument("--timeout", type=int, default=900)
+    rt.add_argument("--execute-trusted-tools", action="store_true")
     az = commands.add_parser("azahar-test", help="Run reviewed MCP-Azahar sequence in an isolated session")
     for name in ("binary", "app", "sequence", "out"):
         az.add_argument(name)

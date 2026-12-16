@@ -2,7 +2,7 @@
 
 ## Community Integration — 2026-12-16 (PR #20)
 
-- Add 13-tool catalog, attribution, metadata inspection, trusted PSX2CTR recipe, MCP-Azahar sequence adapter and Luma remote snapshot adapter.
+- Add 13-tool catalog, attribution, metadata inspection, trusted PSX2CTR recipe, MCP-Azahar sequence adapter, Luma remote snapshot adapter, RT64 CMake build orchestration and bounded stereo geometry.
 - Previous PSX2CTR adapter commit passed host/native and Skyrim CI; new QA contract tests and real external sessions require separate validation.
 
 

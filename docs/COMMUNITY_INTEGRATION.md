@@ -55,3 +55,14 @@ pocketport luma-snapshot /private/luma3ds-remote/bridge/3ds private-console-qa -
 ```
 
 Research references: [RT64-3DS port guide](https://github.com/oneup03/rt64-3ds/blob/main/docs/porting-a-game.md), [Donkey Kong 64](https://github.com/oneup03/Donkey-Kong-64-3D), [Banjo](https://github.com/oneup03/BanjoRecomp3D), [Goemon](https://github.com/oneup03/Goemon64Recomp3D), [MCP-Azahar](https://github.com/michvllni/mcp-azahar), [Luma remote](https://github.com/affemitwaffe091/luma3ds-remote). Upstream reports are not PPA validation. New adapter contract tests simulate external calls; real emulator and console tests are pending. Previous PSX2CTR adapter commit passed both host/native and Skyrim CI workflows (49805391561, 49805391681).
+
+## Native N64 build and stereo helpers
+
+`rt64-build` configures and builds an existing reviewed title-specific CMake project with its supplied devkitARM toolchain. Follow oneup03's port guide for N64ModernRuntime patches, generated sources, GameDesc, RSP dispatch and links to `recomp_3ds rt64_3ds`. The adapter does not create those title-specific components. It checks 3DSX magic and hashes artifacts; it is not a full binary validator. `stereo-shift` implements bounded symmetric pixel offsets based on the clip-space geometry explained in oneup03's Dynamic3D skill, not a renderer or depth-sampling controller. Zero slider disables disparity. The default clamp is an engineering test value, not a measured comfort threshold. Test matrix convention, per-eye output, HUD depth and physical slider on console.
+
+```sh
+pocketport rt64-build /usr/bin/cmake /private/game/platform/3ds /private/rt64-3ds/cmake/devkitARM-3ds.cmake private-build --execute-trusted-tools
+pocketport stereo-shift 8 10 0.05 --slider 0.5
+```
+
+Original references: https://github.com/oneup03/3D-Skills/blob/main/dynamic3d/SKILL.md and https://github.com/oneup03/rt64-3ds. No third-party source is bundled. Synthetic build contract and stereo arithmetic tests are included; real runtime link and display tests remain outstanding.
