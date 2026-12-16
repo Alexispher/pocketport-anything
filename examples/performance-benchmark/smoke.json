@@ -8,13 +8,20 @@
       }
     },
     {
+      "press": "A",
+      "for": "300ms"
+    },
+    {
+      "log_contains": {
+        "text": "PPA_INPUT_A_RECEIVED",
+        "timeout": "10s"
+      }
+    },
+    {
       "screenshot": {
         "screen": "both",
         "output": "performance.png"
       }
-    },
-    {
-      "press": "START"
     }
   ]
 }

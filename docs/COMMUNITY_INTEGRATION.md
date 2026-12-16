@@ -76,3 +76,7 @@ Further independent research leads (not PPA compatibility): [leonzordhue/N64-3DS
 ### Emulator CI timing correction
 
 The first real run (49818111931) launched Azahar successfully but timed out waiting for a new debug line (exit 3). The upstream sequence only observes new lines; the original fixture emitted its marker once before the sequence could start. The fixture now repeats its actual computed PASS/FAIL marker every 60 VBlanks. Cleanup captures logs and a diagnostic screenshot even on failure. This is a timing hypothesis, not proof of successful emulation; the assertion remains mandatory.
+
+### Input and shutdown correction
+
+Run 49819173978 reached step 3, establishing that the performance marker and screenshot steps passed. START closes the application before the RPC client can release the button, causing connection refusal. The sequence now presses non-exiting A and requires a fresh debug marker from the actual HID handler before capturing the screenshot; the existing container cleanup stops Azahar. The new assertion must pass before the workflow succeeds.

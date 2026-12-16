@@ -31,7 +31,13 @@ int main(void) {
             svcOutputDebugString(qa, (int)strlen(qa));
             qa_frames = 0;
         }
-        hidScanInput(); if(hidKeysDown()&KEY_START) break;
+        hidScanInput();
+        u32 pressed = hidKeysDown();
+        if (pressed & KEY_A) {
+            const char *input = "PPA_INPUT_A_RECEIVED";
+            svcOutputDebugString(input, (int)strlen(input));
+        }
+        if (pressed & KEY_START) break;
         gspWaitForVBlank(); gfxSwapBuffers();
     }
     gfxExit();
