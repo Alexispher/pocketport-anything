@@ -200,3 +200,8 @@ For static PPMG geometry, use `mesh-compact` only when external vertex identity 
 ## Community tool selection (2026-12-16)
 
 Read `docs/COMMUNITY_INTEGRATION.md`; use `community-tools`, `community-inspect` and `community-preflight` before selecting upstream tools. Metadata hashes and PATH checks are not runtime evidence. Review licenses, pin revisions and discover real tool interfaces before running external code. Keep Luma remote optional and isolated.
+
+
+## Native reconstruction route
+
+When direct recompilation is unsuitable, inspect existing native reconstructions before rejecting a title. Use `reconstruct-ds` for a reviewed DarkSouls3DS checkout; see `docs/NATIVE_RECONSTRUCTION.md`. Prefer executable experiments over research-only output; distinguish upstream gameplay from PPA validation and check licensing before reuse.

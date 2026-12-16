@@ -1,5 +1,9 @@
 # Changelog
 
+## Native Reconstruction — 2026-12-16
+
+- Add trusted local DarkSouls3DS build/verify adapter, artifact hash, synthetic contract test and attribution. No upstream source or game assets imported; real upstream execution pending.
+
 ## Community Integration — 2026-12-16 (PR #20)
 
 - Add real emulator CI gate for the owned performance benchmark using MCP-Azahar 0.1.1, debug marker and screenshot evidence; execution pending.
