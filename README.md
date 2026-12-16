@@ -21,6 +21,14 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update — Game Developer Toolkit (December 16, 2026)
+
+Original MIT C99 world residency planning and distance-staggered optional entity updates, usable by existing ports and new homebrew. Integrated into the native performance fixture and mandatory emulator CI, with additional negative tests. Credits: bukovinianforest and oneup03 for architectural references. [Integration guide](docs/GAME_DEVELOPER_TOOLKIT.md). New CI pending.
+
+## 🚀 New Update — Native Reconstruction (December 16, 2026)
+
+Build an existing reviewed native game reconstruction rather than assuming direct binary translation is mandatory. New `reconstruct-ds` adapter orchestrates DarkSouls3DS's local build and distribution verification, with private outputs and SHA-256 evidence. Credit: bukovinianforest. See [Native reconstruction](docs/NATIVE_RECONSTRUCTION.md). Real upstream execution and game validation remain pending.
+
 ## 🚀 New Update — Community Integration (December 16, 2026)
 
 **New real-emulator CI gate:** the owned performance fixture emits a debug success marker; an isolated pinned MCP-Azahar container launches the native artifact, asserts the marker and captures screenshots. Results pending CI; not a commercial-game test.

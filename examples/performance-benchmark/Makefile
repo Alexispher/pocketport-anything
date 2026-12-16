@@ -11,7 +11,7 @@ CFLAGS := $(ARCH) -D__3DS__ -std=c99 -O2 -g -Wall -Wextra -Werror -I$(DEVKITPRO)
 LDFLAGS := $(ARCH) -specs=3dsx.specs -L$(DEVKITPRO)/libctru/lib
 .PHONY: all clean
 all: performance.3dsx
-performance.elf: main.c $(CORE)/pp_perf.c $(CORE)/pp_visibility.c
+performance.elf: main.c $(CORE)/pp_perf.c $(CORE)/pp_visibility.c $(CORE)/pp_world.c
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) -lctru -lm -o $@
 performance.3dsx: performance.elf
 	3dsxtool $< $@

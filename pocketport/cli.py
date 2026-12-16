@@ -53,6 +53,7 @@ from subprocess import TimeoutExpired
 from .community import catalog, inspect_local, preflight
 from .community_qa import azahar_test, luma_snapshot
 from .community_native import stereo_shift, rt64_build
+from .reconstruction import reconstruct_ds
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -63,6 +64,8 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "reconstruct-ds":
+        return reconstruct_ds(args.checkout, args.out, game=args.game, runtime_only=args.runtime_only, trusted=args.execute_trusted_tools, timeout=args.timeout)
     if args.cmd == "stereo-shift":
         return stereo_shift(args.depth, args.convergence, args.separation, slider=args.slider)
     if args.cmd == "rt64-build":
@@ -318,6 +321,14 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    reconstruction = commands.add_parser("reconstruct-ds", help="Build reviewed DarkSouls3DS runtime or private game adaptation")
+    reconstruction.add_argument("checkout")
+    reconstruction.add_argument("out")
+    mode = reconstruction.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--game")
+    mode.add_argument("--runtime-only", action="store_true")
+    reconstruction.add_argument("--execute-trusted-tools", action="store_true")
+    reconstruction.add_argument("--timeout", type=int, default=3600)
     st = commands.add_parser("stereo-shift", help="Calculate bounded symmetric stereo pixel shifts")
     for name in ("depth", "convergence", "separation"):
         st.add_argument(name, type=float)

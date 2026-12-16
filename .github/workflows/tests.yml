@@ -19,9 +19,13 @@ jobs:
           sudo apt-get install -y ffmpeg
       - run: python -m pip install -e . -r requirements-optional.txt
       - run: python -m unittest discover -s tests -v
+      - name: Run spatial residency and entity scheduling contracts
+        run: |
+          cc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined -I runtime/core tests/native/test_world.c runtime/core/pp_world.c -o "$RUNNER_TEMP/world"
+          "$RUNNER_TEMP/world"
       - name: Run original performance helper fixture on host
         run: |
-          cc -std=c99 -Wall -Wextra -Werror -I runtime/core examples/performance-benchmark/main.c runtime/core/pp_perf.c runtime/core/pp_visibility.c -lm -o "$RUNNER_TEMP/performance"
+          cc -std=c99 -Wall -Wextra -Werror -I runtime/core examples/performance-benchmark/main.c runtime/core/pp_perf.c runtime/core/pp_visibility.c runtime/core/pp_world.c -lm -o "$RUNNER_TEMP/performance"
           "$RUNNER_TEMP/performance"
       - name: End-to-end CLI smoke test (owned fixture only)
         run: |
