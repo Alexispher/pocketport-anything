@@ -33,7 +33,7 @@ class UpdateTests(unittest.TestCase):
         if args == ("rev-parse", "FETCH_HEAD"):
             return self.remote
         if args[0] == "merge":
-            self.assertEqual(args, ("merge", "--ff-only", self.remote))
+            self.assertEqual(args, ("merge", "--ff-only", "--no-overwrite-ignore", self.remote))
             self.local = self.remote
             return ""
         self.fail(str(args))
