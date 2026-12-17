@@ -1,5 +1,9 @@
 # Changelog
 
+## New Update #1 — Performance Engineering cycle 2 — 2026-12-17
+
+- Add single-owner telemetry ring, opt-in Core 1 worker lifecycle and protected visual LOD adapter for meshoptimizer. Preserve existing session diagnostics, spatial residency, entity scheduling and emulator smoke contracts. Physical-device performance and game-specific speedups remain unverified.
+
 ## Gameplay Session Diagnostics — 2026-12-17
 
 - Add read-only perf-session for repeated workload cycles, memory trends, effect/entity timings, render scale and explicit suspend/resume latency. Include regression fixtures and integration guidance; no device speedup or automatic fixes claimed.

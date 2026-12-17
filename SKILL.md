@@ -206,3 +206,7 @@ When direct recompilation is unsuitable, inspect existing native reconstructions
 ## Original games and existing ports
 
 Read docs/GAME_DEVELOPER_TOOLKIT.md. Use the same reusable native components for original homebrew and existing ports; integrate one measured subsystem at a time. Keep critical simulation independent of optional entity scheduling and actual residency/I/O ownership explicit.
+
+## Performance telemetry and visual LOD
+
+For telemetry, Core 1 workers and visual LOD, read `docs/PERFORMANCE_CYCLE2.md`. Measure existing wait boundaries separately from GPU execution. Only opt in to APT CPU quota changes with one owner and restore after join. Preserve original collision and reference geometry, lock visual mesh borders and seams, and verify actual hardware behavior before claiming speedups.

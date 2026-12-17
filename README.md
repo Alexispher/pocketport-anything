@@ -21,6 +21,10 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update #1 — Performance Engineering Cycle 2 (December 17, 2026)
+
+Adds a caller-owned frame telemetry ring with native system ticks and CSV output, an opt-in Core 1 worker lifecycle helper, and a meshoptimizer visual LOD adapter with locked borders and attribute seams. Preserves existing CLI commands and native performance smoke checks. See [integration contracts](docs/PERFORMANCE_CYCLE2.md). Host validation: all 264 tests passed; the pinned meshoptimizer adapter reduced an original test grid from 242 to 120 triangles while preserving its protected boundaries. Physical-device behavior and game-specific speedups require testing.
+
 ## 🚀 New Update — Gameplay Session Diagnostics (December 17, 2026)
 
 Diagnose progressive slowdown after retries, declining free memory, expensive graphical effects, crowded scenes, changing render scale and slow HOME/sleep transitions. The new `perf-session` command analyzes recorded telemetry across repeated workloads and measures explicit suspend/resume intervals without counting intentional sleep as a stall.
