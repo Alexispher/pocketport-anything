@@ -30,6 +30,7 @@ from .port_assessment import assess_project, load_controls, control_coverage
 from .build_diagnostics import diagnose_file
 from .field_lab import analyze_frames, audit_field_manifest
 from .performance import diagnose as perf_diagnose, compare as perf_compare
+from .session_performance import analyze_session
 from .fsm_compile import compile_file as compile_fsm_file
 from .geometry_budget import compact_mesh, budget_file as texture_budget_file
 from .port_build import native_build, package_native
@@ -143,6 +144,8 @@ def run(args: argparse.Namespace) -> dict:
     if args.cmd == "perf-diagnose":
         reserve={k:v for k,v in (("heap_free_kb",args.heap_reserve),("linear_free_kb",args.linear_reserve),("vram_free_kb",args.vram_reserve)) if v is not None}
         return perf_diagnose(Path(args.csv),args.target_fps,reserve)
+    if args.cmd == "perf-session":
+        return analyze_session(Path(args.csv), args.target_fps, args.lifecycle_budget_ms)
     if args.cmd == "perf-compare":
         return perf_compare(Path(args.before),Path(args.after),args.target_fps)
     if args.cmd == "profile-frames":
@@ -457,6 +460,10 @@ def parser() -> argparse.ArgumentParser:
     pd.add_argument("--heap-reserve",type=float)
     pd.add_argument("--linear-reserve",type=float)
     pd.add_argument("--vram-reserve",type=float)
+    ps = commands.add_parser("perf-session", help="Analyze repeated gameplay cycles and lifecycle latency")
+    ps.add_argument("csv")
+    ps.add_argument("--target-fps", type=int, choices=(20,30,60), default=30)
+    ps.add_argument("--lifecycle-budget-ms", type=float, default=1000)
     pc = commands.add_parser("perf-compare",help="Compare matched-phase telemetry captures")
     pc.add_argument("before")
     pc.add_argument("after")
