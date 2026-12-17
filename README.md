@@ -239,6 +239,12 @@ For a private artifact/evidence manifest from an actual test run, use:
 
 These commands are **read-only analyzers**; they neither record a console nor certify gameplay from a filename or a reported pass. The native gameplay systems described in the playbook are implementation goals unless specifically backed by code and tests.
 
+## Updating PocketPort Anything
+
+For official Git checkouts on `main`, run `python -m pocketport check-update` to compare your checkout with the official upstream revision. Run `python -m pocketport update` to explicitly fetch and fast-forward a clean checkout. Local changes, untracked files and forks are not overwritten; divergent histories are refused. For older checkouts, first use `git pull --ff-only` from the official repository (after backing up local work). Non-editable Python installations must be reinstalled separately.
+
+Update requests contact GitHub only when explicitly invoked. There is no client usage telemetry, background tracking or automatic installation. Aggregate clone statistics, if published, come from GitHub repository traffic, not from PPA installations.
+
 ## 🌌 The vision
 
 **What if an AI coding agent could investigate *any* game, understand what makes it run, locate reusable implementations, plan a Nintendo 3DS adaptation, build the necessary components, and prove what actually works?**
