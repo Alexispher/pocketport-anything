@@ -1,5 +1,9 @@
 # Changelog
 
+## Gameplay Session Diagnostics — 2026-12-17
+
+- Add read-only perf-session for repeated workload cycles, memory trends, effect/entity timings, render scale and explicit suspend/resume latency. Include regression fixtures and integration guidance; no device speedup or automatic fixes claimed.
+
 ## Game Developer Toolkit — 2026-12-16
 
 - Add original bounded world residency planning and optional entity scheduling, native fixture integration and host negative contracts. No game-specific compatibility or hardware speedup claimed.
