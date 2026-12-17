@@ -21,6 +21,16 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update — Gameplay Session Diagnostics (December 17, 2026)
+
+Diagnose progressive slowdown after retries, declining free memory, expensive graphical effects, crowded scenes, changing render scale and slow HOME/sleep transitions. The new `perf-session` command analyzes recorded telemetry across repeated workloads and measures explicit suspend/resume intervals without counting intentional sleep as a stall.
+
+```sh
+pocketport perf-session session.csv --target-fps 30
+```
+
+**Verified:** 257/257 host regression tests passed, including five new session diagnostics tests; native PSX fixture and Skyrim CI workflows passed. Actual game instrumentation and on-device performance validation remain separate. [Integration guide](docs/SESSION_DIAGNOSTICS.md) · [CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/50111774083).
+
 ## 🚀 New Update — Game Developer Toolkit (December 16, 2026)
 
 Original MIT C99 world residency planning and distance-staggered optional entity updates, usable by existing ports and new homebrew. Integrated into the native performance fixture and mandatory emulator CI, with additional negative tests. Credits: bukovinianforest and oneup03 for architectural references. [Integration guide](docs/GAME_DEVELOPER_TOOLKIT.md). New CI pending.
