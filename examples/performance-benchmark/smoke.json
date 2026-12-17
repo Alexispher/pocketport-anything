@@ -1,0 +1,27 @@
+{
+  "name": "ppa-performance-owned-smoke",
+  "steps": [
+    {
+      "log_contains": {
+        "text": "PPA_PERFORMANCE_PASS",
+        "timeout": "20s"
+      }
+    },
+    {
+      "press": "A",
+      "for": "300ms"
+    },
+    {
+      "log_contains": {
+        "text": "PPA_INPUT_A_RECEIVED",
+        "timeout": "10s"
+      }
+    },
+    {
+      "screenshot": {
+        "screen": "both",
+        "output": "performance.png"
+      }
+    }
+  ]
+}

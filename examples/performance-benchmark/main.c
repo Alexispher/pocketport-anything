@@ -1,11 +1,11 @@
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include "pp_perf.h"
+#include "pp_world.h"
 #include "pp_visibility.h"
 #ifdef __3DS__
 #include "pp_telemetry.h"
-#endif
-#ifdef __3DS__
 #include <3ds.h>
 #endif
 int main(void) {
@@ -22,6 +22,12 @@ int main(void) {
     PPPlane planes[6]={{1,0,0,1},{-1,0,0,1},{0,1,0,1},{0,-1,0,1},{0,0,1,1},{0,0,-1,1}};
     PPAabb inside={{0,0,0},{.5f,.5f,.5f}},outside={{2,0,0},{3,1,1}};
     int cull=pp_aabb_visible(&inside,planes)==1 && pp_aabb_visible(&outside,planes)==0;
+    PPWorldChunk chunks[]={{1,40,0,0,1},{2,30,1,0,0},{3,20,2,0,1},{4,10,9,0,1}};
+    uint32_t load[4],evict[4]; size_t ln,en;
+    int world=pp_world_plan(chunks,4,0,0,1,2,90,load,4,&ln,evict,4,&en)==0 && ln==1 && load[0]==2 && en==1 && evict[0]==4;
+    PPEntity actor={3,9,0,0};
+    int ai=pp_entity_due(&actor,0,0,1,2,1)==1 && pp_entity_due(&actor,0,0,1,2,2)==0;
+    printf("World residency: %s\nEntity scheduling: %s\n",world?"PASS":"FAIL",ai?"PASS":"FAIL");
     printf("PPA Performance checks\nDraw merging: %s\nPrefetch plan: %s\nAABB visibility: %s\n",batch?"PASS":"FAIL",stream?"PASS":"FAIL",cull?"PASS":"FAIL");
 #ifdef __3DS__
     PPFrameSample storage[1]; PPTelemetry telemetry;
@@ -31,12 +37,25 @@ int main(void) {
     int tickok=pp_telemetry_init(&telemetry,storage,1,pp_tick_frequency())==0 && pp_telemetry_push(&telemetry,&sample)==0;
     printf("Telemetry tick capture: %s\n",tickok?"PASS":"FAIL");
     batch=batch&&tickok;
+    const char *qa = batch&&stream&&cull&&world&&ai ? "PPA_PERFORMANCE_PASS" : "PPA_PERFORMANCE_FAIL";
+    svcOutputDebugString(qa, (int)strlen(qa));
     printf("START: exit\n");
+    unsigned qa_frames = 0;
     while(aptMainLoop()) {
-        hidScanInput(); if(hidKeysDown()&KEY_START) break;
+        if (++qa_frames >= 60) {
+            svcOutputDebugString(qa, (int)strlen(qa));
+            qa_frames = 0;
+        }
+        hidScanInput();
+        u32 pressed = hidKeysDown();
+        if (pressed & KEY_A) {
+            const char *input = "PPA_INPUT_A_RECEIVED";
+            svcOutputDebugString(input, (int)strlen(input));
+        }
+        if (pressed & KEY_START) break;
         gspWaitForVBlank(); gfxSwapBuffers();
     }
     gfxExit();
 #endif
-    return batch&&stream&&cull?0:1;
+    return batch&&stream&&cull&&world&&ai?0:1;
 }

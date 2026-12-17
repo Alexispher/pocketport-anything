@@ -30,6 +30,7 @@ from .port_assessment import assess_project, load_controls, control_coverage
 from .build_diagnostics import diagnose_file
 from .field_lab import analyze_frames, audit_field_manifest
 from .performance import diagnose as perf_diagnose, compare as perf_compare
+from .session_performance import analyze_session
 from .fsm_compile import compile_file as compile_fsm_file
 from .geometry_budget import compact_mesh, budget_file as texture_budget_file
 from .mesh_lod import simplify as mesh_lod
@@ -51,6 +52,11 @@ from .image_map import image_map, extract_code
 from .retro_blocks import lift_file as lift_retro_file, ISAS as RETRO_ISAS
 from .port_workflow import investigate, record_attempt, project_status, proof_gate
 from subprocess import TimeoutExpired
+from .community import catalog, inspect_local, preflight
+from .community_qa import azahar_test, luma_snapshot
+from .community_native import stereo_shift, rt64_build
+from .reconstruction import reconstruct_ds
+from .updater import check_update, update
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -61,6 +67,26 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "check-update":
+        return check_update(ROOT)
+    if args.cmd == "update":
+        return update(ROOT)
+    if args.cmd == "reconstruct-ds":
+        return reconstruct_ds(args.checkout, args.out, game=args.game, runtime_only=args.runtime_only, trusted=args.execute_trusted_tools, timeout=args.timeout)
+    if args.cmd == "stereo-shift":
+        return stereo_shift(args.depth, args.convergence, args.separation, slider=args.slider)
+    if args.cmd == "rt64-build":
+        return rt64_build(args.cmake, args.source, args.toolchain, args.out, trusted=args.execute_trusted_tools, timeout=args.timeout)
+    if args.cmd == "azahar-test":
+        return azahar_test(args.binary, args.app, args.sequence, args.out, elf=args.elf, trusted=args.execute_trusted_tools, timeout=args.timeout)
+    if args.cmd == "luma-snapshot":
+        return luma_snapshot(args.bridge, args.out, trusted=args.execute_trusted_tools, timeout=args.timeout)
+    if args.cmd == "community-tools":
+        return catalog(args.platform)
+    if args.cmd == "community-inspect":
+        return inspect_local(args.tool, Path(args.root))
+    if args.cmd == "community-preflight":
+        return preflight()
     if args.cmd == "investigate":
         return investigate(Path(args.input), args.target, args.source, args.game, args.max_files)
     if args.cmd == "project-note":
@@ -126,6 +152,8 @@ def run(args: argparse.Namespace) -> dict:
     if args.cmd == "perf-diagnose":
         reserve={k:v for k,v in (("heap_free_kb",args.heap_reserve),("linear_free_kb",args.linear_reserve),("vram_free_kb",args.vram_reserve)) if v is not None}
         return perf_diagnose(Path(args.csv),args.target_fps,reserve)
+    if args.cmd == "perf-session":
+        return analyze_session(Path(args.csv), args.target_fps, args.lifecycle_budget_ms)
     if args.cmd == "perf-compare":
         return perf_compare(Path(args.before),Path(args.after),args.target_fps)
     if args.cmd == "profile-frames":
@@ -304,6 +332,42 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    commands.add_parser("check-update", help="Check the official Git revision (network, no local changes)")
+    commands.add_parser("update", help="Explicitly fast-forward a clean official main checkout")
+    reconstruction = commands.add_parser("reconstruct-ds", help="Build reviewed DarkSouls3DS runtime or private game adaptation")
+    reconstruction.add_argument("checkout")
+    reconstruction.add_argument("out")
+    mode = reconstruction.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--game")
+    mode.add_argument("--runtime-only", action="store_true")
+    reconstruction.add_argument("--execute-trusted-tools", action="store_true")
+    reconstruction.add_argument("--timeout", type=int, default=3600)
+    st = commands.add_parser("stereo-shift", help="Calculate bounded symmetric stereo pixel shifts")
+    for name in ("depth", "convergence", "separation"):
+        st.add_argument(name, type=float)
+    st.add_argument("--slider", type=float, default=1.0)
+    rt = commands.add_parser("rt64-build", help="Build reviewed existing RT64-3DS game CMake project")
+    for name in ("cmake", "source", "toolchain", "out"):
+        rt.add_argument(name)
+    rt.add_argument("--timeout", type=int, default=900)
+    rt.add_argument("--execute-trusted-tools", action="store_true")
+    az = commands.add_parser("azahar-test", help="Run reviewed MCP-Azahar sequence in an isolated session")
+    for name in ("binary", "app", "sequence", "out"):
+        az.add_argument(name)
+    az.add_argument("--elf")
+    az.add_argument("--timeout", type=int, default=120)
+    az.add_argument("--execute-trusted-tools", action="store_true")
+    lu = commands.add_parser("luma-snapshot", help="Capture authorized console QA snapshot via existing remote bridge")
+    lu.add_argument("bridge")
+    lu.add_argument("out")
+    lu.add_argument("--timeout", type=int, default=30)
+    lu.add_argument("--execute-trusted-tools", action="store_true")
+    community = commands.add_parser("community-tools", help="List community integration candidates")
+    community.add_argument("--platform", choices=("any", "ps1", "n64", "xbox360"), default="any")
+    inspect_community = commands.add_parser("community-inspect", help="Hash local upstream metadata without execution")
+    inspect_community.add_argument("tool")
+    inspect_community.add_argument("root")
+    commands.add_parser("community-preflight", help="Discover installed tool executable paths")
     inv = commands.add_parser("investigate", help="Generate structured, read-only port investigation tasks")
     inv.add_argument("input")
     inv.add_argument("--target", required=True)
@@ -413,6 +477,10 @@ def parser() -> argparse.ArgumentParser:
     pd.add_argument("--heap-reserve",type=float)
     pd.add_argument("--linear-reserve",type=float)
     pd.add_argument("--vram-reserve",type=float)
+    ps = commands.add_parser("perf-session", help="Analyze repeated gameplay cycles and lifecycle latency")
+    ps.add_argument("csv")
+    ps.add_argument("--target-fps", type=int, choices=(20,30,60), default=30)
+    ps.add_argument("--lifecycle-budget-ms", type=float, default=1000)
     pc = commands.add_parser("perf-compare",help="Compare matched-phase telemetry captures")
     pc.add_argument("before")
     pc.add_argument("after")

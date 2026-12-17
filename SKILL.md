@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## Gameplay session diagnostics
+
+Use perf-session and docs/SESSION_DIAGNOSTICS.md for repeated workload cycles, memory decline, effect/entity costs, render scale and lifecycle latency. Require actual engine instrumentation and same-build tests; never infer causation from heuristics.
+
 ## Performance engineering
 
 Read `docs/PERFORMANCE_ENGINEERING.md` and `knowledge/port_bottlenecks.json`. Reproduce a specific workload, collect stage timings and memory, use `perf-diagnose` and `perf-compare`, and test semantic equivalence before adopting any optimization. Use `fsm-compile` only for explicit, verified state/event mappings; `pp_perf` helpers require valid render state and resource contracts. Do not copy upstream implementations without license review or claim FPS improvements without matched real-device evidence.
@@ -189,5 +193,20 @@ Read `docs/PORT_WORKFLOW.md`. Use `investigate` for local evidence and structure
 
 For static PPMG geometry, use `mesh-compact` only when external vertex identity is irrelevant; use `texture-budget` for explicit payload planning, and `runtime/core/pp_visibility.c` only for presentation culling. Preserve collision, game speed and simulation. SNES research uses existing licensed game-specific reconstructions first.
 
+## Community tool selection (2026-12-16)
+
+Read `docs/COMMUNITY_INTEGRATION.md`; use `community-tools`, `community-inspect` and `community-preflight` before selecting upstream tools. Metadata hashes and PATH checks are not runtime evidence. Review licenses, pin revisions and discover real tool interfaces before running external code. Keep Luma remote optional and isolated.
+
+
+## Native reconstruction route
+
+When direct recompilation is unsuitable, inspect existing native reconstructions before rejecting a title. Use `reconstruct-ds` for a reviewed DarkSouls3DS checkout; see `docs/NATIVE_RECONSTRUCTION.md`. Prefer executable experiments over research-only output; distinguish upstream gameplay from PPA validation and check licensing before reuse.
+
+
+## Original games and existing ports
+
+Read docs/GAME_DEVELOPER_TOOLKIT.md. Use the same reusable native components for original homebrew and existing ports; integrate one measured subsystem at a time. Keep critical simulation independent of optional entity scheduling and actual residency/I/O ownership explicit.
+
+## Performance telemetry and visual LOD
 
 For telemetry, Core 1 workers and visual LOD, read `docs/PERFORMANCE_CYCLE2.md`. Measure existing wait boundaries separately from GPU execution. Only opt in to APT CPU quota changes with one owner and restore after join. Preserve original collision and reference geometry, lock visual mesh borders and seams, and verify actual hardware behavior before claiming speedups.

@@ -27,6 +27,10 @@ December 15, 2026. This extension is meant for existing native ports as well as 
 
 See [machine-readable catalogue](../knowledge/port_bottlenecks.json). Some reports are historical and may already have been fixed; inspect current source and version before attributing any symptom.
 
+## Gameplay session diagnostics
+
+Use [perf-session](SESSION_DIAGNOSTICS.md) for repeated scene/retry cycles, gradual slowdown, effect/entity cost, render scale and explicit suspension/resumption intervals. It analyzes supplied telemetry; it does not capture or fix games.
+
 ## Implemented tools
 
 ```sh

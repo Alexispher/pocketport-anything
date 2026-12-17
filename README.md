@@ -21,9 +21,35 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
-## Performance Engineering — cycle 2
+## 🚀 New Update #1 — Performance Engineering Cycle 2 (December 17, 2026)
 
-Adds a caller-owned frame telemetry ring with native system ticks and CSV output, an opt-in Core 1 worker lifecycle helper, and a meshoptimizer visual LOD adapter with locked borders and attribute seams. See [integration contracts](docs/PERFORMANCE_CYCLE2.md). Hardware behavior and game-specific speedups require testing.
+Adds a caller-owned frame telemetry ring with native system ticks and CSV output, an opt-in Core 1 worker lifecycle helper, and a meshoptimizer visual LOD adapter with locked borders and attribute seams. Preserves existing CLI commands and native performance smoke checks. See [integration contracts](docs/PERFORMANCE_CYCLE2.md). Host validation: all 264 tests passed; the pinned meshoptimizer adapter reduced an original test grid from 242 to 120 triangles while preserving its protected boundaries. Physical-device behavior and game-specific speedups require testing.
+
+## 🚀 New Update — Gameplay Session Diagnostics (December 17, 2026)
+
+Diagnose progressive slowdown after retries, declining free memory, expensive graphical effects, crowded scenes, changing render scale and slow HOME/sleep transitions. The new `perf-session` command analyzes recorded telemetry across repeated workloads and measures explicit suspend/resume intervals without counting intentional sleep as a stall.
+
+```sh
+pocketport perf-session session.csv --target-fps 30
+```
+
+**Verified:** 257/257 host regression tests passed, including five new session diagnostics tests; native PSX fixture and Skyrim CI workflows passed. Actual game instrumentation and on-device performance validation remain separate. [Integration guide](docs/SESSION_DIAGNOSTICS.md) · [CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/50111774083).
+
+## 🚀 New Update — Game Developer Toolkit (December 16, 2026)
+
+Original MIT C99 world residency planning and distance-staggered optional entity updates, usable by existing ports and new homebrew. Integrated into the native performance fixture and mandatory emulator CI, with additional negative tests. Credits: bukovinianforest and oneup03 for architectural references. [Integration guide](docs/GAME_DEVELOPER_TOOLKIT.md). New CI pending.
+
+## 🚀 New Update — Native Reconstruction (December 16, 2026)
+
+Build an existing reviewed native game reconstruction rather than assuming direct binary translation is mandatory. New `reconstruct-ds` adapter orchestrates DarkSouls3DS's local build and distribution verification, with private outputs and SHA-256 evidence. Credit: bukovinianforest. See [Native reconstruction](docs/NATIVE_RECONSTRUCTION.md). Real upstream execution and game validation remain pending.
+
+## 🚀 New Update — Community Integration (December 16, 2026)
+
+**New real-emulator CI gate:** the owned performance fixture emits a debug success marker; an isolated pinned MCP-Azahar container launches the native artifact, asserts the marker and captures screenshots. Results pending CI; not a commercial-game test.
+
+A community-driven expansion: 13 upstream tools mapped into PS1/N64 recompilation, native graphics, agent-assisted research and validation routes. New CLI commands `community-tools`, `community-inspect` and `community-preflight` provide structured selection, local metadata hashes and executable discovery. A new PSX2CTR trusted recipe invokes the documented PS-X EXE lifter and bundles its private generated C output. Existing recompilation recipes remain intact. New opt-in `azahar-test` and `luma-snapshot` commands invoke reviewed external QA tools and retain local evidence. `rt64-build` orchestrates existing reviewed N64 native projects and `stereo-shift` calculates bounded stereo geometry. External SDK execution and hardware validation remain pending; this is not a claim of complete integration.
+
+[Community integration guide and credits](docs/COMMUNITY_INTEGRATION.md)
 
 ## 🚀 Performance Engineering — December 15, 2026
 
@@ -216,6 +242,12 @@ For a private artifact/evidence manifest from an actual test run, use:
     python -m pocketport field-audit /path/to/field-manifest.json
 
 These commands are **read-only analyzers**; they neither record a console nor certify gameplay from a filename or a reported pass. The native gameplay systems described in the playbook are implementation goals unless specifically backed by code and tests.
+
+## Updating PocketPort Anything
+
+For official Git checkouts on `main`, run `python -m pocketport check-update` to compare your checkout with the official upstream revision. Run `python -m pocketport update` to explicitly fetch and fast-forward a clean checkout. Local changes, untracked files and forks are not overwritten; divergent histories are refused. For older checkouts, first use `git pull --ff-only` from the official repository (after backing up local work). Non-editable Python installations must be reinstalled separately.
+
+Update requests contact GitHub only when explicitly invoked. There is no client usage telemetry, background tracking or automatic installation. Aggregate clone statistics, if published, come from GitHub repository traffic, not from PPA installations.
 
 ## 🌌 The vision
 

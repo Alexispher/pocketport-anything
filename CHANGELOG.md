@@ -1,8 +1,28 @@
 # Changelog
 
-## Performance Engineering cycle 2 — 2026-12-15
+## New Update #1 — Performance Engineering cycle 2 — 2026-12-17
 
-- Add single-owner telemetry ring, opt-in Core 1 worker lifecycle and protected visual LOD adapter for meshoptimizer; device execution pending.
+- Add single-owner telemetry ring, opt-in Core 1 worker lifecycle and protected visual LOD adapter for meshoptimizer. Preserve existing session diagnostics, spatial residency, entity scheduling and emulator smoke contracts. Physical-device performance and game-specific speedups remain unverified.
+
+## Gameplay Session Diagnostics — 2026-12-17
+
+- Add read-only perf-session for repeated workload cycles, memory trends, effect/entity timings, render scale and explicit suspend/resume latency. Include regression fixtures and integration guidance; no device speedup or automatic fixes claimed.
+
+## Game Developer Toolkit — 2026-12-16
+
+- Add original bounded world residency planning and optional entity scheduling, native fixture integration and host negative contracts. No game-specific compatibility or hardware speedup claimed.
+
+## Native Reconstruction — 2026-12-16
+
+- Add trusted local DarkSouls3DS build/verify adapter, artifact hash, synthetic contract test and attribution. No upstream source or game assets imported; real upstream execution pending.
+
+## Community Integration — 2026-12-16 (PR #20)
+
+- Add real emulator CI gate for the owned performance benchmark using MCP-Azahar 0.1.1, debug marker and screenshot evidence; execution pending.
+
+- Add 13-tool catalog, attribution, metadata inspection, trusted PSX2CTR recipe, MCP-Azahar sequence adapter, Luma remote snapshot adapter, RT64 CMake build orchestration and bounded stereo geometry.
+- Previous PSX2CTR adapter commit passed host/native and Skyrim CI; new QA contract tests and real external sessions require separate validation.
+
 
 ## 0.5.0 follow-up — Performance Engineering (2026-12-15)
 

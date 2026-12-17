@@ -28,9 +28,13 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/meshoptimizer" rev-parse HEAD)" = 6daea4695c48338363b08022d2fb15deaef6ac09
           c++ -O2 -std=c++17 -I "$RUNNER_TEMP/meshoptimizer/src" scripts/meshopt_ppmg.cpp "$RUNNER_TEMP/meshoptimizer"/src/*.cpp -o "$RUNNER_TEMP/ppa-meshopt"
           PYTHONPATH=. python scripts/test_meshopt_lod.py "$RUNNER_TEMP/ppa-meshopt"
+      - name: Run spatial residency and entity scheduling contracts
+        run: |
+          cc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined -I runtime/core tests/native/test_world.c runtime/core/pp_world.c -o "$RUNNER_TEMP/world"
+          "$RUNNER_TEMP/world"
       - name: Run original performance helper fixture on host
         run: |
-          cc -std=c99 -Wall -Wextra -Werror -I runtime/core examples/performance-benchmark/main.c runtime/core/pp_perf.c runtime/core/pp_visibility.c -lm -o "$RUNNER_TEMP/performance"
+          cc -std=c99 -Wall -Wextra -Werror -I runtime/core examples/performance-benchmark/main.c runtime/core/pp_perf.c runtime/core/pp_visibility.c runtime/core/pp_world.c -lm -o "$RUNNER_TEMP/performance"
           "$RUNNER_TEMP/performance"
       - name: End-to-end CLI smoke test (owned fixture only)
         run: |
@@ -168,4 +172,28 @@ jobs:
         with:
           name: pocketport-performance-3dsx
           path: examples/performance-benchmark/performance.3dsx
+          if-no-files-found: error
+
+  emulator:
+    needs: native
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketport-performance-3dsx
+          path: emulator-qa
+      - name: Run owned fixture in isolated Azahar container
+        run: |
+          cp examples/performance-benchmark/smoke.json emulator-qa/
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/emulator-qa:/work" -w /work --entrypoint sh ghcr.io/michvllni/mcp-azahar:0.1.1 -euc '
+            trap "mcp-azahar logs --tail 200 > emulator.log 2>&1 || true; mcp-azahar screenshot --screen both -o diagnostic.png || true; mcp-azahar stop || true" EXIT
+            mcp-azahar launch performance.3dsx
+            mcp-azahar sequence smoke.json --json > sequence-report.json
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pocketport-azahar-performance-evidence
+          path: emulator-qa/
           if-no-files-found: error
