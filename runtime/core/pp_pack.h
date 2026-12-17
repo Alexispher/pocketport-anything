@@ -12,4 +12,11 @@ int pp_pack_open(PPPack *pack, FILE *file);
  * Caller serializes access to the shared FILE. */
 int pp_pack_size(PPPack *pack, uint32_t id, uint32_t *size);
 int pp_pack_read(PPPack *pack, uint32_t id, void *dst, size_t capacity);
+/* Read a nonempty byte range into a caller-owned buffer of at least length bytes.
+ * Verifies CRC32 over the ENTIRE resource, using 1 KiB stack scratch and no heap.
+ * O(resource size) I/O per call; prefer one full read or independently packed
+ * chunks for frequent random access. dst may be modified on failure.
+ * Same serialization requirement as pp_pack_read. */
+int pp_pack_read_range(PPPack *pack, uint32_t id, uint32_t offset,
+                       void *dst, size_t length);
 #endif

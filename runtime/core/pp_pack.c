@@ -60,15 +60,47 @@ int pp_pack_size(PPPack *p, uint32_t id, uint32_t *size) {
     if (!size || !find(p, id, &r)) return 0;
     *size = r.size; return 1;
 }
+/* A 64-byte lookup table replaces eight bit iterations per byte. */
+static uint32_t crc_update(uint32_t crc, const unsigned char *data, size_t n) {
+    static const uint32_t table[16] = {
+        0x00000000u, 0x1db71064u, 0x3b6e20c8u, 0x26d930acu,
+        0x76dc4190u, 0x6b6b51f4u, 0x4db26158u, 0x5005713cu,
+        0xedb88320u, 0xf00f9344u, 0xd6d6a3e8u, 0xcb61b38cu,
+        0x9b64c2b0u, 0x86d3d2d4u, 0xa00ae278u, 0xbdbdf21cu
+    };
+    while (n--) {
+        crc ^= *data++;
+        crc = (crc >> 4) ^ table[crc & 15u];
+        crc = (crc >> 4) ^ table[crc & 15u];
+    }
+    return crc;
+}
 int pp_pack_read(PPPack *p, uint32_t id, void *dst, size_t capacity) {
     Record r;
-    uint32_t crc = 0xffffffffu, i, j;
-    unsigned char *bytes = dst;
     if (!dst || !find(p, id, &r) || r.size > capacity ||
         fseek(p->file, (long)r.offset, SEEK_SET) || fread(dst, 1, r.size, p->file) != r.size) return 0;
-    for (i = 0; i < r.size; ++i) {
-        crc ^= bytes[i];
-        for (j = 0; j < 8; ++j) crc = (crc >> 1) ^ (0xedb88320u & (0u - (crc & 1u)));
+    return (crc_update(0xffffffffu, dst, r.size) ^ 0xffffffffu) == r.crc;
+}
+int pp_pack_read_range(PPPack *p, uint32_t id, uint32_t offset,
+                       void *dst, size_t length) {
+    Record r;
+    unsigned char scratch[1024];
+    unsigned char *out = dst;
+    uint32_t pos = 0, end, crc = 0xffffffffu;
+    if (!dst || !length || !find(p, id, &r) || offset > r.size ||
+        length > r.size - offset ||
+        fseek(p->file, (long)r.offset, SEEK_SET)) return 0;
+    end = offset + (uint32_t)length;
+    /* Verify the entire payload, including bytes outside the requested range. */
+    while (pos < r.size) {
+        uint32_t n = r.size - pos, lo, hi;
+        if (n > sizeof scratch) n = sizeof scratch;
+        if (fread(scratch, 1, n, p->file) != n) return 0;
+        crc = crc_update(crc, scratch, n);
+        lo = offset > pos ? offset : pos;
+        hi = end < pos + n ? end : pos + n;
+        if (lo < hi) memcpy(out + (lo - offset), scratch + (lo - pos), hi - lo);
+        pos += n;
     }
     return (crc ^ 0xffffffffu) == r.crc;
 }

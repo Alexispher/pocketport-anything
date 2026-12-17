@@ -19,6 +19,12 @@ PPPACK1 uses a 12-byte little-endian header (8-byte magic PPPACK1 followed by NU
 
 Compile runtime/core/pp_pack.c with the project and include pp_pack.h. Open a private SD or RomFS pack using fopen, call pp_pack_open, obtain the resource size with pp_pack_size, allocate from a bounded pool, then call pp_pack_read with that capacity. Only use the buffer after success. Close the FILE when done. Serialize access to the shared FILE. The reader uses bounds checks and CRC32, not cryptographic authentication; run the host verifier before installation. No automatic asynchronous streaming or cache eviction is provided. Benchmark read and CRC cost on hardware.
 
+### Bounded-memory verified range reads
+
+When only a small part of a resource is needed and a full allocation is not practical, use `pp_pack_read_range(&pack, id, offset, buffer, length)`. The destination must hold at least length bytes. It verifies the CRC32 of the entire resource, including bytes outside the range, with 1 KiB of stack scratch and no heap allocation. A zero-length or out-of-bounds range fails; do not use a destination after any failed read. The same stream serialization contract applies.
+
+This trades I/O for reduced destination memory: every call scans the entire resource. For frequent random access, pack independent chunks or cache a verified resource instead. Both read APIs use a 64-byte CRC lookup table; device timing improvement is not yet measured. The CRC remains an accidental-corruption check, not authentication.
+
 ## 2. Model memory before implementing a large world
 
 ```json
