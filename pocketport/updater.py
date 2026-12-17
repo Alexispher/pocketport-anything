@@ -65,7 +65,7 @@ def update(root: Path) -> dict:
     if _git(root, "rev-parse", "HEAD") != before:
         raise RuntimeError("HEAD changed during fetch; no update applied.")
     if before != target:
-        _git(root, "merge", "--ff-only", target)
+        _git(root, "merge", "--ff-only", "--no-overwrite-ignore", target)
     after = _git(root, "rev-parse", "HEAD")
     return {
         "status": "updated" if after != before else ("up-to-date" if after == target else "local-ahead"),
