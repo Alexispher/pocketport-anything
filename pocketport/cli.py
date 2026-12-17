@@ -55,6 +55,7 @@ from .community import catalog, inspect_local, preflight
 from .community_qa import azahar_test, luma_snapshot
 from .community_native import stereo_shift, rt64_build
 from .reconstruction import reconstruct_ds
+from .updater import check_update, update
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -65,6 +66,10 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "check-update":
+        return check_update(ROOT)
+    if args.cmd == "update":
+        return update(ROOT)
     if args.cmd == "reconstruct-ds":
         return reconstruct_ds(args.checkout, args.out, game=args.game, runtime_only=args.runtime_only, trusted=args.execute_trusted_tools, timeout=args.timeout)
     if args.cmd == "stereo-shift":
@@ -324,6 +329,8 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    commands.add_parser("check-update", help="Check the official Git revision (network, no local changes)")
+    commands.add_parser("update", help="Explicitly fast-forward a clean official main checkout")
     reconstruction = commands.add_parser("reconstruct-ds", help="Build reviewed DarkSouls3DS runtime or private game adaptation")
     reconstruction.add_argument("checkout")
     reconstruction.add_argument("out")
