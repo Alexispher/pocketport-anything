@@ -79,6 +79,26 @@ jobs:
               assert (w.getnchannels(), w.getframerate(), w.getsampwidth(), w.getnframes()) == (1, 16000, 2, 1600)
           print("FFmpeg recipe CLI: PASS")
           PY
+      - name: Generate and execute CLI function projects for three ISAs
+        run: |
+          mkdir "$RUNNER_TEMP/functions"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"functions"
+          for isa,code in (("arm64","0000018bc0035fd6"),("x86-64","488d0437c3"),("mips32","0085102103e0000800000000")):
+              (p/(isa+".bin")).write_bytes(bytes.fromhex(code))
+          PY
+          for isa in arm64 x86-64 mips32; do
+            python -m pocketport function-project "$RUNNER_TEMP/functions/$isa.bin" --isa "$isa" --arg 19 --arg 23 --expect 42 --out "$RUNNER_TEMP/functions/$isa"
+            python -m pocketport function-build "$RUNNER_TEMP/functions/$isa" --execute-trusted-build
+            rm "$RUNNER_TEMP/functions/$isa/function-host"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: function-projects
+          path: ${{ runner.temp }}/functions/
+          if-no-files-found: error
       - name: Generate and exercise guest scoring adapters
         run: PYTHONPATH=. python scripts/function_smoke.py "$RUNNER_TEMP/guest-score"
       - name: Generate and run original multi-ISA fixture
@@ -172,6 +192,27 @@ jobs:
           path: examples/frontier-benchmark/frontier.3dsx
           if-no-files-found: error
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: function-projects
+          path: function-projects
+      - name: Cross-compile all three CLI function projects
+        run: |
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          for isa in arm64 x86-64 mips32; do
+            PYTHONPATH=. python3 -m pocketport function-build "function-projects/$isa" --native --execute-trusted-build
+            test "$(head -c 4 function-projects/$isa/function.3dsx)" = "3DSX"
+            cat "function-projects/$isa/native-evidence.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketport-function-3dsx
+          path: |
+            function-projects/*/function.3dsx
+            function-projects/*/native-build.log
+            function-projects/*/native-evidence.json
+            function-projects/*/smoke.json
+          if-no-files-found: error
       - name: Build Star Catcher with translated AArch64 scoring
         run: |
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
@@ -218,4 +259,23 @@ jobs:
         with:
           name: pocketport-azahar-performance-evidence
           path: emulator-qa/
+          if-no-files-found: error
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketport-function-3dsx
+          path: function-qa
+      - name: Execute translated functions in Azahar
+        run: |
+          for isa in arm64 x86-64 mips32; do
+            docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/function-qa/$isa:/work" -w /work --entrypoint sh ghcr.io/michvllni/mcp-azahar:0.1.1 -euc '
+              trap "mcp-azahar logs --tail 200 > emulator.log 2>&1 || true; mcp-azahar stop || true" EXIT
+              mcp-azahar launch function.3dsx
+              mcp-azahar sequence smoke.json --json > sequence-report.json
+            '
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pocketport-azahar-function-evidence
+          path: function-qa/
           if-no-files-found: error

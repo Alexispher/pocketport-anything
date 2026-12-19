@@ -15,7 +15,7 @@ authors = [{name = "PocketPort Anything contributors"}]
 pocketport = "pocketport.cli:main"
 
 [tool.setuptools.package-data]
-pocketport = ["guest64.h"]
+pocketport = ["guest64.h", "function_runner.c"]
 
 [tool.setuptools.packages.find]
 include = ["pocketport*"]
