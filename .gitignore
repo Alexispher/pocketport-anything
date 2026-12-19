@@ -232,3 +232,12 @@ work-private/
 examples/psx-benchmark/generated.c
 examples/psx-benchmark/benchmark.elf
 examples/psx-benchmark/benchmark.3dsx
+
+# Owned native-function and graphics fixtures
+examples/psx-benchmark/generated_extended.c
+examples/graphics-benchmark/shader.c
+examples/graphics-benchmark/shader.shbin
+examples/graphics-benchmark/graphics.elf
+examples/graphics-benchmark/graphics.3dsx
+examples/source-port/build-host/
+release-payload/
