@@ -8,7 +8,7 @@
 #if FLT_RADIX != 2 || FLT_MANT_DIG != 24 || DBL_MANT_DIG != 53
 #error Expected binary32 and binary64
 #endif
-enum { PP64_OK, PP64_BUDGET, PP64_PC, PP64_MEMORY, PP64_STATE, PP64_FLAGS, PP64_FP };
+enum { PP64_OK, PP64_BUDGET, PP64_PC, PP64_MEMORY, PP64_STATE, PP64_FLAGS, PP64_FP, PP64_SERVICE };
 enum { PP64_V=1, PP64_C=2, PP64_Z=4, PP64_N=8, PP64_P=16, PP64_A=32 };
 typedef struct {
     uint64_t r[32], pc;

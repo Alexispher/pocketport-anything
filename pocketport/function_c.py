@@ -117,6 +117,13 @@ def lower(i: Insn, arm: bool):
         add("if (!pp_range(sp,base,len,8)) return PP64_MEMORY;")
         return "ram+(size_t)(sp-base)"
 
+    if op == "service":
+        add("if (!service) return PP64_SERVICE;")
+        add(f"int status=service(context,s,ram,len,base,{int(arm)});")
+        add("if (status==2) { s->pc=UINT64_MAX; return PP64_OK; }")
+        add("if (status!=1) return PP64_SERVICE;")
+        add(f"s->pc={pc};")
+        return lines
     if op in ("call", "return", "jump"):
         if op == "return" and not arm:
             at = stack_pointer(reg(4))
@@ -275,7 +282,10 @@ static inline int pp_target(uint64_t pc) {{
     default: return 0;
     }
 }
-int pp64_run(PP64State *s, uint8_t *ram, size_t len, uint64_t base, uint32_t budget) {
+typedef int (*PP64Service)(void *,PP64State *,uint8_t *,size_t,uint64_t,int);
+int pp64_run_services(PP64State *s, uint8_t *ram, size_t len, uint64_t base, uint32_t budget,
+                      PP64Service service,void *context) {
+    (void)service; (void)context;
     if (!s || !ram || base>UINT64_MAX-len) return PP64_STATE;
     if (s->pc==UINT64_MAX) return PP64_OK;
     while (budget--) {
@@ -288,6 +298,9 @@ int pp64_run(PP64State *s, uint8_t *ram, size_t len, uint64_t base, uint32_t bud
         }
     }
     return PP64_BUDGET;
+}
+int pp64_run(PP64State *s,uint8_t *ram,size_t len,uint64_t base,uint32_t budget) {
+    return pp64_run_services(s,ram,len,base,budget,NULL,NULL);
 }
 """)
     return "\n".join(src)

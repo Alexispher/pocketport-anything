@@ -71,8 +71,9 @@ def lift_file(source,out,isa,abi=None,base=0x1000,entry=None,endian="big"):
 
 
 def create(source,out,*,isa,abi=None,base=0x1000,entry=None,endian="big",
-           ram_base=0x8000,ram_bytes=65536,image=None,args=(),expected=None,steps=100000):
-    c,graph,sha=translation(source,isa,abi,base,entry,endian)
+           ram_base=0x8000,ram_bytes=65536,image=None,args=(),expected=None,steps=100000,
+           _translation=None,_data=None,_services=False,_asset=b""):
+    c,graph,sha=_translation or translation(source,isa,abi,base,entry,endian)
     mips=isa=="mips32"
     limit=0xffffffff if mips else MASK
     if not 1024<=ram_bytes<=MAX_RAM or not 0<=ram_base<=limit-ram_bytes or ram_base%16:
@@ -83,7 +84,7 @@ def create(source,out,*,isa,abi=None,base=0x1000,entry=None,endian="big",
         raise ValueError("Invalid expected result")
     if not 1<=steps<=100000000:
         raise ValueError("Invalid execution budget")
-    data=b""
+    data=_data if _data is not None else b""
     if image:
         p=Path(image)
         if p.is_symlink() or not p.is_file() or p.stat().st_size>MAX_IMAGE:
@@ -103,7 +104,13 @@ def create(source,out,*,isa,abi=None,base=0x1000,entry=None,endian="big",
         write_json(d/"graph.json",graph)
         array=",\n".join(",".join(str(v) for v in data[i:i+32]) for i in range(0,len(data),32)) or "0"
         values=",".join(f"UINT64_C({a})" for a in args) or "0"
+        asset_array=",".join(str(x) for x in _asset) or "0"
         (d/"inputs.h").write_text(f'''#define PP_MIPS32 {int(mips)}
+#define PP_EXEC_SERVICES {int(_services)}
+#define PP_SERVICE_ASSET_BYTES {len(_asset)}u
+#if PP_EXEC_SERVICES
+static const uint8_t pp_service_asset[]={{{asset_array}}};
+#endif
 #define PP_GUEST_BIG {int(endian=="big")}
 #define PP_RAM_BASE UINT64_C({ram_base})
 #define PP_RAM_BYTES {ram_bytes}u
@@ -120,7 +127,7 @@ static const uint64_t pp_args[]={{{values}}};
         ]})
         manifest={"schema":SCHEMA,"isa":isa,"abi":graph["abi"],"code_sha256":sha,
                   "image_sha256":digest(data),"ram_bytes":ram_bytes,"ram_base":ram_base,
-                  "steps":steps,"expected":expected,"hardware":"UNVERIFIED_ON_HW",
+                  "steps":steps,"expected":expected,"services":bool(_services),"service_asset_sha256":digest(_asset),"hardware":"UNVERIFIED_ON_HW",
                   "files":{name:file_hash(d/name) for name in FILES}}
         write_json(d/"project.json",manifest)
         if p.exists() or p.is_symlink():

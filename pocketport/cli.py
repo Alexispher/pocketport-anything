@@ -81,6 +81,9 @@ def run(args: argparse.Namespace) -> dict:
         return fp.create(args.input,args.out,isa=args.isa,abi=args.abi,base=args.base,entry=args.entry,
                          endian=args.endian,ram_base=args.ram_base,ram_bytes=args.ram_bytes,
                          image=args.ram_image,args=args.arg,expected=args.expect,steps=args.steps)
+    if args.cmd == "executable-project":
+        from .executable import create
+        return create(args.input,args.out,indirect_targets=args.indirect_target,args=args.arg,expected=args.expect,steps=args.steps,services=args.ppa_services,asset=args.asset)
     if args.cmd == "function-build":
         return fp.build(args.project,native=args.native,trusted=args.execute_trusted_build,timeout=args.timeout)
     if args.cmd == "pack-audit":
@@ -377,6 +380,15 @@ def parser() -> argparse.ArgumentParser:
             lift.add_argument("--arg",type=number,action="append",default=[])
             lift.add_argument("--expect",type=number)
             lift.add_argument("--steps",type=number,default=100000)
+    exe=commands.add_parser("executable-project",help="Load fixed-address ELF64/PE64 and discover reachable code")
+    exe.add_argument("input")
+    exe.add_argument("--out",required=True)
+    exe.add_argument("--indirect-target",type=number,action="append",default=[])
+    exe.add_argument("--arg",type=number,action="append",default=[])
+    exe.add_argument("--expect",type=number)
+    exe.add_argument("--steps",type=number,default=100000)
+    exe.add_argument("--ppa-services",action="store_true",help="Enable explicit PPA trap ABI, not an OS syscall ABI")
+    exe.add_argument("--asset",help="Embed one read-only file for the PPA service ABI")
     fb=commands.add_parser("function-build",help="Build and execute host or cross-compile native function project")
     fb.add_argument("project")
     fb.add_argument("--native",action="store_true")
