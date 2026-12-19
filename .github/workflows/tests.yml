@@ -25,8 +25,13 @@ jobs:
           "$RUNNER_TEMP/world"
       - name: Run original performance helper fixture on host
         run: |
-          cc -std=c99 -Wall -Wextra -Werror -I runtime/core examples/performance-benchmark/main.c runtime/core/pp_perf.c runtime/core/pp_visibility.c runtime/core/pp_world.c -lm -o "$RUNNER_TEMP/performance"
+          cc -std=c99 -Wall -Wextra -Werror -I runtime/core examples/performance-benchmark/main.c runtime/core/pp_perf.c runtime/core/pp_visibility.c runtime/core/pp_world.c runtime/core/pp_scene_gate.c -lm -o "$RUNNER_TEMP/performance"
           "$RUNNER_TEMP/performance"
+      - name: Scene integrity CLI smoke test (owned fixture only)
+        run: |
+          python examples/scene-integrity/generate.py "$RUNNER_TEMP/scene-integrity"
+          python -m pocketport pack-audit "$RUNNER_TEMP/scene-integrity/contract.json" "$RUNNER_TEMP/scene-integrity/manifest.json" "$RUNNER_TEMP/scene-integrity"
+          python -m pocketport scene-compare "$RUNNER_TEMP/scene-integrity/reference.json" "$RUNNER_TEMP/scene-integrity/candidate.json" --tolerance-ms 25
       - name: End-to-end CLI smoke test (owned fixture only)
         run: |
           python -m pocketport psx-fixture "$RUNNER_TEMP/sample.exe"

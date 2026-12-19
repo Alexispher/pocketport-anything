@@ -3,6 +3,7 @@
 #include <string.h>
 #include "pp_perf.h"
 #include "pp_world.h"
+#include "pp_scene_gate.h"
 #include "pp_visibility.h"
 #ifdef __3DS__
 #include <3ds.h>
@@ -26,10 +27,17 @@ int main(void) {
     int world=pp_world_plan(chunks,4,0,0,1,2,90,load,4,&ln,evict,4,&en)==0 && ln==1 && load[0]==2 && en==1 && evict[0]==4;
     PPEntity actor={3,9,0,0};
     int ai=pp_entity_due(&actor,0,0,1,2,1)==1 && pp_entity_due(&actor,0,0,1,2,2)==0;
+    PPSceneGate gate; uint64_t epoch;
+    pp_scene_init(&gate,1);
+    int scene = pp_scene_begin(&gate,2,3,&epoch)==1 &&
+        pp_scene_complete(&gate,epoch,1,1)==1 && !pp_scene_commit(&gate,epoch,1) &&
+        gate.active==1 && pp_scene_complete(&gate,epoch,2,1)==1 &&
+        !pp_scene_commit(&gate,epoch,0) && pp_scene_commit(&gate,epoch,1) && gate.active==2;
+    printf("Scene integrity gate: %s\n",scene?"PASS":"FAIL");
     printf("World residency: %s\nEntity scheduling: %s\n",world?"PASS":"FAIL",ai?"PASS":"FAIL");
     printf("PPA Performance checks\nDraw merging: %s\nPrefetch plan: %s\nAABB visibility: %s\n",batch?"PASS":"FAIL",stream?"PASS":"FAIL",cull?"PASS":"FAIL");
 #ifdef __3DS__
-    const char *qa = batch&&stream&&cull&&world&&ai ? "PPA_PERFORMANCE_PASS" : "PPA_PERFORMANCE_FAIL";
+    const char *qa = batch&&stream&&cull&&world&&ai&&scene ? "PPA_PERFORMANCE_PASS" : "PPA_PERFORMANCE_FAIL";
     svcOutputDebugString(qa, (int)strlen(qa));
     printf("START: exit\n");
     unsigned qa_frames = 0;
@@ -49,5 +57,5 @@ int main(void) {
     }
     gfxExit();
 #endif
-    return batch&&stream&&cull&&world&&ai?0:1;
+    return batch&&stream&&cull&&world&&ai&&scene?0:1;
 }
