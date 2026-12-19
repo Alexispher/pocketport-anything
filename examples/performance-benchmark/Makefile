@@ -7,7 +7,7 @@ endif
 CC := $(DEVKITARM)/bin/arm-none-eabi-gcc
 ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CORE := ../../runtime/core
-CFLAGS := $(ARCH) -D__3DS__ -std=c99 -O2 -g -Wall -Wextra -Werror -I$(DEVKITPRO)/libctru/include -I$(CORE)
+CFLAGS := $(ARCH) -D__3DS__ -std=c99 -O2 -g -Wall -Wextra -Werror -I$(DEVKITPRO)/libctru/include -I$(CORE) -I../../runtime/3ds
 LDFLAGS := $(ARCH) -specs=3dsx.specs -L$(DEVKITPRO)/libctru/lib
 .PHONY: all clean
 all: performance.3dsx
