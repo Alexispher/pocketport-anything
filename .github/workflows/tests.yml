@@ -268,6 +268,14 @@ jobs:
             mcp-azahar launch performance.3dsx
             mcp-azahar sequence smoke.json --json > sequence-report.json
           '
+          python3 - <<'PY'
+          import json
+          report=json.load(open("emulator-qa/sequence-report.json"))
+          lines=[step.get("detail",{}).get("line","") for step in report["steps"] if isinstance(step.get("detail"),dict)]
+          results=[line for line in lines if "PPA_CORE1_" in line]
+          assert len(results)==1 and ("PPA_CORE1_MATCHED" in results[0] or "PPA_CORE1_UNAVAILABLE" in results[0]),results
+          print(results[0])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
