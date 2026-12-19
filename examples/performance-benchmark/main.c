@@ -16,24 +16,36 @@ static void run_job(void *arg) {
     for(unsigned i=0;i<180000;++i){v^=v<<13;v^=v>>17;v^=v<<5;v+=i;}
     w->result=v;
 }
+/* Persistent storage survives a failed/timed-out join. Never reuse a job
+ * buffer until the worker has ended and APT CPU limit has been restored. */
+static PPWorker benchmark_worker;
+static Work benchmark_c,benchmark_d;
+static void core1_marker(const char *msg) {svcOutputDebugString(msg,(int)strlen(msg));}
 static void compare_core1(void) {
-    Work a={17,0},b={33,0},c=a,d=b;
+    if(benchmark_worker.thread||benchmark_worker.restore_pending) {
+        if(pp_worker_join(&benchmark_worker,0)!=0){core1_marker("PPA_CORE1_BUSY");return;}
+    }
+    Work a={17,0},b={33,0};
+    benchmark_c=a;benchmark_d=b;
     uint64_t start=pp_tick_now();run_job(&a);run_job(&b);
     uint64_t serial=pp_tick_now()-start;
-    PPWorker worker={0};start=pp_tick_now();
-    int rc=pp_worker_start(&worker,run_job,&c,32768,0x30,30);
+    start=pp_tick_now();
+    int rc=pp_worker_start(&benchmark_worker,run_job,&benchmark_c,32768,0x30,30);
     if(rc) {
-        pp_worker_join(&worker,UINT64_MAX);
+        pp_worker_join(&benchmark_worker,UINT64_C(5000000000));
+        core1_marker("PPA_CORE1_UNAVAILABLE");
         printf("Core 1 unavailable: %d\n",rc);return;
     }
-    run_job(&d);
-    rc=pp_worker_join(&worker,UINT64_MAX);
-    if(rc) {printf("Core 1 join: %d\n",rc);return;}
+    run_job(&benchmark_d);
+    rc=pp_worker_join(&benchmark_worker,UINT64_C(5000000000));
+    if(rc) {core1_marker("PPA_CORE1_JOIN_FAILED");printf("Core 1 join: %d\n",rc);return;}
     uint64_t parallel=pp_tick_now()-start;
+    int match=a.result==benchmark_c.result&&b.result==benchmark_d.result;
+    core1_marker(match?"PPA_CORE1_MATCHED":"PPA_CORE1_MISMATCH");
     printf("Core 1 result: %s\nSerial: %.3f ms / paired: %.3f ms\n",
-           a.result==c.result&&b.result==d.result?"PASS":"FAIL",
-           1000.0*serial/pp_tick_frequency(),1000.0*parallel/pp_tick_frequency());
+           match?"PASS":"FAIL",1000.0*serial/pp_tick_frequency(),1000.0*parallel/pp_tick_frequency());
 }
+
 #endif
 int main(void) {
 #ifdef __3DS__
@@ -111,6 +123,8 @@ int main(void) {
         PPMemoryFrame mem={elapsed,arena_ok?(uint32_t)arena.used:0,0,0,arena_ok?(uint32_t)arena.peak:0,0};
         pp_memory_ring_push(&memory_ring,&mem);
     }
+    if(benchmark_worker.thread||benchmark_worker.restore_pending)
+        pp_worker_join(&benchmark_worker,UINT64_C(5000000000));
     gfxExit();
 #endif
     return batch&&stream&&cull&&world&&ai&&scene?0:1;

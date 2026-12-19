@@ -18,6 +18,16 @@
       }
     },
     {
+      "press": "X",
+      "for": "300ms"
+    },
+    {
+      "log_contains": {
+        "text": "PPA_CORE1_",
+        "timeout": "12s"
+      }
+    },
+    {
       "screenshot": {
         "screen": "both",
         "output": "performance.png"
