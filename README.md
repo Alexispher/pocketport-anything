@@ -19,7 +19,7 @@
 > **A modular Nintendo 3DS porting, static recompilation, and performance-engineering toolkit.**
 > PocketPort Anything translates supported ARM64, x86-64, and MIPS32 machine-code regions into portable C99, pairs them with explicit guest memory, Citro3D dual-screen rendering, Core 1 offloading, and meshoptimizer LOD pipelines, and builds native `.3dsx` executables with `devkitARM`.
 >
-> **Current status:** the published [v0.6.0](https://github.com/Alexispher/pocketport-anything/releases/tag/v0.6.0) release shipped eight compiled `.3dsx` binaries and 302/302 passing host regression tests, with automated Azahar checks for the translated function projects and native graphics/performance benchmarks. The active development branch retains 268 passing host regression tests after target consolidation and focuses on executable coverage and physical 3DS benchmarks. This is a native porting toolchain, not a black-box emulator or one-click converter.
+> **Current status:** the published [v0.6.0](https://github.com/Alexispher/pocketport-anything/releases/tag/v0.6.0) release shipped eight compiled `.3dsx` binaries and 302/302 passing host regression tests, with automated Azahar checks for the translated function projects and native graphics/performance benchmarks. The active main branch passes 268/268 host regression tests after target consolidation and focuses on executable coverage and physical 3DS benchmarks. This is a native porting toolchain, not a black-box emulator or one-click converter.
 
 <!-- BEGIN DEVELOPMENT PROGRESS -->
 ## Engineering Readiness
@@ -48,8 +48,8 @@ Verification is recorded by target and evidence type. The archived v0.6.0 releas
 
 | Target | Type | Status | Evidence |
 | :--- | :--- | :--- | :--- |
-| Frontier | Native multi-ISA benchmark | **Passing (host / build)** | Nine reference checks; devkitARM build |
-| PSX MIPS + LZ4 | Native recompilation fixture | **Passing (host / build)** | R3000A and MIPS32 LZ4 checks; devkitARM build |
+| Frontier | Native multi-ISA benchmark | **Verified in Azahar** | Nine host reference checks; native PASS marker |
+| PSX MIPS + LZ4 | Native recompilation fixture | **Verified in Azahar** | R3000A return 42 and MIPS32 LZ4 PASS; native PASS marker |
 | `function-arm64` | AAPCS64 translated C99 | **Verified in Azahar** | Differential host tests; native function return |
 | `function-x86-64` | System V / Win64 C99 lifter | **Verified in Azahar** | Differential host tests; native function return |
 | `function-mips32` | O32 translated C99 | **Verified in Azahar** | Differential host tests; native function return |
@@ -57,7 +57,7 @@ Verification is recorded by target and evidence type. The archived v0.6.0 releas
 | `performance` | Runtime and Core 1 benchmark | **Verified in Azahar** | Native build, runtime checks and input smoke |
 | Commercial games and platform profiles | Source research / recompilation routes | **Research / Planned** | [Platform matrix](docs/UNIVERSAL_FRONTIER.md) and [port precedents](docs/MAKE_A_PORT_POSSIBLE.md) |
 
-**Physical 3DS:** Hardware pending (`UNVERIFIED_ON_HW`) for the active native targets. [Published CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/50485826139) · [Current workflow](https://github.com/Alexispher/pocketport-anything/actions/workflows/tests.yml).
+**Physical 3DS:** Hardware pending (`UNVERIFIED_ON_HW`) for the active native targets. [Active CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/50490025734) · [Current workflow](https://github.com/Alexispher/pocketport-anything/actions/workflows/tests.yml).
 
 ## What works today
 
@@ -144,7 +144,7 @@ python -m pocketport test examples/source-harness/project.json --host
 python -m scripts.function_smoke
 ```
 
-On the native performance benchmark, **X** runs the paired CPU workload and **Y** exports frame-time and memory telemetry. The neutral source harness and machine-code integration checks exercise generated C independently of any game. The workflow builds the remaining seven distribution targets and runs the configured Azahar smoke gates.
+On the native performance benchmark, **X** runs the paired CPU workload and **Y** exports frame-time and memory telemetry. The neutral source harness and machine-code integration checks exercise generated C independently of any game. The [verified workflow](https://github.com/Alexispher/pocketport-anything/actions/runs/50490025734) builds all seven distribution targets and passes their Azahar smoke gates, plus the neutral source harness as an internal native build check.
 
 ## Architecture
 

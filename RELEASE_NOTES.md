@@ -13,4 +13,4 @@ Native engineering release: machine-code function translation, graphics, asset s
 
 **Host:** 302 local regression tests passed. **Hardware certification:** `UNVERIFIED_ON_HW`.
 
-The release publishing workflow requires successful host, native and Azahar jobs and the independent parsing/native scene workflow for the exact main commit. It attaches the actual CI-built homebrew fixtures, Python wheel and source distribution, evidence reports and SHA256SUMS.txt. The artifacts exercise supported functions and owned test scenes, not commercial-game compatibility.
+The archived release publishing workflow required successful host, native and Azahar jobs and the independent parsing/native scene workflow for the exact main commit. It attached the actual CI-built homebrew fixtures, Python wheel and source distribution, evidence reports and SHA256SUMS.txt. The artifacts exercise supported functions and owned test scenes, not commercial-game compatibility.

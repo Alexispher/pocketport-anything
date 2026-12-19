@@ -1,8 +1,8 @@
 # Active target consolidation (unreleased)
 
-- 268 host tests pass after retiring exclusive example-specific tests and migrating generic fixtures.
+- 268/268 host tests passed (local: 11.093s; CI: 14.237s). 36 exclusive cases retired; generic format tests preserved, and two net additional neutral regression cases.
 - Eight historical v0.6.0 release artifacts remain unchanged; seven distribution targets are maintained on main.
-- Original release evidence is preserved below. The active workflow adds native Frontier and PSX/LZ4 smoke checks.
+- [Active CI run 50490025734](https://github.com/Alexispher/pocketport-anything/actions/runs/50490025734): host, native and emulator jobs succeeded. All seven distribution targets built and passed Azahar smoke gates, plus the neutral source harness compiled as an internal build check. PSX host result: rc=0, result=42; MIPS32 LZ4: PASS. Original release evidence is preserved below.
 
 ---
 
