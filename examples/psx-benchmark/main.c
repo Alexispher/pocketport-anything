@@ -2,6 +2,7 @@
 #include <stdio.h>
 #ifdef __3DS__
 #include <3ds.h>
+#include <string.h>
 #endif
 int pp_psx_run(uint32_t *result);
 #ifdef PP_MIPS_LZ4
@@ -20,7 +21,9 @@ int main(void) {
 #endif
     printf("PSX fixture: %s (rc=%d, result=%lu)\n",ok?"PASS":"FAIL",rc,(unsigned long)result);
 #ifdef __3DS__
+    const char *marker=ok?"PPA_PSX_MIPS_LZ4_PASS":"PPA_PSX_MIPS_LZ4_FAIL";
     while(aptMainLoop()) {
+        svcOutputDebugString(marker,(int)strlen(marker));
         hidScanInput(); if(hidKeysDown()&KEY_START) break;
         gspWaitForVBlank(); gfxSwapBuffers();
     }

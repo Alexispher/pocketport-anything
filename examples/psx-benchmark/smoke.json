@@ -1,0 +1,11 @@
+{
+  "name": "psx-benchmark",
+  "steps": [
+    {
+      "log_contains": {
+        "text": "PPA_PSX_MIPS_LZ4_PASS",
+        "timeout": "20s"
+      }
+    }
+  ]
+}

@@ -12,7 +12,7 @@ from pocketport.screens import (
 )
 
 ROOT=Path(__file__).resolve().parents[1]
-PROFILE=ROOT/"examples"/"source-port"/"display-profile.json"
+PROFILE=ROOT/"examples"/"source-harness"/"display-profile.json"
 
 
 class ScreenProfileTests(unittest.TestCase):

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "game": "Star Catcher (original portable C source-port demonstration)",
+  "game": "Neutral source integration harness",
   "target": "new3ds",
   "source_dir": "source",
-  "game_core": "../../runtime/core/pp_game.c",
+  "game_core": "source/harness.c",
   "generated_function": "generated/score.c",
   "translation_input": "../translation-demo/score.ppir",
   "evidence": {

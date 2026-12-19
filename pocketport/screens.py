@@ -186,7 +186,7 @@ def assess_profile(profile: dict, evidence: dict | None = None) -> dict:
         ],
         "missing_or_unsupported": flags,
         "build_commands": [
-            "make -C examples/source-port",
+            "make -C examples/source-harness",
             "python -m unittest discover -s tests -q",
         ],
         "checklist": [
@@ -208,7 +208,7 @@ def make_header(profile: dict) -> str:
     if p["graphics"]["stereo_requested"]:
         raise ScreenProfileError("Native stereo rendering not implemented; cannot generate stereo build")
     if p["displays"]["top"] != "gameplay":
-        raise ScreenProfileError("Native Star Catcher frontend only implements top-screen gameplay")
+        raise ScreenProfileError("Native profile generator only implements top-screen gameplay")
     pages = p["pages"]
     pp_pages = [k.upper() for k in pages]
     bindings = p["controls"]["bindings"]

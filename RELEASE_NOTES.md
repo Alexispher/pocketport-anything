@@ -9,7 +9,7 @@ Native engineering release: machine-code function translation, graphics, asset s
 | Graphics | Linear vertex pool, ordered material batches, RGBA8 PICA packing, textured top-screen fixture and independent HUD, configurable input |
 | Assets | Verified pack ranges, LZ4 block reader and pack cache, meshoptimizer LOD and distance/budget selection |
 | Runtime | Bounded arenas, generation-safe pools, Core 1 worker and matched CPU workload, frame and memory CSV rings |
-| Delivery | Three-ISA CLI function project/build, generated C99, input/asset hashes, native artifacts and emulator smoke, original Star Catcher scoring integration |
+| Delivery | Three-ISA CLI function project/build, generated C99, input/asset hashes, native artifacts and emulator smoke, original generated-C integration |
 
 **Host:** 302 local regression tests passed. **Hardware certification:** `UNVERIFIED_ON_HW`.
 

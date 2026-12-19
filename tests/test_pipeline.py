@@ -11,7 +11,7 @@ from pocketport.environment import doctor
 from pocketport.demo import run_original_demo
 
 REPO = Path(__file__).resolve().parent.parent
-PROJECT = REPO / "examples/source-port/project.json"
+PROJECT = REPO / "examples/source-harness/project.json"
 
 
 class PipelineTests(unittest.TestCase):
@@ -25,14 +25,14 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(json.loads((dest / "project.json").read_text())["state"], "identified-only")
             self.assertEqual(main(["init", str(dest), "--game", "Other"]), 2)
 
-    def test_host_game_build_and_gameplay(self):
+    def test_host_source_build_and_execution(self):
         result = build_project(PROJECT, "host")
         self.assertEqual(result["returncode"], 0, result.get("stderr"))
         self.assertTrue(result["host_compiled"])
         test = run_project_tests(PROJECT, "host")
         self.assertEqual(test["returncode"], 0)
         self.assertEqual(len(test["cases"]), 4)
-        self.assertEqual(test["cases"][-1]["expected_fragment"], "score=9")
+        self.assertEqual(test["cases"][-1]["expected_fragment"], "result=9")
         report = report_project(PROJECT)
         self.assertFalse(report["levels"]["6"])
         self.assertFalse(report["levels"]["2"])

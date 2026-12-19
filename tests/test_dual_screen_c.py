@@ -89,7 +89,7 @@ int main(void) {
     pp_ui_step(&u,&i);
     S(u.page==PP_PAGE_HUD);
     /* A source-port event is bounded and expires. */
-    pp_ui_message(&u,"Star collected!",2);
+    pp_ui_message(&u,"Diagnostic event",2);
     S(u.event_frames==2 && u.event_text[0]);
     pp_ui_tick(&u);S(u.event_frames==1);
     pp_ui_tick(&u);S(!u.event_frames && !u.event_text[0]);

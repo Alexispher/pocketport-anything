@@ -7,7 +7,7 @@ import struct
 from pathlib import Path
 from .aaa import inspect_executable
 from .legacy_probe import inspect_legacy
-from .skyrim.nif import Mesh, encode_mesh, MAX_VERTS, MAX_TRIANGLES
+from .mesh import Mesh, encode_mesh, MAX_VERTS, MAX_TRIANGLES
 
 # Reference projects are investigation leads, not bundled dependencies.
 # A platform profile is not a claim that its games can run.
@@ -237,7 +237,7 @@ def obj_to_ppmg(source, destination):
             triangles.append(tuple(tri))
         elif tag not in ("o","g","s","usemtl","mtllib"):
             raise ValueError("Unsupported OBJ directive: "+tag)
-    payload=encode_mesh(Mesh(tuple(vertices),tuple(triangles),0,0))
+    payload=encode_mesh(Mesh(tuple(vertices),tuple(triangles)))
     with dest.open("xb") as f: f.write(payload)
     return {"status":"converted-static-geometry", "format":"PPMG v1", "vertices":len(vertices),
             "triangles":len(triangles), "sha256":hashlib.sha256(payload).hexdigest(),

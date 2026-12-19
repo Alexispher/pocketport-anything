@@ -6,15 +6,15 @@
 python -m unittest discover -s tests -v
 python -m compileall -q pocketport
 python -m pocketport verify-ir examples/translation-demo/score.ppir
-python -m pocketport build examples/source-port/project.json --host
-python -m pocketport test examples/source-port/project.json --host
+python -m pocketport build examples/source-harness/project.json --host
+python -m pocketport test examples/source-harness/project.json --host
 python -m pocketport optimize examples/asset-pipeline/manifest.json --out /tmp/pocketport-test-assets --profile balanced
-python -m pocketport report examples/source-port/project.json --out /tmp/pocketport-evidence.json
+python -m pocketport report examples/source-harness/project.json --out /tmp/pocketport-evidence.json
 ```
 
-The Python tests exercise inventory, SHA, symlink security, license/route decisions, parse rejection, C/IR differential testing, generated file reproducibility, runtime memory and input behavior, a real native GCC build and deterministic gameplay (including catching a star), intermediary PNG processing and explicit failure when `tex3ds` is absent. The C test compiles and executes `tests/native_runtime_test.c` with `pp_game.c` and `pp_runtime.c`.
+The host suite exercises compiled translation, runtime behavior, source integration, assets and reproducibility.
 
-Host build/test evidence is recorded in ignored `examples/source-port/build-host/*-evidence.json`. Commands include return codes/stdout/stderr, artifact hashes and a clear statement that host C build != console test. These logs are environment-specific, so they are not committed as universal "passed" proof.
+Host build/test evidence is recorded in ignored `examples/source-harness/build-host/*-evidence.json`. Commands include return codes/stdout/stderr, artifact hashes and a clear statement that host C build != console test. These logs are environment-specific, so they are not committed as universal "passed" proof.
 
 ## Actual 3DS build gate
 
@@ -23,7 +23,7 @@ Required: devkitPro, devkitARM, libctru/citro3d/citro2d, appropriate `3ds_rules`
 ```bash
 python -m pocketport doctor
 make -C templates/3ds-homebrew
-python -m pocketport build examples/source-port/project.json --console
+python -m pocketport build examples/source-harness/project.json --console
 ```
 
 Record toolchain version, build output, exit code, ELF/3DSX SHA-256, targeted model. A cross-compilation alone corresponds to L2 (not L3-L7). The Makefiles were authored for devkitPro but need toolchain-available verification; do not claim them compiled without a real run.

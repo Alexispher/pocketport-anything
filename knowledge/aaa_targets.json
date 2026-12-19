@@ -42,21 +42,6 @@
       ]
     },
     {
-      "game": "The Elder Scrolls V: Skyrim",
-      "aliases": [
-        "Skyrim"
-      ],
-      "engine": "Creation Engine",
-      "recommended_strategy": "Engine reimplementation research (OpenMW is not Skyrim)",
-      "known_ports": [],
-      "blockers": [
-        "No confirmed 3DS runtime"
-      ],
-      "sources": [
-        "https://github.com/OpenMW/openmw"
-      ]
-    },
-    {
       "game": "Fallout: New Vegas",
       "aliases": [
         "FNV",

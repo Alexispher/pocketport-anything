@@ -4,13 +4,13 @@ import subprocess
 import tempfile
 import unittest
 from pocketport.mesh_lod import protected,verify
-from pocketport.skyrim.nif import Mesh
+from pocketport.mesh import Mesh
 from pocketport.performance import diagnose
 ROOT=Path(__file__).resolve().parents[1]
 class CycleTests(unittest.TestCase):
     def test_seams(self):
         v=((0,0,0,0,0,1,0,0),(1,0,0,0,0,1,1,0),(0,1,0,0,0,1,0,1),(0,0,0,0,0,1,.5,.5),(0,-1,0,0,0,1,0,0))
-        m=Mesh(v,((0,1,2),(3,4,1)),0,0)
+        m=Mesh(v,((0,1,2),(3,4,1)))
         b,l=protected(m)
         self.assertEqual(l,set(range(5)))
         self.assertEqual(verify(m,[0,1,2,3,4,1],b,l).triangles,m.triangles)

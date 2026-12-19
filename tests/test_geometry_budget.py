@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pocketport.geometry_budget import compact_mesh, texture_budget
-from pocketport.skyrim.nif import Mesh, encode_mesh, decode_mesh
+from pocketport.mesh import Mesh, encode_mesh, decode_mesh
 from pocketport.frontier import platform_matrix, route
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -15,7 +15,7 @@ class GeometryTests(unittest.TestCase):
             p=Path(d)/"in.ppmg"; q=Path(d)/"out.ppmg"
             a=(0,0,0,0,0,1,0,0); b=(1,0,0,0,0,1,1,0); c=(0,1,0,0,0,1,0,1)
             seam=(0,0,0,0,0,1,1,1)
-            original=Mesh((a,b,c,a,seam,b),((0,1,2),(3,5,4)),0,0)
+            original=Mesh((a,b,c,a,seam,b),((0,1,2),(3,5,4)))
             p.write_bytes(encode_mesh(original))
             result=compact_mesh(p,q); out=decode_mesh(q.read_bytes())
             self.assertEqual(result["vertices_after"],4)

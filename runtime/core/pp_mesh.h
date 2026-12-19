@@ -1,5 +1,5 @@
-#ifndef PP_SKYRIM_MESH_H
-#define PP_SKYRIM_MESH_H
+#ifndef PP_MESH_H
+#define PP_MESH_H
 #include <stdio.h>
 #include <stdint.h>
 #define PP_MAX_MESH_VERTICES 4096u

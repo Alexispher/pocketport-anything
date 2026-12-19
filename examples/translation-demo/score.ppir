@@ -1,7 +1,7 @@
-# PocketPort IR v1; original game scoring component.
+# PocketPort IR v1: neutral unsigned arithmetic component.
 # 32-bit unsigned arithmetic with wrap modulo 2^32.
-func score_bonus catches difficulty
-add raw catches difficulty
+func score_bonus lhs rhs
+add raw lhs rhs
 const multiplier 3
 mul result raw multiplier
 ret result

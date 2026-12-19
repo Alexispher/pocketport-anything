@@ -17,13 +17,10 @@ class NativeCRuntimeTests(unittest.TestCase):
             result = subprocess.run([
                 cc, "-std=c99", "-Wall", "-Wextra", "-Werror", "-O2",
                 "-I", str(REPO / "runtime/core"),
-                "-I", str(REPO / "examples/source-port/generated"),
                 str(REPO / "runtime/core/pp_runtime.c"),
-                str(REPO / "runtime/core/pp_game.c"),
-                str(REPO / "examples/source-port/generated/score.c"),
                 str(REPO / "tests/native_runtime_test.c"), "-o", binary,
             ], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             run = subprocess.run([binary], capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stderr)
-            self.assertIn("points=9", run.stdout)
+            self.assertIn("peak=64", run.stdout)

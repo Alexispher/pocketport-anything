@@ -11,14 +11,14 @@ foreign executable.
 python -m pocketport detect-engine /authorized/isolated-game-copy
 python -m pocketport inspect-executable /authorized/isolated-game-copy/main.elf
 python -m pocketport research "GTA SA"
-python -m pocketport discover-ports "Skyrim"
+python -m pocketport discover-ports "GTA IV"
 python -m pocketport discover-ports "GTA San Andreas" --live --limit 5
 python -m pocketport compatibility /authorized/isolated-game-copy --target new3ds
 python -m pocketport.mcp --workspace /authorized/isolated-game-copy
 ```
 
 The detector recognizes corroborating Unity Mono/IL2CPP files, UE3 package
-magic, UE4/5 container pairing, Bethesda BSA+TES4 combinations, RenderWare
+magic, UE4/5 container pairing, RenderWare
 TXD+IMG, RAGE RPF, REDengine CR2W, and id Tech 3 IBSP+PK3.
 Multiple matching families remain ambiguous. A filename alone does not
 establish identity. The executable inspector parses only bounded ELF and
@@ -61,9 +61,6 @@ engine lines, not ports of that newer executable.
 
 **GTA San Andreas:** a matched TXD/IMG format is not a source engine.
 A GTA III reconstruction must not be described as San Andreas support.
-
-**Skyrim and Fallout New Vegas:** matched Bethesda archives can guide
-format investigation. OpenMW targets Morrowind, not Skyrim or Fallout.
 
 **GTA V, Cyberpunk, Breath of the Wild and Tears of the Kingdom:**
 native execution is unverified; study constrained reconstruction/demake

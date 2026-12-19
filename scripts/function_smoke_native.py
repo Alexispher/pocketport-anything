@@ -1,4 +1,4 @@
-"""Generate the host-checked game adapter without invoking a host compiler."""
+"""Generate the host-checked guest adapter without invoking a host compiler."""
 from pathlib import Path
 import sys
 from scripts.function_smoke import generate

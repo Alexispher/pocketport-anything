@@ -112,7 +112,7 @@ The tools above do not autonomously supply a converter for every game. **You are
 9. Build using devkitARM on supported hardware target; test in Azahar, profile, fix, and then test on real console when possible.
 10. Produce manifests, command logs, checksums and evidence levels L0-L7. Never claim a 3DS build or hardware success from GCC-only tests.
 
-Reusable examples: `examples/source-port`, `examples/translation-demo`, `templates/3ds-homebrew`, `examples/asset-pipeline`. The coordinator integrates changes and verifies claims.
+Reusable examples: `examples/source-harness`, `examples/translation-demo`, `templates/3ds-homebrew`, `examples/asset-pipeline`. The coordinator integrates changes and verifies claims.
 
 
 ## Current reusable dual-screen workflow
@@ -120,23 +120,20 @@ Reusable examples: `examples/source-port`, `examples/translation-demo`, `templat
 Before choosing a porting strategy, read docs/DUAL_SCREEN.md and docs/AGENT_DEBUGGING.md.
 The hardware top viewport is 400x240 per eye; the bottom touch viewport is 320x240.
 Inspect the actual source game's viewports and control dependencies. Choose a versioned
-layout in examples/source-port/display-profile.json and run:
+layout in examples/source-harness/display-profile.json and run:
 
-    python -m pocketport screen-assess examples/source-port/display-profile.json
-    python -m pocketport screen-header examples/source-port/display-profile.json --out /tmp/pp_profile.h
+    python -m pocketport screen-assess examples/source-harness/display-profile.json
+    python -m pocketport screen-header examples/source-harness/display-profile.json --out /tmp/pp_profile.h
 
-If evidence is unknown, retain unknown status, including application RAM. The native
-Star Catcher demonstration shares the portable PPGame core between host and 3DS,
-with upper gameplay, lower Citro2D HUD/MAP/BAG/PAUSE/HELP, touch and physical alternatives.
-New ports should reuse runtime/ui/pp_ui and runtime/platform/pp_display_3ds rather
-than grafting extra game-specific code into the native viewer.
+If evidence is unknown, retain unknown status, including application RAM. The neutral
+source harness exercises generated C; the graphics benchmark exercises native dual-screen
+ownership and the independent HUD. Reuse runtime/ui and runtime/platform where appropriate.
 
 In each failure class (graphics, shader, depth, touch, UI state, audio, save, memory,
 input, conversion), inspect -> reproduce -> isolate -> write regression -> repair ->
 cross-compile -> emulator screenshot -> hardware validation. Never collapse statuses:
 HOST_TESTED is not CROSS_COMPILED; CROSS_COMPILED is not INTERACTIVE.
-Native Star Catcher requires real libctru, Citro3D and Citro2D. The Skyrim viewer
-is separate and must remain working. Keep GPU resource ownership and cleanup bounded.
+Native graphics requires libctru and Citro3D. Keep GPU resource ownership and cleanup bounded.
 
 This root skill is the SINGLE authoritative instruction body; other Agent Skills
 discovery entries only point here. Read the focused documentation as necessary,

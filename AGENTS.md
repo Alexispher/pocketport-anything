@@ -80,7 +80,7 @@ Read `docs/RESOURCE_PIPELINE.md`. Use the indexed pack builder and verifier for 
 - Reuse the devkitPro/libctru/citro3d/citro2d stack. Consult `docs/HARDWARE.md` and `docs/TOOLING.md`. Do not invent an OpenGL/ARM64/GPU compatibility layer.
 - `pocketport.translation` supports **PocketPort IR v1 uint32 SSA arithmetic only**. It does not decode ARM64, x86, MIPS or proprietary game executables. To add an ISA backend: specify format/ABI/relocations/instructions and unsupported cases; implement decoding, reference interpreter, semantic translation, linker/runtime maps, conformance tests and 3DS build. Unknown operations must fail.
 - `runtime/core/pp_runtime.c` implements portable input mapping, memory budget diagnostics and safe relative asset path validation; it is not a complete OS/graphics/audio emulation layer.
-- The original `Star Catcher` game in `examples/source-port/` shares game logic between a tested host build and the 3DS frontend. Extend this working integration rather than building unrelated demos. Keep IR-generated `score.c` and `score.h` reproducible.
+- Keep the neutral source harness and IR-generated `score.c` / `score.h` reproducible. Preserve the machine-code integration checks independently of game logic.
 - The Python optimizer prepares supported images and optionally invokes **real** `tex3ds`. Blender, glTF, audio and shader conversions remain unsupported until backed by code, tests and appropriate tools. Never mislabel resized PNGs as hardware textures.
 - The current planning engine does not browse the web or magically infer a game's compatibility from its filename; evidence is user/operator-provided and must be checked.
 
@@ -128,11 +128,11 @@ Investigate the game before choosing an approach. Answer with the selected evide
 
 1. Audit both 400x240 top and 320x240 bottom logical coordinate spaces before drawing.
 2. Inspect source game viewports and input interactions; determine top/bottom roles independently. Do not interpret rotated GPU storage as touch coordinates.
-3. Run python -m pocketport screen-assess examples/source-port/display-profile.json. Validate schema v1, missing app memory evidence and touch/physical fallbacks.
+3. Run python -m pocketport screen-assess examples/source-harness/display-profile.json. Validate schema v1, missing app memory evidence and touch/physical fallbacks.
 4. Reuse runtime/ui/pp_ui.h for platform-independent menus, input priority and touch press/hold/release logic. Reuse runtime/platform/pp_display_3ds.h for target ownership, one Citro3D frame and two Citro2D scenes.
 5. Keep original source game's top rendering and gameplay core intact. Simulation continues on MAP/BAG without gameplay control input; PAUSE/HELP must suspend ticking, without losing existing physical controls.
-6. Use the original Star Catcher source-port as the regression demo. The Skyrim 3D viewer remains a separate supported example.
-7. Cross-compile Star Catcher and Skyrim with devkitARM; record SHA. Test both screens, touch and buttons in Azahar; do not claim that CI compilation proves displayed graphics.
+6. Use the neutral source harness and native graphics benchmark as regression targets.
+7. Cross-compile the function and graphics benchmarks with devkitARM; record SHA and check both screens and input in Azahar.
 8. Diagnose with docs/AGENT_DEBUGGING.md and document evidence separately (HOST_TESTED vs CROSS_COMPILED vs EMULATOR_BOOTED vs HARDWARE_VALIDATED).
 
 The canonical coding-agent skill is the root SKILL.md, referenced from .agents/skills/pocketport-anything/SKILL.md and .claude/skills/pocketport-anything/SKILL.md without duplicating instructions. See docs/DUAL_SCREEN.md. Never infer compatibility with unrelated commercial engines.

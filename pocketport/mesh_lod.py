@@ -5,7 +5,7 @@ import math
 import subprocess
 import tempfile
 from .field_lab import _regular_file
-from .skyrim.nif import Mesh, decode_mesh, encode_mesh
+from .mesh import Mesh, decode_mesh, encode_mesh
 
 def edges(triangles):
     return Counter(tuple(sorted((a,b))) for t in triangles for a,b in zip(t,(t[1],t[2],t[0])))
@@ -31,7 +31,7 @@ def verify(mesh, indices, boundary, lock):
     e=edges(tris)
     if any(v>2 for v in e.values()) or not boundary.issubset({k for k,v in e.items() if v==1}) or not lock.issubset(indices):
         raise ValueError("Simplification violates protected border or seam vertices")
-    return Mesh(mesh.vertices,tris,0,0)
+    return Mesh(mesh.vertices,tris)
 
 def simplify(source,dest,tool,target,error,trusted=False):
     if not trusted: raise ValueError("Explicit --execute-trusted-tools required; not a sandbox")

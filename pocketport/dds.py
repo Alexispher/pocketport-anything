@@ -1,4 +1,4 @@
-"""Small verified Skyrim LE DDS DXT1 decoder to portable RGB565 intermediate.
+"""Small verified DDS DXT1 decoder to portable RGB565 intermediate.
 
 No GPU-native tiled PICA200 texture encoding; conversion remains an
 intermediate asset format until a real tex3ds/renderer texture upload is added.

@@ -50,7 +50,7 @@ def _directory_summary(root, max_files):
                ".cs":"managed-source",".java":"managed-source",".class":"java-bytecode",
                ".dll":"library",".exe":"executable",".elf":"executable",".dol":"executable",
                ".3dsx":"executable",".nso":"executable",".nro":"executable",".xbe":"executable",
-               ".xex":"executable",".pbp":"container",".rpf":"archive",".bsa":"archive",
+               ".xex":"executable",".pbp":"container",".rpf":"archive",
                ".pak":"archive",".utoc":"archive",".obj":"mesh",".gltf":"mesh",".glb":"mesh",
                ".png":"image",".dds":"image",".wav":"audio",".ogg":"audio"}.get(suffix,"other")
             counts[k]=counts.get(k,0)+1

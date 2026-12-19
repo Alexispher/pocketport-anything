@@ -46,7 +46,7 @@ static void bottom_ui(PPDisplay *d,const PPUIState *ui,const PPHUD *hud) {
         label(d,14,58,0.44f,"D-Pad / Circle Pad: move",MUTED);
         label(d,14,85,0.44f,"Mapped buttons: back / pause",MUTED);
         label(d,14,112,0.44f,"Use mapped page cycle buttons",MUTED);
-        label(d,14,139,0.44f,"START exits this demo",MUTED);
+        label(d,14,139,0.44f,"START exits the application",MUTED);
         action(d,pp_ui_footer_rect(0),"BACK",1);
         return;
     }
@@ -58,9 +58,9 @@ static void bottom_ui(PPDisplay *d,const PPUIState *ui,const PPHUD *hud) {
     }
     bar(10,63,300,117,C2D_Color32(24,41,65,255));
     if(ui->page==PP_PAGE_HUD) {
-        snprintf(tmp,sizeof(tmp),"SCORE  %lu",(unsigned long)hud->primary_value);
+        snprintf(tmp,sizeof(tmp),"%s  %lu",hud->title?hud->title:"VALUE",(unsigned long)hud->primary_value);
         label(d,20,74,0.70f,tmp,TEXT_COLOR);
-        snprintf(tmp,sizeof(tmp),"MISSES  %u / %u",hud->secondary_value,hud->secondary_max);
+        snprintf(tmp,sizeof(tmp),"PROGRESS  %u / %u",hud->secondary_value,hud->secondary_max);
         label(d,20,110,0.55f,tmp,MUTED);
         bar(20,146,275,10,C2D_Color32(50,64,82,255));
         if(hud->secondary_max) {
@@ -68,9 +68,9 @@ static void bottom_ui(PPDisplay *d,const PPUIState *ui,const PPHUD *hud) {
             if(fraction>1.0f)fraction=1.0f;
             bar(20,146,275.0f*fraction,10,ACCENT);
         }
-        if(hud->game_over)label(d,20,162,0.42f,"GAME OVER - B to restart",TEXT_COLOR);
+        if(hud->game_over)label(d,20,162,0.42f,"Completed - use mapped restart",TEXT_COLOR);
     } else if(ui->page==PP_PAGE_MAP) {
-        label(d,20,67,0.50f,"LIVE GAME MAP",TEXT_COLOR);
+        label(d,20,67,0.50f,"POSITION MAP",TEXT_COLOR);
         if(hud->grid_w>0 && hud->grid_h>0) {
             float cellw=200.0f/(float)hud->grid_w;
             float cellh=80.0f/(float)hud->grid_h;
@@ -83,10 +83,10 @@ static void bottom_ui(PPDisplay *d,const PPUIState *ui,const PPHUD *hud) {
                     C2D_Color32(255,209,80,255));
         }
     } else {
-        label(d,20,80,0.55f,"COLLECTION",TEXT_COLOR);
-        snprintf(tmp,sizeof(tmp),"Stars: %lu",(unsigned long)hud->primary_value/3u);
+        label(d,20,80,0.55f,"RESOURCE SUMMARY",TEXT_COLOR);
+        snprintf(tmp,sizeof(tmp),"Value: %lu",(unsigned long)hud->primary_value);
         label(d,20,114,0.56f,tmp,MUTED);
-        label(d,20,148,0.36f,"Original game, no inventory engine",MUTED);
+        label(d,20,148,0.36f,"Application-owned resource data",MUTED);
     }
     action(d,pp_ui_footer_rect(0),"PAUSE",0);
     action(d,pp_ui_footer_rect(1),"HELP",0);

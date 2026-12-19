@@ -9,7 +9,7 @@ from pathlib import Path
 from pocketport.mcp import handle
 
 ROOT=Path(__file__).resolve().parents[1]
-PROFILE=ROOT/"examples"/"source-port"/"display-profile.json"
+PROFILE=ROOT/"examples"/"source-harness"/"display-profile.json"
 
 
 class ScreenAgentTests(unittest.TestCase):

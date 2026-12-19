@@ -20,7 +20,7 @@ class TranslationTests(unittest.TestCase):
 
     def test_codegen_committed_files_are_reproducible(self):
         head, code = emit_c(parse(IR.read_text()))
-        generated = REPO / "examples/source-port/generated"
+        generated = REPO / "examples/source-harness/generated"
         self.assertEqual((generated / "score.h").read_text(), head)
         self.assertEqual((generated / "score.c").read_text(), code)
         with tempfile.TemporaryDirectory() as folder:

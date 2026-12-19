@@ -45,4 +45,4 @@ pocketport mips-relocate overlay.bin relocations.json --out work-private/overlay
 
 ## Evidence
 
-`python -m unittest discover -s tests -v` exercises differential host C, both x86 integer ABIs, A64 semantics, MIPS32 endian/likely/FP/HI/LO, explicit relocations, LZ4 reference comparisons, render and input helpers, pool stress, cache corruption and reproducible function project contracts. The mandatory workflow separately builds PSX, Frontier, Star Catcher, performance, graphics and three function artifacts and runs owned emulator smoke sequences. Evidence for physical consoles: `UNVERIFIED_ON_HW`.
+`python -m unittest discover -s tests -v` exercises differential host C, both x86 integer ABIs, A64 semantics, MIPS32 endian/likely/FP/HI/LO, explicit relocations, LZ4 reference comparisons, render and input helpers, pool stress, cache corruption and reproducible function project contracts. The mandatory workflow separately builds PSX, Frontier, performance, graphics and three function artifacts and runs owned emulator smoke sequences. Evidence for physical consoles: `UNVERIFIED_ON_HW`.

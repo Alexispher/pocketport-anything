@@ -1,0 +1,11 @@
+{
+  "name": "frontier-benchmark",
+  "steps": [
+    {
+      "log_contains": {
+        "text": "PPA_FRONTIER_PASS",
+        "timeout": "20s"
+      }
+    }
+  ]
+}

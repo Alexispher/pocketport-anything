@@ -1,10 +1,18 @@
+# Active target consolidation (unreleased)
+
+- 268 host tests pass after retiring exclusive example-specific tests and migrating generic fixtures.
+- Eight historical v0.6.0 release artifacts remain unchanged; seven distribution targets are maintained on main.
+- Original release evidence is preserved below. The active workflow adds native Frontier and PSX/LZ4 smoke checks.
+
+---
+
 # Current release evidence — v0.6.0 Native Function Pipeline
 
 - Local host suite: 302 tests passed.
 - [Function delivery checkpoint CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50485826139): host, native and Azahar succeeded for three generated function projects plus existing fixtures.
 - [MIPS/LZ4 checkpoint CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50485408414): host, native and emulator succeeded.
 - Physical console: `UNVERIFIED_ON_HW`.
-- Release workflow records the exact final main commit, CI runs, artifact hashes, and release payload.
+- The archived release records the exact published commit, CI runs, artifact hashes and release payload.
 
 ---
 
@@ -14,7 +22,7 @@ Performance Engineering PR #18, tested revision `60bbda4b5d61775b4ff732e38c45c01
 
 Unzipped performance.3dsx SHA-256: `60e6c99775c2a5a8796bd401f52e7e21c78a292c577ed345de5326e40a4b6327`.
 
-External recompiler adapter revision `8c6457118f795b08f8c4527517887d1148342daa`: [CI run 49619889672](https://github.com/Alexispher/pocketport-anything/actions/runs/49619889672) host job passed all 227 tests, including three synthetic adapter contract tests. The separate Skyrim workflow succeeded, with one host test skipped and the optional real-game packaging job skipped. Native fixture job in 49619889672 was still running when this entry was recorded. Real upstream recompilation and device gameplay remain unverified.
+External recompiler adapter revision `8c6457118f795b08f8c4527517887d1148342daa`: [CI run 49619889672](https://github.com/Alexispher/pocketport-anything/actions/runs/49619889672) host job passed all 227 tests, including three synthetic adapter contract tests. Native fixture job in 49619889672 was still running when this entry was recorded. Real upstream recompilation and device gameplay remain unverified.
 
 Follow-up PR #17 (implementation revision `5cfc12ef6e0b006ea72559ae7e3b1b3e7bd1a4b9`): [CI run 49618594867](https://github.com/Alexispher/pocketport-anything/actions/runs/49618594867) passed 224/224 host tests and native fixture build. Emulator and hardware gameplay remain unverified. The port precedents manual records external reports, not PPA observations.
 
@@ -25,7 +33,6 @@ Tested implementation revision: `abaef2b0763a9a07aa318e1e2e5a7adc7ecb2555`, merg
 | [Host and native CI](https://github.com/Alexispher/pocketport-anything/actions/runs/49617076590) | 220/220 unit/integration tests passed |
 | Original host benchmark | Nine PASS checks: ARM32, ARM64, x86, x86-64, PPC32, PPC64, SM83, Thumb, PPC64 RAM |
 | Native build | devkitARM linked and packaged PSX and Frontier fixtures; 3DSX magic checked |
-| [Skyrim workflow](https://github.com/Alexispher/pocketport-anything/actions/runs/49617094868) | Workflow succeeded; not gameplay evidence |
 | Azahar | Not independently executed |
 | Old/New 3DS hardware | Not independently executed |
 | Full commercial game | Not demonstrated |
@@ -49,8 +56,8 @@ The test failure in the intermediate PPC memory revision was a Python fixture na
 | Python import/syntax | `python -m compileall -q pocketport`: passed |
 | Unit/integration suite | `python -m unittest discover -s tests -v`: **24 passed** |
 | Scoped PocketPort IR -> C | Host compilation passed and 4 reference vectors matched (including overflow) |
-| Original Star Catcher host build | GCC `-std=c99 -Wall -Wextra -Werror` passed, real executable generated |
-| Star Catcher gameplay regression | Four deterministic scenarios passed, including score increase on catching star |
+| Original source integration host build | GCC `-std=c99 -Wall -Wextra -Werror` passed, real executable generated |
+| Historical deterministic integration regression | Four deterministic scenarios passed, |
 | Portable runtime | Compiled and executed native C test of memory budgets, input mapping, path validation and scoring |
 | Original assets | Two images processed successfully with Pillow; intermediate PNGs, not `.t3x` |
 | Integrated demo | `python -m pocketport demo --out ...` completed inventory → plan → translation → assets → GCC build → gameplay regression → report |

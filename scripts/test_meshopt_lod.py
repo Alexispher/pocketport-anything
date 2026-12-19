@@ -2,7 +2,7 @@
 import sys
 import tempfile
 from pathlib import Path
-from pocketport.skyrim.nif import Mesh, encode_mesh, decode_mesh
+from pocketport.mesh import Mesh, encode_mesh, decode_mesh
 from pocketport.mesh_lod import simplify, protected, verify
 def main():
     tool=Path(sys.argv[1]).resolve()
@@ -13,7 +13,7 @@ def main():
         for x in range(n-1):
             i=y*n+x
             tris.extend(((i,i+1,i+n),(i+1,i+n+1,i+n)))
-    mesh=Mesh(verts,tuple(tris),0,0)
+    mesh=Mesh(verts,tuple(tris))
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)/"grid.ppmg"; q=Path(d)/"lod.ppmg"
         p.write_bytes(encode_mesh(mesh))

@@ -1,11 +1,11 @@
-/* Adapter for the original game's unsigned, two-argument scoring contract. */
+/* Neutral unsigned two-argument guest function adapter. */
 #include "score.h"
 #include "translated.c"
 
 static int fault;
-uint32_t pp_score_bonus(uint32_t catches, uint32_t difficulty) {
+uint32_t pp_score_bonus(uint32_t lhs, uint32_t rhs) {
     PP64State state;
-    const uint64_t args[2]={catches,difficulty};
+    const uint64_t args[2]={lhs,rhs};
     uint8_t stack[2048]={0};
     int rc=pp64_init(&state,stack,sizeof stack,0x8000,args,2);
     if (!rc) rc=pp64_run(&state,stack,sizeof stack,0x8000,4096);

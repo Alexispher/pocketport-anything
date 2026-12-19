@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pocketport.skyrim.texture_gpu import decode_rgba, convert_t3x
-from pocketport.skyrim.dds import DDSError
+from pocketport.texture_gpu import decode_rgba, convert_t3x
+from pocketport.dds import DDSError, decode_dxt1, pack_texture
 
 
 def dds(fmt: bytes, block: bytes, width=4, height=4):
@@ -55,6 +55,21 @@ class TextureTests(unittest.TestCase):
             with self.assertRaises(DDSError):
                 convert_t3x(p,Path(td)/"out.t3x")
             self.assertFalse((Path(td)/"out.t3x").exists())
+
+
+    def test_dds_dxt1_rgb565_intermediate(self):
+        width, height, rgb = decode_dxt1(dds(b"DXT1",struct.pack("<HHI",0xf800,0,0)))
+        self.assertEqual((width,height), (4,4))
+        self.assertEqual(rgb, struct.pack("<H",0xf800)*16)
+        self.assertEqual(pack_texture(width,height,rgb)[:4], b"PPTR")
+
+    def test_dds_unsupported_or_corrupt(self):
+        with self.assertRaises(DDSError):
+            decode_dxt1(dds(b"DXT1",struct.pack("<HHI",0xf800,0,0))[:-1])
+        data=bytearray(dds(b"DXT1",struct.pack("<HHI",0xf800,0,0)))
+        data[84:88]=b"DXT5"
+        with self.assertRaises(DDSError):
+            decode_dxt1(bytes(data))
 
 
 if __name__=="__main__":

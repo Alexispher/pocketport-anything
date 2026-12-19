@@ -65,11 +65,11 @@ def build_project(manifest: Path, target: str) -> dict:
             raise RuntimeError("Host C compiler missing (cc/gcc/clang)")
         output = root / "build-host"
         output.mkdir(parents=True, exist_ok=True)
-        exe = output / ("star-catcher-host.exe" if sys.platform == "win32" else "star-catcher-host")
+        exe = output / ("source-harness-host.exe" if sys.platform == "win32" else "source-harness-host")
         core = (root / doc["game_core"]).resolve()
         includes = ["-I", str(core.parent), "-I", str(root / "generated")]
         inputs = [str(root / "source" / "host_main.c"), str(core),
-                  str(core.parent / "pp_runtime.c"), str(root / "generated" / "score.c")]
+                  str(root / "generated" / "score.c")]
         command = [cc, "-std=c99", "-O2", "-Wall", "-Wextra", "-Werror", *includes, *inputs, "-o", str(exe)]
         record = run_logged(command, root, output / "build-evidence.json", exe)
         record["host_compiled"] = record["returncode"] == 0 and "artifact" in record
@@ -79,7 +79,7 @@ def build_project(manifest: Path, target: str) -> dict:
         if not (shutil.which("arm-none-eabi-gcc") and shutil.which("3dsxtool")):
             raise RuntimeError("3DS toolchain missing: install devkitPro devkitARM/libctru/citro2d and provide arm-none-eabi-gcc + 3dsxtool")
         record = run_logged(["make", "-C", str(root)], REPO, root / "build-evidence-console.json",
-                            root / "star-catcher.3dsx", timeout=600)
+                            root / "source-harness.3dsx", timeout=600)
         record["level"] = 2 if record["returncode"] == 0 and "artifact" in record else None
         record["platform"] = "3DS toolchain build; emulator/hardware not validated"
         return record
@@ -94,17 +94,17 @@ def test_project(manifest: Path, target: str) -> dict:
     if build["returncode"] != 0 or "artifact" not in build:
         return {"returncode": build["returncode"], "error": "Host build failed", "build": build}
     exe = Path(build["artifact"]["path"])
-    cases = [("N" * 66, "score=0"), ("B", "score=0"), ("L" * 30, "player=0"),
-             ("L" * 4 + "N" * 62, "score=9")]
+    cases = [(0,0), (0xffffffff,1), (19,23), (1,2)]
     observations = []
-    for script, fragment in cases:
-        command = [str(exe), "--script", script]
+    for a,b in cases:
+        fragment = f"result={((a+b)*3)&0xffffffff}"
+        command = [str(exe), str(a), str(b)]
         proc = subprocess.run(command, capture_output=True, text=True, timeout=30)
         passed = proc.returncode == 0 and fragment in proc.stdout
         observations.append({"command": command, "returncode": proc.returncode, "stdout": proc.stdout,
                              "expected_fragment": fragment, "passed": passed})
     data = {"returncode": 0 if all(c["passed"] for c in observations) else 1,
-            "cases": observations, "platform": "host game-core regression only; NOT console launch"}
+            "cases": observations, "platform": "host source integration regression only; NOT console launch"}
     write_json(root / "build-host" / "test-evidence.json", data)
     return data
 

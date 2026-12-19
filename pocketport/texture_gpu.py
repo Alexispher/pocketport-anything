@@ -1,7 +1,7 @@
 """Bounded DDS BC1/DXT1 and BC3/DXT5 to native tex3ds conversion.
 
 This module decodes the first 2D mipmap and invokes the official tex3ds
-command locally. It does not infer a Skyrim material or load shaders.
+command locally. It does not infer an engine material or load shaders.
 """
 from __future__ import annotations
 

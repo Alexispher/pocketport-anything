@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pocketport.frontier import platform_matrix, route, probe, rpf_header, rage_inventory, obj_to_ppmg
 from pocketport.ppc_block import interpret, emit_c
-from pocketport.skyrim.nif import decode_mesh
+from pocketport.mesh import decode_mesh
 
 class FrontierTests(unittest.TestCase):
     def test_platforms_and_reverse_route(self):

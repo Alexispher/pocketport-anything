@@ -93,9 +93,6 @@ def detect_engine(directory: Path, *, max_files: int = MAX_FILES) -> dict:
     upks = [p for p, h in seen if p.endswith(".upk") and h.startswith(b"\xc1\x83\x2a\x9e")]
     if len(upks) >= 2:
         add("Unreal Engine 3", ["two or more verified UPK package headers"])
-    if (any(p.endswith(".bsa") and h.startswith(b"BSA\0") for p, h in seen)
-            and any(p.endswith(".esm") and h.startswith(b"TES4") for p, h in seen)):
-        add("Bethesda Gamebryo / Creation", ["BSA archive header", "TES4 plugin header"])
     rw = any(p.endswith(".txd") and len(h) >= 12
              and struct.unpack_from("<I", h)[0] == 0x16 for p, h in seen)
     img = any(p.endswith(".img") and h[:4] in (b"VER2", b"VER3") for p, h in seen)

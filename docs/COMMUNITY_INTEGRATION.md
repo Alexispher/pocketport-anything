@@ -54,7 +54,7 @@ pocketport azahar-test /opt/mcp-azahar game.3dsx smoke.json private-qa --elf gam
 pocketport luma-snapshot /private/luma3ds-remote/bridge/3ds private-console-qa --execute-trusted-tools
 ```
 
-Research references: [RT64-3DS port guide](https://github.com/oneup03/rt64-3ds/blob/main/docs/porting-a-game.md), [Donkey Kong 64](https://github.com/oneup03/Donkey-Kong-64-3D), [Banjo](https://github.com/oneup03/BanjoRecomp3D), [Goemon](https://github.com/oneup03/Goemon64Recomp3D), [MCP-Azahar](https://github.com/michvllni/mcp-azahar), [Luma remote](https://github.com/affemitwaffe091/luma3ds-remote). Upstream reports are not PPA validation. New adapter contract tests simulate external calls; real emulator and console tests are pending. Previous PSX2CTR adapter commit passed both host/native and Skyrim CI workflows (49805391561, 49805391681).
+Research references: [RT64-3DS port guide](https://github.com/oneup03/rt64-3ds/blob/main/docs/porting-a-game.md), [Donkey Kong 64](https://github.com/oneup03/Donkey-Kong-64-3D), [Banjo](https://github.com/oneup03/BanjoRecomp3D), [Goemon](https://github.com/oneup03/Goemon64Recomp3D), [MCP-Azahar](https://github.com/michvllni/mcp-azahar), [Luma remote](https://github.com/affemitwaffe091/luma3ds-remote). Upstream reports are not PPA validation. New adapter contract tests simulate external calls; real emulator and console tests are pending. Previous PSX2CTR adapter commit passed both host/native CI workflows (49805391561).
 
 ## Native N64 build and stereo helpers
 

@@ -30,7 +30,7 @@ class ReadOnlyAgentTests(unittest.TestCase):
     def test_network_failure_reports_uncertainty(self):
         with patch("pocketport.discovery.urllib.request.urlopen",
                    side_effect=OSError("offline")):
-            self.assertEqual(search_repositories("Skyrim")["status"],"search-unavailable")
+            self.assertEqual(search_repositories("GTA IV")["status"],"search-unavailable")
 
     def test_workspace_confinement(self):
         with tempfile.TemporaryDirectory() as d:
@@ -50,9 +50,9 @@ class ReadOnlyAgentTests(unittest.TestCase):
             listing=handle({"jsonrpc":"2.0","id":1,"method":"tools/list"},root)
             self.assertIn("research",[tool["name"] for tool in listing["result"]["tools"]])
             answer=handle({"jsonrpc":"2.0","id":2,"method":"tools/call",
-                           "params":{"name":"research","arguments":{"game":"Skyrim"}}},root)
+                           "params":{"name":"research","arguments":{"game":"GTA IV"}}},root)
             self.assertFalse(answer["result"]["isError"])
-            self.assertIn("Skyrim",answer["result"]["content"][0]["text"])
+            self.assertIn("GTA IV",answer["result"]["content"][0]["text"])
             blocked=handle({"jsonrpc":"2.0","id":3,"method":"tools/call",
                             "params":{"name":"inspect_nup","arguments":{"path":"../secret"}}},root)
             self.assertTrue(blocked["result"]["isError"])

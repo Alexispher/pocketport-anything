@@ -219,13 +219,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Authorized local Skyrim content, external to the public source tree
-*.bsa
-*.esm
-*.esp
-*.nif
+# Private inputs and generated assets
 *.dds
-*.ppsc
 work-private/
 
 # Private generated PSX payloads and benchmark build outputs
@@ -239,5 +234,7 @@ examples/graphics-benchmark/shader.c
 examples/graphics-benchmark/shader.shbin
 examples/graphics-benchmark/graphics.elf
 examples/graphics-benchmark/graphics.3dsx
-examples/source-port/build-host/
+examples/source-harness/build-host/
+examples/source-harness/source-harness.elf
+examples/source-harness/source-harness.3dsx
 release-payload/

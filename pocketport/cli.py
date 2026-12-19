@@ -15,14 +15,9 @@ from .environment import doctor
 from .demo import run_original_demo
 from .inventory import inventory, sha256, write_json
 from .nup import inspect_nup, NupError
-from .skyrim.bsa import inspect_bsa, BSAError
-from .skyrim.tes5 import inspect_plugin, TES5Error
-from .skyrim.dds import convert_dds, DDSError
-from .skyrim.scene import convert_plugin, read_scene, SceneError
-from .skyrim.nif import convert_nif, decode_mesh, NIFError
-from .skyrim.converter import convert_game, ConversionError
-from .skyrim.fixture import generate as generate_fixture
-from .skyrim.texture_gpu import convert_t3x, DDSError as GPUDDSError
+from .dds import convert_dds
+from .texture_gpu import convert_t3x
+from .mesh import decode_mesh, MeshError
 from .planning import choose
 from .source_port import inspect_source, port_project, verify_port
 from .source_audit import inspect_source_project
@@ -244,40 +239,16 @@ def run(args: argparse.Namespace) -> dict:
         return run_original_demo(Path(args.out))
     if args.cmd == "inspect-nup":
         return inspect_nup(Path(args.file))
-    if args.cmd == "skyrim-inspect-bsa":
-        return inspect_bsa(Path(args.file))
-    if args.cmd == "skyrim-inspect-plugin":
-        return inspect_plugin(Path(args.file))
-    if args.cmd == "skyrim-convert-dds":
+    if args.cmd == "dds-convert":
         return convert_dds(Path(args.file), Path(args.out))
-    if args.cmd == "skyrim-convert-scene":
-        return convert_plugin(Path(args.file), Path(args.out),
-                              cell_id=(int(args.cell_id, 0) if args.cell_id else None))
-    if args.cmd == "skyrim":
-        if args.skyrim_cmd == "test-scene":
-            return generate_fixture(Path(args.output))
-        if args.skyrim_cmd == "convert":
-            return convert_game(Path(args.game_dir), Path(args.output),
-                                cell_id=int(args.cell, 0),
-                                max_instances=args.max_instances,
-                                triangle_limit=args.triangle_limit)
-        raise ValueError("Unknown Skyrim subcommand")
-    if args.cmd == "skyrim-convert-texture":
+    if args.cmd == "dds-tex3ds":
         return convert_t3x(Path(args.file), Path(args.out), max_dimension=args.max_dimension)
-    if args.cmd == "skyrim-convert-nif":
-        return convert_nif(Path(args.file), Path(args.out))
-    if args.cmd == "skyrim-validate-mesh":
+    if args.cmd == "mesh-validate":
         p = Path(args.file)
         if p.is_symlink() or not p.is_file() or p.stat().st_size > 300000:
-            raise NIFError("Invalid or oversized PPMG mesh")
+            raise MeshError("Invalid or oversized PPMG mesh")
         mesh = decode_mesh(p.read_bytes())
-        return {"status":"valid","vertices":len(mesh.vertices),
-                "triangles":len(mesh.triangles)}
-    if args.cmd == "skyrim-validate-scene":
-        path = Path(args.file)
-        if path.is_symlink() or path.stat().st_size > 50000:
-            raise ValueError("Scene file invalid or exceeds 50 KB cap")
-        return {"status": "valid", "scene": read_scene(path.read_bytes())}
+        return {"status":"valid","vertices":len(mesh.vertices),"triangles":len(mesh.triangles)}
     if args.cmd == "hash":
         p = Path(args.file)
         if not p.is_file() or p.is_symlink():
@@ -604,43 +575,19 @@ def parser() -> argparse.ArgumentParser:
     comp.add_argument("directory")
     comp.add_argument("--target", choices=("old3ds", "new3ds"), default="new3ds")
     comp.add_argument("--application-bytes", type=int, help="User-measured process application RAM")
-    demo = commands.add_parser("demo", help="Exercise integrated original game inspect->plan->translate->optimize->build->test")
+    demo = commands.add_parser("demo", help="Exercise neutral source pipeline inspect->plan->translate->optimize->build->test")
     demo.add_argument("--out", required=True)
     nupcmd = commands.add_parser("inspect-nup", help="Read-only authenticated NUP v1 header and package index")
     nupcmd.add_argument("file")
-    sk_bsa = commands.add_parser("skyrim-inspect-bsa", help="Skyrim 2011 BSA v104 safe index inspection")
-    sk_bsa.add_argument("file")
-    sk_esm = commands.add_parser("skyrim-inspect-plugin", help="Limited TES5 STAT/CELL/REFR scanner")
-    sk_esm.add_argument("file")
-    sk_dds = commands.add_parser("skyrim-convert-dds", help="Convert DXT1 DDS to RGB565 intermediate")
-    sk_dds.add_argument("file")
-    sk_dds.add_argument("--out", required=True)
-    sk_scene = commands.add_parser("skyrim-convert-scene", help="Serialize authentic TES5 static placements to PPSC")
-    sk_scene.add_argument("file")
-    sk_scene.add_argument("--out", required=True)
-    sk_scene.add_argument("--cell-id", help="Cell FormID decimal or 0x hexadecimal")
-    skyrim = commands.add_parser("skyrim", help="Skyrim LE/SE local conversion pipeline")
-    sk_cmd = skyrim.add_subparsers(dest="skyrim_cmd", required=True)
-    sk_fixture = sk_cmd.add_parser("test-scene", help="Original reproducible 3D test scene and SD-card folder")
-    sk_fixture.add_argument("--output",required=True)
-    sk_convert = sk_cmd.add_parser("convert", help="Convert one authentic cell and static NIF from local Skyrim files")
-    sk_convert.add_argument("--game-dir", required=True)
-    sk_convert.add_argument("--cell", required=True, help="TES5 cell FormID (decimal or 0xhex)")
-    sk_convert.add_argument("--target", choices=("new3ds",), default="new3ds")
-    sk_convert.add_argument("--output", required=True)
-    sk_convert.add_argument("--max-instances", type=int, default=128)
-    sk_convert.add_argument("--triangle-limit", type=int, default=1024)
-    sk_tex = commands.add_parser("skyrim-convert-texture", help="Convert BC1/BC3 DDS to PICA200 tex3ds .t3x")
-    sk_tex.add_argument("file")
-    sk_tex.add_argument("--out", required=True)
-    sk_tex.add_argument("--max-dimension",type=int,choices=(32,64,128,256),default=128)
-    sk_nif = commands.add_parser("skyrim-convert-nif", help="Convert limited static BSTriShape NIF to PPMG")
-    sk_nif.add_argument("file")
-    sk_nif.add_argument("--out", required=True)
-    sk_mesh = commands.add_parser("skyrim-validate-mesh", help="Validate a PPMG v1 geometry package")
-    sk_mesh.add_argument("file")
-    sk_verify = commands.add_parser("skyrim-validate-scene", help="Validate PPSC scene package without execution")
-    sk_verify.add_argument("file")
+    dds = commands.add_parser("dds-convert", help="Convert DXT1 DDS to RGB565 intermediate")
+    dds.add_argument("file")
+    dds.add_argument("--out", required=True)
+    tex = commands.add_parser("dds-tex3ds", help="Convert BC1/BC3 DDS to PICA200 tex3ds .t3x")
+    tex.add_argument("file")
+    tex.add_argument("--out", required=True)
+    tex.add_argument("--max-dimension",type=int,choices=(32,64,128,256),default=128)
+    mesh = commands.add_parser("mesh-validate", help="Validate a PPMG v1 geometry package")
+    mesh.add_argument("file")
     hashcmd = commands.add_parser("hash", help="SHA-256 hash an existing file")
     hashcmd.add_argument("file")
     inspect = commands.add_parser("inspect", help="Read-only file inventory and signature identification")
@@ -673,7 +620,7 @@ def parser() -> argparse.ArgumentParser:
     optimize_cmd.add_argument("--out", required=True)
     optimize_cmd.add_argument("--profile", choices=sorted(PROFILES), default="balanced")
     optimize_cmd.add_argument("--encode-3ds", action="store_true")
-    build = commands.add_parser("build", help="Compile original source-port game using host C compiler or devkitARM")
+    build = commands.add_parser("build", help="Compile reviewed source project using host C compiler or devkitARM")
     build.add_argument("manifest")
     target = build.add_mutually_exclusive_group(required=True)
     target.add_argument("--host", action="store_true")
@@ -693,8 +640,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         data = run(args)
-    except (OSError, KeyError, ValueError, RuntimeError, AssertionError, TimeoutExpired,
-            BSAError, TES5Error, DDSError, SceneError) as exc:
+    except (OSError, KeyError, ValueError, RuntimeError, AssertionError, TimeoutExpired) as exc:
         print(json.dumps({"status": "failed", "error": str(exc)}, indent=2), file=sys.stderr)
         return 2
     print(json.dumps(data, indent=2, sort_keys=True))

@@ -20,11 +20,14 @@ def render(source):
             tracks[-1][1] += line.startswith("- [x]")
     if not tracks or any(total == 0 for _, _, total in tracks):
         raise ValueError("Every track must contain milestones")
+    total_done=sum(done for _,done,_ in tracks)
+    total_items=sum(total for _,_,total in tracks)
+    average=(100*total_done+total_items//2)//total_items
     lines = [
         START,
-        "## 📊 Development progress",
+        "## Engineering Readiness",
         "",
-        "Completed milestones across the engineering tracks.",
+        f"**{average}% engineering readiness** · {total_done}/{total_items} tracked milestones.",
         "",
         "| Engineering track | Progress | Milestones |",
         "| :--- | :--- | ---: |",
@@ -44,8 +47,7 @@ def render(source):
         )
     lines += [
         "",
-        "[Milestone breakdown and evidence](docs/DEVELOPMENT_PROGRESS.md) · "
-        "Progress reflects tracked milestones, not game compatibility.",
+        "[Milestone breakdown and evidence](docs/DEVELOPMENT_PROGRESS.md).",
         END,
     ]
     return "\n".join(lines)

@@ -15,7 +15,7 @@ reproduction steps, minimal failing test, code fix and *actual* validation.
 | Text beyond screen | bounded strings, font scale, glyph capacity | Screenshot and length test |
 | UI corrupts 3D shader | C2D_Flush, target switching, uniform reset | Mixed rendering test, not yet done |
 | Wrong depth | reverse-Z, culling, shader matrices | Near/far rendered geometry check |
-| Missing mesh | NIF, PPMG sizes and indices | Validated geometry and shader screenshot |
+| Missing mesh | PPMG sizes and indices | Validated geometry and shader screenshot |
 | Broken texture | tex3ds, UV, GPU texture ownership | Actual t3x + emulator sampling |
 | Frame spikes | target swaps, allocations, synchronous IO | Measured C3D CPU/GPU frame timings |
 | Audio underrun | real NDSP backend buffer lifetime | Only after backend exists |

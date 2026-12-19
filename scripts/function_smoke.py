@@ -1,4 +1,4 @@
-"""Generate executable score adapters and test the original gameplay path."""
+"""Generate and execute neutral guest C99 adapters."""
 from pathlib import Path
 import shutil
 import subprocess
@@ -18,16 +18,20 @@ def generate(directory, isa):
     shutil.copyfile(ROOT / "templates/3ds-homebrew/function/score.c", directory / "score.c")
 
 
+def check(isa):
+    with tempfile.TemporaryDirectory() as tmp:
+        dst = Path(tmp)
+        generate(dst, isa)
+        subprocess.run(["cc","-std=c99","-Wall","-Wextra","-Werror","-fsanitize=undefined",
+            "-I",str(ROOT/"examples/source-harness/generated"),str(dst/"score.c"),
+            str(ROOT/"templates/3ds-homebrew/function/integration_check.c"),
+            "-o",str(dst/"integration")],check=True,timeout=30)
+        print(isa,subprocess.check_output([str(dst/"integration")],text=True,timeout=10).strip())
+
+
 def main():
     for isa in SCORE:
-        with tempfile.TemporaryDirectory() as tmp:
-            dst = Path(tmp)
-            generate(dst, isa)
-            subprocess.run(["cc","-std=c99","-Wall","-Wextra","-Werror","-fsanitize=undefined",
-                "-I",str(ROOT/"runtime/core"),"-I",str(ROOT/"examples/source-port/generated"),
-                str(dst/"score.c"),str(ROOT/"runtime/core/pp_game.c"),
-                str(ROOT/"templates/3ds-homebrew/function/game_check.c"),"-o",str(dst/"game")],check=True)
-            print(isa,subprocess.check_output([str(dst/"game")],text=True).strip())
+        check(isa)
     if len(sys.argv)==2:
         generate(Path(sys.argv[1]),"arm64")
 

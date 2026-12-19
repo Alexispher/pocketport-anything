@@ -173,7 +173,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pocketport-psx-fixture-3dsx
-          path: examples/psx-benchmark/benchmark.3dsx
+          path: |
+            examples/psx-benchmark/benchmark.3dsx
+            examples/psx-benchmark/smoke.json
           if-no-files-found: error
       - uses: actions/download-artifact@v4
         with:
@@ -189,7 +191,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pocketport-frontier-3dsx
-          path: examples/frontier-benchmark/frontier.3dsx
+          path: |
+            examples/frontier-benchmark/frontier.3dsx
+            examples/frontier-benchmark/smoke.json
           if-no-files-found: error
 
       - uses: actions/download-artifact@v4
@@ -213,18 +217,13 @@ jobs:
             function-projects/*/native-evidence.json
             function-projects/*/smoke.json
           if-no-files-found: error
-      - name: Build Star Catcher with translated AArch64 scoring
+      - name: Build neutral source integration harness
         run: |
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
-          PYTHONPATH=. python3 -m scripts.function_smoke_native examples/source-port/generated
-          make -C examples/source-port
-          test "$(head -c 4 examples/source-port/star-catcher.3dsx)" = "3DSX"
-          sha256sum examples/source-port/star-catcher.3dsx
-      - uses: actions/upload-artifact@v4
-        with:
-          name: pocketport-translated-star-catcher
-          path: examples/source-port/star-catcher.3dsx
-          if-no-files-found: error
+          PYTHONPATH=. python3 -m scripts.function_smoke_native examples/source-harness/generated
+          make -C examples/source-harness
+          test "$(head -c 4 examples/source-harness/source-harness.3dsx)" = "3DSX"
+          sha256sum examples/source-harness/source-harness.3dsx
       - name: Build native performance helper fixture
         run: |
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
@@ -317,4 +316,31 @@ jobs:
         with:
           name: pocketport-azahar-graphics-evidence
           path: graphics-qa/
+          if-no-files-found: error
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketport-psx-fixture-3dsx
+          path: psx-qa
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketport-frontier-3dsx
+          path: frontier-qa
+      - name: Run PSX MIPS LZ4 and Frontier in Azahar
+        run: |
+          for fixture in psx frontier; do
+            case "$fixture" in psx) executable=benchmark.3dsx;; frontier) executable=frontier.3dsx;; esac
+            docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/$fixture-qa:/work" -w /work --entrypoint sh ghcr.io/michvllni/mcp-azahar:0.1.1 -euc '
+              trap "mcp-azahar logs --tail 200 > emulator.log 2>&1 || true; mcp-azahar stop || true" EXIT
+              mcp-azahar launch "$1"
+              mcp-azahar sequence smoke.json --json > sequence-report.json
+            ' sh "$executable"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pocketport-azahar-retained-benchmarks
+          path: |
+            psx-qa/
+            frontier-qa/
           if-no-files-found: error

@@ -23,7 +23,7 @@ Critical entities always run. Do not throttle authoritative simulation, input,
 collision, network state, progression, timers or combat correctness. Preserve
 elapsed simulation time in the caller and measure behavioral equivalence.
 
-Examples: open worlds (WoW-like, GTA-like, Skyrim-like); room streaming and NPC
+Examples: open worlds (WoW-like, GTA-like, large-world); room streaming and NPC
 updates (RE4-like); original homebrew. No specific commercial game is claimed
 compatible. The existing performance fixture now checks both helpers on host
 and native emulator, with separate negative contract tests in CI. Results

@@ -15,8 +15,8 @@ typedef struct {
 
 typedef struct {
     const char *title;
-    unsigned primary_value;    /* game-defined score */
-    unsigned secondary_value;  /* game-defined misses */
+    unsigned primary_value;    /* application-defined value */
+    unsigned secondary_value;  /* application-defined progress */
     unsigned secondary_max;
     unsigned ticks;
     int game_over;

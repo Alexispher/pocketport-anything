@@ -2,6 +2,7 @@
 #include <stdio.h>
 #ifdef __3DS__
 #include <3ds.h>
+#include <string.h>
 #endif
 void pp_block_arm32(uint64_t r[32]);
 void pp_block_arm64(uint64_t r[32]);
@@ -35,7 +36,9 @@ int main(void) {
            aa?"PASS":"FAIL",bb?"PASS":"FAIL",cc?"PASS":"FAIL",dd?"PASS":"FAIL",pp?"PASS":"FAIL");
 #ifdef __3DS__
     printf("START: exit\n");
+    const char *marker=aa&&bb&&cc&&dd&&pp&&p64ok&&gbok&&thok&&memok?"PPA_FRONTIER_PASS":"PPA_FRONTIER_FAIL";
     while(aptMainLoop()) {
+        svcOutputDebugString(marker,(int)strlen(marker));
         hidScanInput(); if(hidKeysDown()&KEY_START) break;
         gspWaitForVBlank(); gfxSwapBuffers();
     }

@@ -1,12 +1,12 @@
 # PocketPort Translation Runtime (PPTR): actual subset and extension contract
 
-The current **PPTR v1** is a real, constrained IR-to-C translator integrated with a deterministic C runtime and interactive original game. It is **not** an ARM64 binary translator. See `pocketport/translation.py` and `tests/test_translation.py`.
+The current **PPTR v1** is a real, constrained IR-to-C translator integrated with a deterministic C runtime and neutral integration harness. It is **not** an ARM64 binary translator. See `pocketport/translation.py` and `tests/test_translation.py`.
 
 ## IR v1 language
 
 ```text
-func score_bonus catches difficulty
-add raw catches difficulty
+func score_bonus lhs rhs
+add raw lhs rhs
 const multiplier 3
 mul result raw multiplier
 ret result
@@ -17,12 +17,12 @@ end
 - Type: `uint32_t`; constants 0 to `2^32-1`; `add`, `sub`, `mul` have unsigned modulo-2^32 semantics; SSA-like destination uniqueness.
 - Output: C99 `score.h`/`score.c`, deterministic and cross-compilable; no heap, dynamic linking, exceptions or undefined signed overflow.
 - Verification: Python reference interpreter compared with compiled C shared library through ctypes. Test inputs include modulo overflow.
-- Integration: the generated `pp_score_bonus` is linked with `runtime/core/pp_game.c`, the host frontend and the 3DS source. A host compile plus regression demonstrates a real executable end-to-end subset, not a 3DS run.
+- Integration: the generated `pp_score_bonus` is linked with the neutral source harness, the host frontend and the 3DS source. A host compile plus regression demonstrates a real executable end-to-end subset, not a 3DS run.
 
 ```bash
-python -m pocketport translate examples/translation-demo/score.ppir --out examples/source-port/generated
+python -m pocketport translate examples/translation-demo/score.ppir --out examples/source-harness/generated
 python -m pocketport verify-ir examples/translation-demo/score.ppir
-python -m pocketport build examples/source-port/project.json --host
+python -m pocketport build examples/source-harness/project.json --host
 ```
 
 Invalid operands, unsupported operations, duplicate destinations and out-of-range constants produce failures. There are **no** control-flow branches, memory instructions, syscalls, dynamic symbols, pointers or floating point operations in v1.
@@ -36,10 +36,10 @@ Architecture specific decoders must identify **format**, ISA revision, CPU mode,
 ## Runtime layers
 
 - Host-side reference parser and interpreter: `pocketport/translation.py`.
-- Generated C semantics: `examples/source-port/generated/score.c`.
-- Portable game/utility code: `runtime/core/pp_game.c`, `runtime/core/pp_runtime.c`.
-- Platform frontend (3DS only): `examples/source-port/source/main.c`.
-- Graphics backend: direct citro2d primitives in original example, **not** a universal shader translation layer.
+- Generated C semantics: `examples/source-harness/generated/score.c`.
+- Portable utility code: `runtime/core/pp_runtime.c`.
+- Platform frontend (3DS only): `examples/source-harness/source/main.c`.
+- Graphics backend: reusable native display adapters, **not** a universal shader translation layer.
 
 Any additional module must have native tests, a documented capability matrix and explicit unavailable-operation diagnostics. Do not create empty `cpu/` and `graphics/` folders and pretend those components exist.
 

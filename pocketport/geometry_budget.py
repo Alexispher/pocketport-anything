@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import struct
 from .field_lab import _regular_file, _no_duplicate_json_keys
-from .skyrim.nif import Mesh, decode_mesh, encode_mesh
+from .mesh import Mesh, decode_mesh, encode_mesh
 
 def compact_mesh(source, dest):
     p=_regular_file(Path(source),1024*1024)
@@ -24,7 +24,7 @@ def compact_mesh(source, dest):
         triangles.append(tuple(out))
     if len(vertices)<3:
         raise ValueError("Compaction would violate minimum PPMG vertex count")
-    result=encode_mesh(Mesh(tuple(vertices),tuple(triangles),0,0))
+    result=encode_mesh(Mesh(tuple(vertices),tuple(triangles)))
     with Path(dest).open("xb") as stream:
         stream.write(result)
     return {"status":"exact-static-mesh-compaction","vertices_before":len(m.vertices),

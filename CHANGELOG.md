@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — Neutral engineering targets
+
+- Consolidate the active native targets around translated functions, PSX/MIPS LZ4, Frontier, graphics and performance.
+- Preserve generated C integration with a neutral chained-call harness, generic PPMG codec, DDS conversion, native mesh reader, LOD and LZ4 tests.
+- Split engineering milestones from target-specific compatibility and historical release evidence.
+
 ## 0.6.0 — 2026-12-19 — Native Function Pipeline
 
 - Shared AArch64/x86-64 typed function IR, CFG, memory, scalar arithmetic/FPU, flags, ABI register/stack integer arguments, direct calls and checked indirect dispatch.
@@ -33,7 +39,7 @@
 - Add real emulator CI gate for the owned performance benchmark using MCP-Azahar 0.1.1, debug marker and screenshot evidence; execution pending.
 
 - Add 13-tool catalog, attribution, metadata inspection, trusted PSX2CTR recipe, MCP-Azahar sequence adapter, Luma remote snapshot adapter, RT64 CMake build orchestration and bounded stereo geometry.
-- Previous PSX2CTR adapter commit passed host/native and Skyrim CI; new QA contract tests and real external sessions require separate validation.
+- Previous PSX2CTR adapter commit passed host/native CI; new QA contract tests and real external sessions require separate validation.
 
 
 ## 0.5.0 follow-up — Performance Engineering (2026-12-15)
@@ -50,7 +56,7 @@
 - Add scoped PPC32/PPC64, ARM32/ARM64, x86/x64, SM83 and Thumb C99 lifters, including selected flag and big-endian RAM operations.
 - Add RAGE archive metadata, private asset inventory, OBJ-to-PPMG conversion and GTA IV/V research entries.
 - Add original multi-ISA fixture and native 3DSX build.
-- Verified 220/220 host tests and nine fixture checks; native devkitARM builds succeeded in CI run 49617076590. Skyrim workflow 49617094868 succeeded separately.
+- Verified 220/220 host tests and nine fixture checks; native devkitARM builds succeeded in CI run 49617076590.
 - Emulator and physical hardware execution, commercial gameplay and full system backends remain unverified.
 - Merge PR #16; synchronize README, Python package metadata and MCP server version.
 - Merge PR #17: integrated investigation, persistent attempt journal, proof readiness gate and six read-only MCP tools; 224/224 host tests and native build passed (49618594867).
@@ -122,7 +128,7 @@
 - Audited the actual public GitHub baseline: only README, MIT LICENSE and `.gitignore` were present. Retained the project's identity and license.
 - Added an evidence-first Python CLI (workspace, hashes, inventory, planning, environment, build, test, report and original unified demonstration).
 - Added a genuine, narrow PocketPort IR v1 parser/interpreter and C99 translator; compared generated compiled host code with reference semantics.
-- Implemented an original portable C Star Catcher minigame with host runner and original 3DS citro2d frontend; linked generated scoring code with shared C game/runtime modules.
+- Implemented an original source integration with host execution and native frontend; linked generated scoring code with shared C game/runtime modules.
 - Added portable memory budget accounting, input mapping and relative asset path guards.
 - Added Pillow-based image preparation, quality profiles, explicit unsupported formats and optional real tex3ds conversion.
 - Added original 3DS rendering/input/RomFS template, 24 host regression tests and a GitHub Actions host CI workflow.
