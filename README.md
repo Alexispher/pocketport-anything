@@ -50,7 +50,7 @@ Completed milestones across the engineering tracks.
 - **MIPS32 / PS1:** separate C99 backend preserves the R3000 load-delay profile and adds an O32-oriented MIPS32 function profile with likely branches, HI/LO, scalar COP1, bounded indirect dispatch and explicit overlay relocation.
 - **Graphics and controls:** PICA200 RGBA8 Morton packing, linear vertex pools, order-preserving material batching, a native textured scene with an independent bottom-screen HUD, and configurable D-Pad, Circle Pad, C-Stick, touch and optional gyroscope bindings.
 - **Runtime:** budgeted region arenas, generation-safe fixed pools, verified pack ranges, native LZ4 cache loading, distance/budget-selected LOD, pinned meshoptimizer adapter, worker lifecycle, and frame-time/memory telemetry rings with CSV export.
-- **Delivery:** hashed project inputs, generated C99, native build logs, 3DSX checksums, emulator smoke procedures and an original Star Catcher translated-scoring integration. **301 host regression tests** passed locally; [three-ISA CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/50485826139). On-device certification: `UNVERIFIED_ON_HW`.
+- **Delivery:** hashed project inputs, generated C99, native build logs, 3DSX checksums, emulator smoke procedures and an original Star Catcher translated-scoring integration. **302 host regression tests** passed locally; [three-ISA CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/50485826139). On-device certification: `UNVERIFIED_ON_HW`.
 
 ```sh
 pocketport lift-function function.bin --isa arm64 --out function.c

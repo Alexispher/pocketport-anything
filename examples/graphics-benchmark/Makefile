@@ -16,7 +16,7 @@ shader.shbin: vertex.v.pica
 	picasso -o $@ $<
 shader.c: shader.shbin
 	python3 ../../scripts/embed_shbin.py $< $@
-graphics.elf: main.c shader.c $(CORE)/pp_render_batch.c $(CORE)/pp_input.c $(NATIVE)/pp_pica.c $(NATIVE)/pp_input_3ds.c
+graphics.elf: main.c shader.c $(CORE)/pp_render_batch.c $(CORE)/pp_input.c $(CORE)/pp_hud.c $(NATIVE)/pp_pica.c $(NATIVE)/pp_input_3ds.c
 	$(CC) $(CFLAGS) $^ $(LDFLAGS) -lcitro2d -lcitro3d -lctru -lm -o $@
 graphics.3dsx: graphics.elf
 	3dsxtool $< $@

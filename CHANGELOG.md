@@ -8,7 +8,7 @@
 - PICA200 texture packing, linear vertex pools, ordered material batches, configurable native controls, textured scene and dual-screen HUD.
 - Region arenas, generation-safe fixed pools, compressed asset streaming, LOD selection, Core 1 paired workload and timing/memory CSV rings.
 - CLI function projects and host/devkitARM builds, manifests and SHA-256; original game scoring smoke and Azahar workflow.
-- Local 301-test regression gate; hardware certification: UNVERIFIED_ON_HW. CI build and emulator evidence is recorded independently.
+- Local 302-test regression gate; hardware certification: UNVERIFIED_ON_HW. CI build and emulator evidence is recorded independently.
 
 ## Scene Integrity & Port Parity — 2026-12-19
 

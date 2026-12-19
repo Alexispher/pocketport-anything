@@ -5,6 +5,7 @@
 #include <string.h>
 #include "pp_pica.h"
 #include "pp_input_3ds.h"
+#include "pp_hud.h"
 extern const unsigned char pp_vshader[];
 extern const uint32_t pp_vshader_size;
 #define TRANSFER (GX_TRANSFER_FLIP_VERT(0)|GX_TRANSFER_OUT_TILED(0)|GX_TRANSFER_RAW_COPY(0)|GX_TRANSFER_IN_FORMAT(GX_TRANSFER_FMT_RGBA8)|GX_TRANSFER_OUT_FORMAT(GX_TRANSFER_FMT_RGB8)|GX_TRANSFER_SCALING(GX_TRANSFER_SCALE_NO))
@@ -14,10 +15,13 @@ static void quad(PPVertex *v,float x,float z,float color) {
     unsigned ids[]={0,1,2,0,2,3};
     for(unsigned i=0;i<6;++i)v[i]=corners[ids[i]];
 }
+static void hud_span(void *ctx,int x,int y,int w,int h,uint32_t color) {
+    (void)ctx;
+    C2D_DrawRectSolid((float)x,(float)y,0,(float)w,(float)h,color);
+}
 int main(void) {
     int rc=1,started=0,c2d=0,program=0,texok=0,poolok=0,inputok=0;
     C3D_RenderTarget *top=NULL,*bottom=NULL;
-    C2D_TextBuf text=NULL;
     DVLB_s *shader_data=NULL;
     shaderProgram_s shader;
     PPPicaPool pool={0};
@@ -32,8 +36,7 @@ int main(void) {
     if(!top)goto done;
     C3D_RenderTargetSetOutput(top,GFX_TOP,GFX_LEFT,TRANSFER);
     bottom=C2D_CreateScreenTarget(GFX_BOTTOM,GFX_LEFT);
-    text=C2D_TextBufNew(256);
-    if(!bottom||!text)goto done;
+    if(!bottom)goto done;
     shader_data=DVLB_ParseFile((u32*)pp_vshader,pp_vshader_size);
     if(!shader_data)goto done;
     shaderProgramInit(&shader);program=1;
@@ -79,13 +82,15 @@ int main(void) {
         C2D_Prepare();
         C2D_TargetClear(bottom,C2D_Color32(12,18,27,255));
         C2D_SceneBegin(bottom);
-        C2D_TextBufClear(text);
-        char msg[160];snprintf(msg,sizeof msg,"Native PICA200 scene\nVertices: %lu  Batches: %lu\nCircle: %d,%d | C-Stick: %d,%d\nGyro: %d %d %d\nTouch: %u,%u",
+        char msg[180];
+        snprintf(msg,sizeof msg,"PICA200 NATIVE SCENE\nVERTICES:%lu  BATCHES:%lu\nCIRCLE: %d / %d\nC-STICK: %d / %d\nGYRO: %d / %d / %d\nTOUCH: %u / %u",
               (unsigned long)pool.batch.vertex_count,(unsigned long)pool.batch.range_count,
               snapshot.axis[0],snapshot.axis[1],snapshot.axis[2],snapshot.axis[3],snapshot.axis[4],
               snapshot.axis[5],snapshot.axis[6],snapshot.touch_x,snapshot.touch_y);
-        C2D_Text label;C2D_TextParse(&label,text,msg);C2D_TextOptimize(&label);
-        C2D_DrawText(&label,C2D_WithColor,12,18,0,.50f,.50f,C2D_Color32(230,240,255,255));
+        C2D_DrawRectSolid(12,12,0,296,3,C2D_Color32(35,192,224,255));
+        pp_hud_text(hud_span,NULL,msg,14,24,2,C2D_Color32(230,240,255,255));
+        if(snapshot.held&PP_CTRL_TOUCH)
+            C2D_DrawRectSolid(snapshot.touch_x-2,snapshot.touch_y-2,0,5,5,C2D_Color32(255,192,45,255));
         C2D_Flush();C3D_FrameEnd(0);
         if(!ok){failed=true;break;}
         if(++frames%30==1) {
@@ -99,7 +104,6 @@ done:
     if(started) C3D_FrameSync();
     if(poolok)pp_pica_pool_close(&pool);
     if(texok)C3D_TexDelete(&texture);
-    if(text)C2D_TextBufDelete(text);
     if(program)shaderProgramFree(&shader);
     if(shader_data)DVLB_Free(shader_data);
     if(top)C3D_RenderTargetDelete(top);

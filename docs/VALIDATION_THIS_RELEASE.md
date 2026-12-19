@@ -1,6 +1,6 @@
 # Current release evidence — v0.6.0 Native Function Pipeline
 
-- Local host suite: 301 tests passed.
+- Local host suite: 302 tests passed.
 - [Function delivery checkpoint CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50485826139): host, native and Azahar succeeded for three generated function projects plus existing fixtures.
 - [MIPS/LZ4 checkpoint CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50485408414): host, native and emulator succeeded.
 - Physical console: `UNVERIFIED_ON_HW`.
