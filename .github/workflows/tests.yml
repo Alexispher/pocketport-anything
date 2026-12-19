@@ -21,6 +21,15 @@ jobs:
           sudo apt-get install -y ffmpeg
       - run: python -m pip install -e . -r requirements-optional.txt
       - run: python -m unittest discover -s tests -v
+      - name: Test real pinned meshoptimizer visual LOD adapter
+        run: |
+          git init "$RUNNER_TEMP/meshoptimizer"
+          git -C "$RUNNER_TEMP/meshoptimizer" remote add origin https://github.com/zeux/meshoptimizer.git
+          git -C "$RUNNER_TEMP/meshoptimizer" fetch --depth 1 origin 6daea4695c48338363b08022d2fb15deaef6ac09
+          git -C "$RUNNER_TEMP/meshoptimizer" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/meshoptimizer" rev-parse HEAD)" = 6daea4695c48338363b08022d2fb15deaef6ac09
+          c++ -O2 -std=c++17 -I "$RUNNER_TEMP/meshoptimizer/src" scripts/meshopt_ppmg.cpp "$RUNNER_TEMP/meshoptimizer"/src/*.cpp -o "$RUNNER_TEMP/ppa-meshopt"
+          PYTHONPATH=. python scripts/test_meshopt_lod.py "$RUNNER_TEMP/ppa-meshopt"
       - name: Run spatial residency and entity scheduling contracts
         run: |
           cc -std=c99 -Wall -Wextra -Werror -fsanitize=undefined -I runtime/core tests/native/test_world.c runtime/core/pp_world.c -o "$RUNNER_TEMP/world"
@@ -69,6 +78,8 @@ jobs:
               assert (w.getnchannels(), w.getframerate(), w.getsampwidth(), w.getnframes()) == (1, 16000, 2, 1600)
           print("FFmpeg recipe CLI: PASS")
           PY
+      - name: Generate and exercise guest scoring adapters
+        run: PYTHONPATH=. python scripts/function_smoke.py "$RUNNER_TEMP/guest-score"
       - name: Generate and run original multi-ISA fixture
         run: |
           PYTHONPATH=. python examples/frontier-benchmark/generate.py "$RUNNER_TEMP/frontier.c"
@@ -160,6 +171,18 @@ jobs:
           path: examples/frontier-benchmark/frontier.3dsx
           if-no-files-found: error
 
+      - name: Build Star Catcher with translated AArch64 scoring
+        run: |
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          PYTHONPATH=. python3 -m scripts.function_smoke_native examples/source-port/generated
+          make -C examples/source-port
+          test "$(head -c 4 examples/source-port/star-catcher.3dsx)" = "3DSX"
+          sha256sum examples/source-port/star-catcher.3dsx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketport-translated-star-catcher
+          path: examples/source-port/star-catcher.3dsx
+          if-no-files-found: error
       - name: Build native performance helper fixture
         run: |
           export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"

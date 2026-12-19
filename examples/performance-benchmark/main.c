@@ -7,6 +7,7 @@
 #include "pp_visibility.h"
 #ifdef __3DS__
 #include <3ds.h>
+#include "pp_telemetry.h"
 #endif
 int main(void) {
 #ifdef __3DS__
@@ -37,6 +38,13 @@ int main(void) {
     printf("World residency: %s\nEntity scheduling: %s\n",world?"PASS":"FAIL",ai?"PASS":"FAIL");
     printf("PPA Performance checks\nDraw merging: %s\nPrefetch plan: %s\nAABB visibility: %s\n",batch?"PASS":"FAIL",stream?"PASS":"FAIL",cull?"PASS":"FAIL");
 #ifdef __3DS__
+    PPFrameSample storage[1]; PPTelemetry telemetry;
+    uint64_t t0=pp_tick_now();
+    svcSleepThread(1000000);
+    PPFrameSample sample={pp_tick_now()-t0,0,0,0,0,0,0};
+    int tickok=pp_telemetry_init(&telemetry,storage,1,pp_tick_frequency())==0 && pp_telemetry_push(&telemetry,&sample)==0;
+    printf("Telemetry tick capture: %s\n",tickok?"PASS":"FAIL");
+    batch=batch&&tickok;
     const char *qa = batch&&stream&&cull&&world&&ai&&scene ? "PPA_PERFORMANCE_PASS" : "PPA_PERFORMANCE_FAIL";
     svcOutputDebugString(qa, (int)strlen(qa));
     printf("START: exit\n");

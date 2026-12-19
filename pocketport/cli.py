@@ -33,6 +33,7 @@ from .performance import diagnose as perf_diagnose, compare as perf_compare
 from .session_performance import analyze_session
 from .scene_integrity import audit_pack, compare_events
 from .fsm_compile import compile_file as compile_fsm_file
+from .mesh_lod import simplify as mesh_lod
 from .geometry_budget import compact_mesh, budget_file as texture_budget_file
 from .port_build import native_build, package_native
 from .screens import load_profile, assess_profile, write_header
@@ -145,6 +146,8 @@ def run(args: argparse.Namespace) -> dict:
         return analyze_residency(Path(args.manifest))
     if args.cmd == "doctor":
         return doctor()
+    if args.cmd == "mesh-lod":
+        return mesh_lod(args.file,args.out,args.tool,args.triangles,args.error,args.execute_trusted_tools)
     if args.cmd == "mesh-compact":
         return compact_mesh(Path(args.file),Path(args.out))
     if args.cmd == "texture-budget":
@@ -465,6 +468,13 @@ def parser() -> argparse.ArgumentParser:
     verify_pack_cmd.add_argument("pack")
     residency = commands.add_parser("residency-budget", help="Analyze declared scene and transition memory budgets")
     residency.add_argument("manifest")
+    ml = commands.add_parser("mesh-lod",help="Generate a protected visual LOD using a trusted meshoptimizer adapter")
+    ml.add_argument("file")
+    ml.add_argument("--out",required=True)
+    ml.add_argument("--tool",required=True)
+    ml.add_argument("--triangles",type=int,required=True)
+    ml.add_argument("--error",type=float,default=.01)
+    ml.add_argument("--execute-trusted-tools",action="store_true")
     mc = commands.add_parser("mesh-compact",help="Deduplicate exact static PPMG vertices preserving ordered triangle attributes")
     mc.add_argument("file")
     mc.add_argument("--out",required=True)
