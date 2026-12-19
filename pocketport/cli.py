@@ -31,6 +31,7 @@ from .build_diagnostics import diagnose_file
 from .field_lab import analyze_frames, audit_field_manifest
 from .performance import diagnose as perf_diagnose, compare as perf_compare
 from .session_performance import analyze_session
+from .scene_integrity import audit_pack, compare_events
 from .fsm_compile import compile_file as compile_fsm_file
 from .geometry_budget import compact_mesh, budget_file as texture_budget_file
 from .port_build import native_build, package_native
@@ -66,6 +67,10 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "pack-audit":
+        return audit_pack(Path(args.contract), Path(args.manifest), Path(args.root))
+    if args.cmd == "scene-compare":
+        return compare_events(Path(args.reference), Path(args.candidate), args.tolerance_ms)
     if args.cmd == "check-update":
         return check_update(ROOT)
     if args.cmd == "update":
@@ -329,6 +334,13 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    pack_audit = commands.add_parser("pack-audit", help="Verify local pack ABI, required assets, headers and hashes")
+    for name in ("contract", "manifest", "root"):
+        pack_audit.add_argument(name)
+    trace = commands.add_parser("scene-compare", help="Compare ordered instrumented scene events and timing")
+    trace.add_argument("reference")
+    trace.add_argument("candidate")
+    trace.add_argument("--tolerance-ms", type=int, default=0)
     commands.add_parser("check-update", help="Check the official Git revision (network, no local changes)")
     commands.add_parser("update", help="Explicitly fast-forward a clean official main checkout")
     reconstruction = commands.add_parser("reconstruct-ds", help="Build reviewed DarkSouls3DS runtime or private game adaptation")

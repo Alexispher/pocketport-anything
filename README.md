@@ -21,6 +21,17 @@
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
 
+## 🚀 New Update — Scene Integrity & Port Parity (December 19, 2026)
+
+**Keep gameplay correct even when streaming, asset conversion or scene transitions fail.** New local pack audits detect incompatible parser versions, missing collision or other required assets, incomplete copies, bad headers and SHA-256 mismatches before gameplay. A portable allocation-free C99 scene gate keeps the active scene until critical resources are validated, rejects stale worker completions and requires the caller's real consumer-fence confirmation before commit. Deterministic event comparison identifies missing audio cues, animation or progression state, timing and ordering regressions in instrumented reference/candidate traces.
+
+```sh
+pocketport pack-audit engine-contract.json pack-manifest.json /private/converted
+pocketport scene-compare reference.json candidate.json --tolerance-ms 25
+```
+
+[Integration guide and original fixture](docs/SCENE_INTEGRITY.md). Integrate with the existing world residency, prefetch and cache helpers; test on Old/New 3DS separately. These are original reusable components, not game-specific fixes or hardware performance claims.
+
 ## 🚀 New Update — Gameplay Session Diagnostics (December 17, 2026)
 
 Diagnose progressive slowdown after retries, declining free memory, expensive graphical effects, crowded scenes, changing render scale and slow HOME/sleep transitions. The new `perf-session` command analyzes recorded telemetry across repeated workloads and measures explicit suspend/resume intervals without counting intentional sleep as a stall.

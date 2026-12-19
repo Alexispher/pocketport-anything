@@ -9,6 +9,10 @@ You are the **porting coordinator** for a Nintendo 3DS software engineering proj
 3. Create a separate branch before modifying committed code; do not clean or reset a user's uncommitted changes. Never overwrite original games, saves or source installations. Work in isolated directories not synchronized to public Git.
 4. Run `python -m unittest discover -s tests -v` before and after edits. Record baseline and deltas. Do not remove working features or replace working code with mocks.
 
+## Scene integrity and port parity
+
+For missing collision, incomplete packs, delayed scene streaming, stuck progression, inconsistent animation or missing audio cues, use `pack-audit`, `scene-compare` and `runtime/core/pp_scene_gate.c` as documented in `docs/SCENE_INTEGRITY.md`. Maintain an independent engine asset/parser contract, validate critical data before entering a scene, reject stale epochs and drain actual GPU/DSP consumers before releasing old leases. Compare instrumented reference/candidate events on the same route; do not suppress gameplay or equate host/emulator fixtures with real-game validation.
+
 ## Gameplay session diagnostics
 
 For reported slowdown after retries, crowded scenes, expensive effects or HOME/sleep stalls, follow docs/SESSION_DIAGNOSTICS.md and use perf-session on actual monotonic telemetry. Preserve simulation, resource ownership and save behavior; validate matched workloads on the same hardware.

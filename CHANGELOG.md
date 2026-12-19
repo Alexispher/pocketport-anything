@@ -1,5 +1,11 @@
 # Changelog
 
+## Scene Integrity & Port Parity — 2026-12-19
+
+- Add local pack ABI, required asset, format/header, file size and SHA-256 audit with explicit engine-owned contract; fail closed on invalid paths or missing data.
+- Add original allocation-free C99 scene activation gate with stale-generation rejection, sticky failure, cancellation and explicit old-consumer readiness. Integrate into existing native performance fixture.
+- Add deterministic semantic event parity comparison and original fixture/CLI regression; no automatic game-specific repairs or physical hardware claims.
+
 ## Gameplay Session Diagnostics — 2026-12-17
 
 - Add read-only perf-session for repeated workload cycles, memory trends, effect/entity timings, render scale and explicit suspend/resume latency. Include regression fixtures and integration guidance; no device speedup or automatic fixes claimed.

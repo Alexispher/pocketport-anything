@@ -9,6 +9,10 @@ compatibility: Python >=3.10; optional Pillow, devkitPro devkitARM/libctru/citro
 
 Activate for game-to-Nintendo-3DS porting, adapting an existing game engine, ARM11/PICA200 compatibility, scoped static recompilation or 3DS asset optimization. Do not activate for ordinary piracy requests or claims that merely renaming a Switch executable works.
 
+## Scene integrity and port parity
+
+For missing collision, incomplete packs, delayed scene streaming, stuck progression, inconsistent animation or missing audio cues, use `pack-audit`, `scene-compare` and `runtime/core/pp_scene_gate.c` as documented in `docs/SCENE_INTEGRITY.md`. Maintain an independent engine asset/parser contract, validate critical data before entering a scene, reject stale epochs and drain actual GPU/DSP consumers before releasing old leases. Compare instrumented reference/candidate events on the same route; do not suppress gameplay or equate host/emulator fixtures with real-game validation.
+
 ## Gameplay session diagnostics
 
 Use perf-session and docs/SESSION_DIAGNOSTICS.md for repeated workload cycles, memory decline, effect/entity costs, render scale and lifecycle latency. Require actual engine instrumentation and same-build tests; never infer causation from heuristics.
