@@ -48,7 +48,8 @@ jobs:
           python -m pocketport psx-fixture "$RUNNER_TEMP/sample.exe"
           python -m pocketport inspect-legacy "$RUNNER_TEMP/sample.exe"
           python -m pocketport prepare-psx "$RUNNER_TEMP/sample.exe" --code-bytes 64 --out "$RUNNER_TEMP/generated.c"
-          cc -std=c99 -Wall -Wextra -Werror -I runtime/core "$RUNNER_TEMP/generated.c" runtime/core/pp_psx_bus.c examples/psx-benchmark/main.c -o "$RUNNER_TEMP/benchmark"
+          PYTHONPATH=. python scripts/mips32_lz4_fixture.py "$RUNNER_TEMP/generated_extended.c"
+          cc -DPP_MIPS_LZ4 -std=c99 -Wall -Wextra -Werror -I runtime/core "$RUNNER_TEMP/generated.c" "$RUNNER_TEMP/generated_extended.c" runtime/core/pp_lz4.c runtime/core/pp_psx_bus.c examples/psx-benchmark/main.c -o "$RUNNER_TEMP/benchmark"
           "$RUNNER_TEMP/benchmark"
       - name: Real FFmpeg recipe CLI and cache reuse
         run: |
