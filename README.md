@@ -12,7 +12,7 @@
 [![Status: Experimental](https://img.shields.io/badge/Status-Experimental-orange)](docs/COMPATIBILITY.md)
 [![GitHub Actions](https://github.com/Alexispher/pocketport-anything/actions/workflows/tests.yml/badge.svg)](https://github.com/Alexispher/pocketport-anything/actions)
 
-**[Quick Start](#-quick-start) · [Features](#-what-works-today) · [AAA Ambitions](#-aaa-game-research-program) · [Architecture](#-architecture) · [Roadmap](#-development-roadmap) · [AI Agents](#-ai-agents-and-skills) · [Contributing](#-contributing)**
+**[Quick Start](#-quick-start) · [Features](#-what-works-today) · [AAA Ambitions](#-aaa-game-research-program) · [Architecture](#-architecture) · [Progress](#-development-progress) · [Roadmap](#-development-roadmap) · [AI Agents](#-ai-agents-and-skills) · [Contributing](#-contributing)**
 
 </div>
 
@@ -20,6 +20,27 @@
 
 > [!IMPORTANT]
 > **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
+
+<!-- BEGIN DEVELOPMENT PROGRESS -->
+## 📊 Development progress
+
+Completed milestones across the engineering tracks.
+
+| Engineering track | Progress | Milestones |
+| :--- | :--- | ---: |
+| [Source engineering](docs/DEVELOPMENT_PROGRESS.md#source-engineering) | `████████░░` **80%** | 4/5 |
+| [Asset pipeline](docs/DEVELOPMENT_PROGRESS.md#asset-pipeline) | `████████░░` **80%** | 4/5 |
+| [Runtime & memory](docs/DEVELOPMENT_PROGRESS.md#runtime--memory) | `████████░░` **80%** | 4/5 |
+| [Scene integrity](docs/DEVELOPMENT_PROGRESS.md#scene-integrity) | `████████░░` **80%** | 4/5 |
+| [Performance engineering](docs/DEVELOPMENT_PROGRESS.md#performance-engineering) | `████████░░` **80%** | 4/5 |
+| [Native graphics & controls](docs/DEVELOPMENT_PROGRESS.md#native-graphics--controls) | `██████░░░░` **60%** | 3/5 |
+| [MIPS translation](docs/DEVELOPMENT_PROGRESS.md#mips-translation) | `██████░░░░` **60%** | 3/5 |
+| [ARM64 translation](docs/DEVELOPMENT_PROGRESS.md#arm64-translation) | `████░░░░░░` **40%** | 2/5 |
+| [x86-64 translation](docs/DEVELOPMENT_PROGRESS.md#x86-64-translation) | `████░░░░░░` **40%** | 2/5 |
+| [Native delivery](docs/DEVELOPMENT_PROGRESS.md#native-delivery) | `██████░░░░` **60%** | 3/5 |
+
+[Milestone breakdown and evidence](docs/DEVELOPMENT_PROGRESS.md) · Progress reflects tracked milestones, not game compatibility.
+<!-- END DEVELOPMENT PROGRESS -->
 
 ## 🚀 New Update — Scene Integrity & Port Parity (December 19, 2026)
 
