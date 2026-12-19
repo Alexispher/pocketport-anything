@@ -73,7 +73,7 @@ def lower(i: Insn, arm: bool):
             return trunc(f"s->fp[{x.index}]", bits)
         if isinstance(x, Mem):
             return f"pp_load64(ptr,{size})"
-        v = trunc(reg(x.index), bits)
+        v = trunc(f"({reg(x.index)} >> {x.lane})" if x.lane else reg(x.index), bits)
         if x.extend:
             ext_width = min(int(x.extend[1:]), bits)
             v = (f"pp_sx64({v},{ext_width})" if x.extend.startswith("s")
@@ -95,7 +95,11 @@ def lower(i: Insn, arm: bool):
                 v = f"(s->fp[{dst.index}] & UINT64_C(0xffffffff00000000)) | {v}"
             add(f"s->fp[{dst.index}]={v};")
         elif isinstance(dst, Reg):
-            add(f"{reg(dst.index)}={trunc(v,n)};")
+            if not arm and n < 32:
+                mask = ((1 << n) - 1) << dst.lane
+                add(f"{reg(dst.index)}=({reg(dst.index)} & ~{const(mask)}) | ({trunc(v,n)} << {dst.lane});")
+            else:
+                add(f"{reg(dst.index)}={trunc(v,n)};")
         elif isinstance(dst, Mem):
             add(f"pp_store64(ptr,{size},{v});")
         else:
@@ -182,11 +186,15 @@ def lower(i: Insn, arm: bool):
         put(i.dst, v)
     elif op == "insert":
         put(i.dst, f"({value(i.a)} & ~{const(i.aux)}) | {const(i.b)}")
+    elif op == "setcc":
+        put(i.dst, "(unsigned)take")
     elif op.startswith("sel"):
         other = {"sel": "y", "selinc": "y+1", "selneg": "0-y", "selinv": "~y"}[op]
         add(f"uint64_t x={value(i.a)}, y={value(i.b)};")
         if not arm:
-            add(f"if (take) {reg(i.dst.index)}={trunc('x',n)};")
+            add("if (take) {")
+            put(i.dst, "x")
+            add("}")
             add("(void)y;")
         else:
             put(i.dst, f"take ? x : ({other})")

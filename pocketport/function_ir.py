@@ -24,6 +24,7 @@ class Reg:
     amount: int = 0
     invert: bool = False
     extend: str = ""
+    lane: int = 0
 
 
 @dataclass(frozen=True)

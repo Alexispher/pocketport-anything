@@ -245,3 +245,24 @@ uint64_t run(uint64_t x,uint64_t y) {{ return mix(x,y); }}
         struct.pack_into("<Q",m.ram,0,0xfedcba9876543210)
         self.assertEqual(m.run(),0)
         self.assertEqual(m.s.r[0],0xfedcba9876543210)
+
+    def test_x64_partial_registers_flags_and_carry(self):
+        # mov rax,rdi; mov ah,0xaa; add al,1; setc dl; movzx edx,dl;
+        # mov [rsi],ax; adc rax,rdx; ret
+        m=self.machine("4889f8 b4aa 0401 0f92c2 0fb6d2 668906 4811d0 c3","x86-64")
+        for x in [0,255,254,MASK,0x12345678901234ff]:
+            self.assertEqual(m.start(x,0x8000).run(),0)
+            low=(x+1)&255
+            value=(x&~65535)|0xaa00|low
+            carry=int(low==0)
+            self.assertEqual(bytes(m.ram[:2]),struct.pack("<H",value&65535))
+            self.assertEqual(m.s.r[0],(value+2*carry)&MASK)
+        # mov ax,0x1234; mov ah,0x80; movsx eax,ah; ret
+        m=self.machine("66b83412 b480 0fbec4 c3","x86-64")
+        self.assertEqual(m.start().run(),0)
+        self.assertEqual(m.s.r[0],0xffffff80)
+        # add rdi,rsi; sbb rax,rax; ret
+        m=self.machine("4801f7 4819c0 c3","x86-64")
+        for a,b in [(MASK,1),(1,2),(MASK,MASK)]:
+            self.assertEqual(m.start(a,b).run(),0)
+            self.assertEqual(m.s.r[0],MASK if a+b>MASK else 0)
