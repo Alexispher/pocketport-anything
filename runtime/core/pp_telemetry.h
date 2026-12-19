@@ -18,6 +18,15 @@ typedef struct {
 int pp_telemetry_init(PPTelemetry *t, PPFrameSample *storage, size_t count, uint64_t hz);
 int pp_telemetry_push(PPTelemetry *t, const PPFrameSample *sample);
 int pp_telemetry_csv(const PPTelemetry *t, FILE *out);
+/* Per-frame owned resource accounting, independent of legacy timing ABI.
+ * Values are bytes reserved by the instrumented engine, not total system RAM. */
+typedef struct { uint64_t frame_ticks;uint32_t fcram,linear,vram,heap_peak,cache; } PPMemoryFrame;
+typedef struct {
+    PPMemoryFrame *samples; size_t capacity,count,next; uint64_t dropped,tick_hz;
+} PPMemoryRing;
+int pp_memory_ring_init(PPMemoryRing *r,PPMemoryFrame *storage,size_t n,uint64_t hz);
+int pp_memory_ring_push(PPMemoryRing *r,const PPMemoryFrame *sample);
+int pp_memory_ring_csv(const PPMemoryRing *r,FILE *out);
 #ifdef __3DS__
 uint64_t pp_tick_now(void);
 uint64_t pp_tick_frequency(void);

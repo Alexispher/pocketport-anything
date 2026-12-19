@@ -59,6 +59,7 @@ from .community_native import stereo_shift, rt64_build
 from .reconstruction import reconstruct_ds
 from .updater import check_update, update
 from . import function_project as fp
+from .asset_lz4 import encode_asset
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -69,6 +70,8 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "asset-lz4":
+        return encode_asset(args.input,args.out)
     if args.cmd == "lift-function":
         return fp.lift_file(args.input,args.out,args.isa,args.abi,args.base,args.entry,args.endian)
     if args.cmd == "function-project":
@@ -346,6 +349,9 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    lz4=commands.add_parser("asset-lz4",help="Encode a resource for the native bounded LZ4 streaming cache")
+    lz4.add_argument("input")
+    lz4.add_argument("--out",required=True)
     def number(x): return int(x,0)
     for command,help_text in (("lift-function","Decode raw CPU code and generate C99 with a control-flow report"),
                               ("function-project","Generate a buildable guest-function project with RAM inputs")):

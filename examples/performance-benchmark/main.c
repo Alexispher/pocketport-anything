@@ -8,6 +8,32 @@
 #ifdef __3DS__
 #include <3ds.h>
 #include "pp_telemetry.h"
+#include "pp_worker.h"
+#include "pp_arena.h"
+typedef struct { uint32_t seed,result; } Work;
+static void run_job(void *arg) {
+    Work *w=arg;uint32_t v=w->seed;
+    for(unsigned i=0;i<180000;++i){v^=v<<13;v^=v>>17;v^=v<<5;v+=i;}
+    w->result=v;
+}
+static void compare_core1(void) {
+    Work a={17,0},b={33,0},c=a,d=b;
+    uint64_t start=pp_tick_now();run_job(&a);run_job(&b);
+    uint64_t serial=pp_tick_now()-start;
+    PPWorker worker={0};start=pp_tick_now();
+    int rc=pp_worker_start(&worker,run_job,&c,32768,0x30,30);
+    if(rc) {
+        pp_worker_join(&worker,UINT64_MAX);
+        printf("Core 1 unavailable: %d\n",rc);return;
+    }
+    run_job(&d);
+    rc=pp_worker_join(&worker,UINT64_MAX);
+    if(rc) {printf("Core 1 join: %d\n",rc);return;}
+    uint64_t parallel=pp_tick_now()-start;
+    printf("Core 1 result: %s\nSerial: %.3f ms / paired: %.3f ms\n",
+           a.result==c.result&&b.result==d.result?"PASS":"FAIL",
+           1000.0*serial/pp_tick_frequency(),1000.0*parallel/pp_tick_frequency());
+}
 #endif
 int main(void) {
 #ifdef __3DS__
@@ -38,17 +64,24 @@ int main(void) {
     printf("World residency: %s\nEntity scheduling: %s\n",world?"PASS":"FAIL",ai?"PASS":"FAIL");
     printf("PPA Performance checks\nDraw merging: %s\nPrefetch plan: %s\nAABB visibility: %s\n",batch?"PASS":"FAIL",stream?"PASS":"FAIL",cull?"PASS":"FAIL");
 #ifdef __3DS__
-    PPFrameSample storage[1]; PPTelemetry telemetry;
+    static PPFrameSample storage[120]; PPTelemetry telemetry;
+    static PPMemoryFrame memory_samples[120]; PPMemoryRing memory_ring;
+    static uint8_t arena_storage[4096];
+    PPArena arena;
+    int arena_ok=pp_arena_init(&arena,arena_storage,sizeof arena_storage,sizeof arena_storage,PP_REGION_FCRAM) &&
+                 pp_arena_alloc(&arena,512,16)!=NULL;
+    int memory_ok=pp_memory_ring_init(&memory_ring,memory_samples,120,pp_tick_frequency());
     uint64_t t0=pp_tick_now();
     svcSleepThread(1000000);
     PPFrameSample sample={pp_tick_now()-t0,0,0,0,0,0,0};
-    int tickok=pp_telemetry_init(&telemetry,storage,1,pp_tick_frequency())==0 && pp_telemetry_push(&telemetry,&sample)==0;
+    int tickok=pp_telemetry_init(&telemetry,storage,120,pp_tick_frequency())==0 && pp_telemetry_push(&telemetry,&sample)==0;
     printf("Telemetry tick capture: %s\n",tickok?"PASS":"FAIL");
-    batch=batch&&tickok;
+    batch=batch&&tickok&&arena_ok&&memory_ok;
     const char *qa = batch&&stream&&cull&&world&&ai&&scene ? "PPA_PERFORMANCE_PASS" : "PPA_PERFORMANCE_FAIL";
     svcOutputDebugString(qa, (int)strlen(qa));
-    printf("START: exit\n");
+    printf("X: paired Core 1 workload | Y: export CSV\nSTART: exit\n");
     unsigned qa_frames = 0;
+    uint64_t previous=pp_tick_now();
     while(aptMainLoop()) {
         if (++qa_frames >= 60) {
             svcOutputDebugString(qa, (int)strlen(qa));
@@ -60,8 +93,23 @@ int main(void) {
             const char *input = "PPA_INPUT_A_RECEIVED";
             svcOutputDebugString(input, (int)strlen(input));
         }
+        if (pressed & KEY_X) compare_core1();
+        if (pressed & KEY_Y) {
+            FILE *f=fopen("sdmc:/ppa-performance.csv","w");
+            int ok=f&&pp_telemetry_csv(&telemetry,f)==0;
+            if(f&&fclose(f))ok=0;
+            FILE *m=fopen("sdmc:/ppa-memory.csv","w");
+            int mok=m&&pp_memory_ring_csv(&memory_ring,m);
+            if(m&&fclose(m))mok=0;
+            printf("CSV export: %s\n",ok&&mok?"PASS":"FAIL");
+        }
         if (pressed & KEY_START) break;
         gspWaitForVBlank(); gfxSwapBuffers();
+        uint64_t now=pp_tick_now(),elapsed=now-previous;previous=now;
+        PPFrameSample frame={elapsed,0,0,0,0,0,0};
+        pp_telemetry_push(&telemetry,&frame);
+        PPMemoryFrame mem={elapsed,arena_ok?(uint32_t)arena.used:0,0,0,arena_ok?(uint32_t)arena.peak:0,0};
+        pp_memory_ring_push(&memory_ring,&mem);
     }
     gfxExit();
 #endif

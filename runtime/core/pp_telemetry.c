@@ -39,3 +39,28 @@ int pp_telemetry_csv(const PPTelemetry *t, FILE *out) {
 uint64_t pp_tick_now(void) { return svcGetSystemTick(); }
 uint64_t pp_tick_frequency(void) { return SYSCLOCK_ARM11; }
 #endif
+
+int pp_memory_ring_init(PPMemoryRing *r,PPMemoryFrame *storage,size_t n,uint64_t hz) {
+    if(!r||!storage||!n||n>50000||!hz)return 0;
+    *r=(PPMemoryRing){storage,n,0,0,0,hz};return 1;
+}
+int pp_memory_ring_push(PPMemoryRing *r,const PPMemoryFrame *s) {
+    if(!r||!s||!r->samples||!r->capacity||!s->frame_ticks)return 0;
+    r->samples[r->next]=*s;
+    r->next=(r->next+1)%r->capacity;
+    if(r->count<r->capacity)++r->count;
+    else if(r->dropped<UINT64_MAX)++r->dropped;
+    return 1;
+}
+int pp_memory_ring_csv(const PPMemoryRing *r,FILE *f) {
+    if(!r||!f||!r->samples||!r->capacity||!r->count||!r->tick_hz)return 0;
+    if(fputs("frame_ms,fcram_bytes,linear_bytes,vram_bytes,heap_peak_bytes,cache_bytes\n",f)==EOF)return 0;
+    size_t start=(r->next+r->capacity-r->count)%r->capacity;
+    for(size_t i=0;i<r->count;++i) {
+        const PPMemoryFrame *s=&r->samples[(start+i)%r->capacity];
+        if(fprintf(f,"%.9f,%lu,%lu,%lu,%lu,%lu\n",1000.0*s->frame_ticks/r->tick_hz,
+                   (unsigned long)s->fcram,(unsigned long)s->linear,(unsigned long)s->vram,
+                   (unsigned long)s->heap_peak,(unsigned long)s->cache)<0)return 0;
+    }
+    return !ferror(f);
+}
