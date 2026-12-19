@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 — 2026-12-19 — Native Function Pipeline
+
+- Shared AArch64/x86-64 typed function IR, CFG, memory, scalar arithmetic/FPU, flags, ABI register/stack integer arguments, direct calls and checked indirect dispatch.
+- MIPS32 O32-oriented profile with HI/LO, likely branches, finite scalar COP1, endian-aware RAM and explicit relocations; existing R3000A/PS1 ABI retained.
+- Raw LZ4 native decoding and MIPS32 LZ4 benchmark; bounded pack range reads and LOD/meshoptimizer adapter.
+- PICA200 texture packing, linear vertex pools, ordered material batches, configurable native controls, textured scene and dual-screen HUD.
+- Region arenas, generation-safe fixed pools, compressed asset streaming, LOD selection, Core 1 paired workload and timing/memory CSV rings.
+- CLI function projects and host/devkitARM builds, manifests and SHA-256; original game scoring smoke and Azahar workflow.
+- Local 301-test regression gate; hardware certification: UNVERIFIED_ON_HW. CI build and emulator evidence is recorded independently.
+
 ## Scene Integrity & Port Parity — 2026-12-19
 
 - Add local pack ABI, required asset, format/header, file size and SHA-256 audit with explicit engine-owned contract; fail closed on invalid paths or missing data.

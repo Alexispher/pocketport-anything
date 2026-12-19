@@ -19,7 +19,7 @@
 ---
 
 > [!IMPORTANT]
-> **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its current working components are real but deliberately limited. This README distinguishes **implemented features**, **validated host behavior**, and **future engineering goals**.
+> **“Anything” describes the scope of investigation, not a promise of universal compatibility.** PocketPort Anything is **not** a Switch/Switch 2 emulator, a one-click commercial-game converter, or a complete ARM64/x86/MIPS-to-ARM11 recompiler. Its function pipeline translates supported original machine-code regions to portable C99, with explicit guest memory and native builds. The progress panel counts engineering milestones, not arbitrary game compatibility.
 
 <!-- BEGIN DEVELOPMENT PROGRESS -->
 ## 📊 Development progress
@@ -33,14 +33,34 @@ Completed milestones across the engineering tracks.
 | [Runtime & memory](docs/DEVELOPMENT_PROGRESS.md#runtime--memory) | `████████░░` **80%** | 4/5 |
 | [Scene integrity](docs/DEVELOPMENT_PROGRESS.md#scene-integrity) | `████████░░` **80%** | 4/5 |
 | [Performance engineering](docs/DEVELOPMENT_PROGRESS.md#performance-engineering) | `████████░░` **80%** | 4/5 |
-| [Native graphics & controls](docs/DEVELOPMENT_PROGRESS.md#native-graphics--controls) | `██████░░░░` **60%** | 3/5 |
+| [Native graphics & controls](docs/DEVELOPMENT_PROGRESS.md#native-graphics--controls) | `████████░░` **80%** | 4/5 |
 | [MIPS translation](docs/DEVELOPMENT_PROGRESS.md#mips-translation) | `██████░░░░` **60%** | 3/5 |
-| [ARM64 translation](docs/DEVELOPMENT_PROGRESS.md#arm64-translation) | `████░░░░░░` **40%** | 2/5 |
-| [x86-64 translation](docs/DEVELOPMENT_PROGRESS.md#x86-64-translation) | `████░░░░░░` **40%** | 2/5 |
+| [ARM64 translation](docs/DEVELOPMENT_PROGRESS.md#arm64-translation) | `██████░░░░` **60%** | 3/5 |
+| [x86-64 translation](docs/DEVELOPMENT_PROGRESS.md#x86-64-translation) | `██████░░░░` **60%** | 3/5 |
 | [Native delivery](docs/DEVELOPMENT_PROGRESS.md#native-delivery) | `██████░░░░` **60%** | 3/5 |
 
 [Milestone breakdown and evidence](docs/DEVELOPMENT_PROGRESS.md) · Progress reflects tracked milestones, not game compatibility.
 <!-- END DEVELOPMENT PROGRESS -->
+
+## 🚀 Native Function Pipeline — v0.6.0 (December 19, 2026)
+
+**Machine code → typed function IR → portable C99 → native Nintendo 3DS project.**
+
+- **ARM64 / x86-64:** shared IR, basic-block recovery, integer and scalar floating-point operations, guest RAM addressing, flags, conditional branches, direct/indirect calls, checked jump tables, and AAPCS64, System V and Win64 integer calling conventions.
+- **MIPS32 / PS1:** separate C99 backend preserves the R3000 load-delay profile and adds an O32-oriented MIPS32 function profile with likely branches, HI/LO, scalar COP1, bounded indirect dispatch and explicit overlay relocation.
+- **Graphics and controls:** PICA200 RGBA8 Morton packing, linear vertex pools, order-preserving material batching, a native textured scene with an independent bottom-screen HUD, and configurable D-Pad, Circle Pad, C-Stick, touch and optional gyroscope bindings.
+- **Runtime:** budgeted region arenas, generation-safe fixed pools, verified pack ranges, native LZ4 cache loading, distance/budget-selected LOD, pinned meshoptimizer adapter, worker lifecycle, and frame-time/memory telemetry rings with CSV export.
+- **Delivery:** hashed project inputs, generated C99, native build logs, 3DSX checksums, emulator smoke procedures and an original Star Catcher translated-scoring integration. **301 host regression tests** passed locally; [three-ISA CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/50485826139). On-device certification: `UNVERIFIED_ON_HW`.
+
+```sh
+pocketport lift-function function.bin --isa arm64 --out function.c
+pocketport function-project function.bin --isa arm64 --arg 19 --arg 23 --expect 42 --out work-private/function
+pocketport function-build work-private/function --execute-trusted-build
+pocketport function-build work-private/function --native --execute-trusted-build
+pocketport asset-lz4 asset.bin --out asset.ppl4
+```
+
+Use reviewed raw code regions, explicit ABI/entry/addresses and optional RAM images. Existing source-port, asset recipe and PS-X EXE pipelines remain available. [Function pipeline and integration contract](docs/FUNCTION_PIPELINE.md).
 
 ## 🚀 New Update — Scene Integrity & Port Parity (December 19, 2026)
 
@@ -310,11 +330,11 @@ The focus is ambitious: **large, complex 3D games and their engines**. Small ori
 | Automated host tests | **Implemented** | Python and native C regression coverage |
 | Engine fingerprinting across AAA games | **Experimental** | Bounded family/header candidates; not full game verification |
 | Public GitHub port candidate discovery | **Experimental** | Optional metadata-only search; no verification of builds, branches or gameplay |
-| General-purpose binary lifting/recompilation | **Research goal** | Scoped MIPS-I blocks now lift to C99; complete ISA/runtime not implemented |
+| Machine-code function lifting/recompilation | **Implemented** | ARM64/x86-64 typed IR and MIPS C99 backends with explicit guest RAM, calls and function-level differential evidence |
 | Full AAA game port | **Not demonstrated** | No commercial game claimed playable |
 | Physical 3DS performance validation | **Not demonstrated here** | Requires device/toolchain and repeatable measurements |
 
-**Version note:** current source package and Python module metadata are synchronized at **0.5.0**. Older archives and historical validation records retain their original version labels.
+**Version note:** current source package and Python module metadata are synchronized at **0.6.0**. Older archives and historical validation records retain their original version labels.
 
 > [!NOTE]
 > Earlier host-side validation reported passing regression tests and a working native demonstration. These do **not** prove that any AAA game—or even the example—has been successfully launched on a physical Nintendo 3DS. See [validation records](docs/VALIDATION_THIS_RELEASE.md).
@@ -435,7 +455,7 @@ python -m pocketport translate examples/translation-demo/score.ppir --out ./outp
 python -m pocketport verify-ir examples/translation-demo/score.ppir
 ```
 
-**The original PocketPort IR translator is not an ARM64, MIPS, x86, or x86-64 binary translator.** Separate MIPS-I, PPC, ARM, x86 and SM83/Thumb lifters implement bounded instruction subsets; see [Universal Frontier](docs/UNIVERSAL_FRONTIER.md). Function lifting, memory semantics, full control-flow recovery, ABI compatibility, syscalls, and graphics API replacement remain major research and implementation challenges.
+**The original SSA arithmetic IR remains separate.** The function pipeline now shares typed operands and basic-block recovery between ARM64 and x86-64, and the MIPS32 backend handles guest RAM, delay slots and mapped calls. The [function pipeline](docs/FUNCTION_PIPELINE.md) documents supported ABI classes and memory semantics; whole-program import resolution, platform services and SIMD remain separate integration work.
 
 See [Translation Runtime](docs/TRANSLATION_RUNTIME.md).
 
@@ -836,7 +856,7 @@ It inspects an authorized NUP v1 container's metadata and verifies index integri
 <details>
 <summary><strong>Does the translator support ARM64 or x86 executables?</strong></summary>
 
-The original IR is independent of machine-code lifting. Separate experimental ARM64 and x86/x64 lifters translate a narrowly defined register-only subset into C99 and have passed host tests; they do not translate entire executables or platform APIs. See [Universal Frontier](docs/UNIVERSAL_FRONTIER.md).
+Yes, at the function/explicit code-region level. The ARM64 and x86-64 function IR supports register and guest-memory operands, flags, scalar floating point and checked control flow; MIPS has a separate stateful C99 backend. Build and run the generated function project using the CLI. Whole executable loaders and platform APIs require separate adaptation. See [Function Pipeline](docs/FUNCTION_PIPELINE.md).
 
 </details>
 
