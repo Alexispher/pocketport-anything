@@ -64,7 +64,8 @@ jobs:
           test "$(python -c 'from pocketport import __version__; print(__version__)')" = "${TAG#v}"
           mkdir -p release-payload downloaded
           gh run download "$NATIVE_RUN" --repo "$GITHUB_REPOSITORY" --dir downloaded --pattern 'pocketport-*'
-          gh run download "$SCENE_RUN" --repo "$GITHUB_REPOSITORY" --dir downloaded --name pocketport-skyrim-azahar-test-kit
+          mkdir -p downloaded/pocketport-skyrim-azahar-test-kit
+          gh run download "$SCENE_RUN" --repo "$GITHUB_REPOSITORY" --dir downloaded/pocketport-skyrim-azahar-test-kit --name pocketport-skyrim-azahar-test-kit
           cp downloaded/pocketport-psx-fixture-3dsx/benchmark.3dsx release-payload/psx-mips-lz4.3dsx
           cp downloaded/pocketport-frontier-3dsx/frontier.3dsx release-payload/frontier.3dsx
           cp downloaded/pocketport-translated-star-catcher/star-catcher.3dsx release-payload/star-catcher.3dsx
@@ -74,7 +75,9 @@ jobs:
             cp "downloaded/pocketport-function-3dsx/$isa/function.3dsx" "release-payload/function-$isa.3dsx"
             cp "downloaded/pocketport-function-3dsx/$isa/native-evidence.json" "release-payload/function-$isa-evidence.json"
           done
-          cp downloaded/pocketport-skyrim-azahar-test-kit/pocketport-skyrim-azahar-test.zip release-payload/native-scene-kit.zip
+          scene_kit=$(find downloaded/pocketport-skyrim-azahar-test-kit -type f -name pocketport-skyrim-azahar-test.zip)
+          test -f "$scene_kit"
+          cp "$scene_kit" release-payload/native-scene-kit.zip
           for f in release-payload/*.3dsx; do test "$(head -c 4 "$f")" = 3DSX; done
           python -m pip install build
           export SOURCE_DATE_EPOCH=$(git show -s --format=%ct HEAD)
