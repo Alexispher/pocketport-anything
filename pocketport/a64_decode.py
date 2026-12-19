@@ -53,7 +53,7 @@ def decode_one(w, pc):
         return (pc + signed(value, width) * 4) & MASK
 
     fp_size = 64 if w & (1 << 22) else 32
-    if w & 0xffbfc000 == 0x1e204000 and w & 0x3c00 == 0:
+    if w & 0xffbffc00 == 0x1e204000:
         return op("fmov", FloatReg(d), FloatReg(n), size=fp_size)
     if w & 0xfffffc00 in (0x1e260000, 0x9e660000):
         return op("fmov", rd, FloatReg(n), size=bits)
@@ -103,6 +103,26 @@ def decode_one(w, pc):
         imm = ((w >> 10) & 4095) << (12 if w & (1 << 22) else 0)
         return op("sub" if opcode & 2 else "add", rd if opcode & 1 else Reg(d),
                   Reg(n), imm, flags=bool(opcode & 1))
+    if w & 0x1fe00000 == 0x0b200000:
+        option, amount = (w >> 13) & 7, (w >> 10) & 7
+        if amount > 4:
+            raise ValueError("Invalid extension shift")
+        width = (8, 16, 32, 64)[option & 3]
+        return op("sub" if opcode & 2 else "add", rd if opcode & 1 else Reg(d),
+                  Reg(n), Reg(m if m != 31 else 32, "lsl", amount,
+                              extend=("s" if option & 4 else "u")+str(width)),
+                  flags=bool(opcode & 1))
+    if w & 0x1fe0fc00 == 0x1a000000:
+        return op("sbc" if opcode & 2 else "adc", rd, rn, rm, flags=bool(opcode & 1))
+    if w & 0x7fe0fc00 in (0x1ac00800, 0x1ac00c00):
+        return op("sdiv" if w & 0x400 else "udiv", rd, rn, rm)
+    if w & 0x3f000000 == 0x18000000:
+        kind = w >> 30
+        if kind == 3:
+            raise ValueError("Unsupported literal prefetch")
+        return op("sx" if kind == 2 else "mov", rd,
+                  Mem(None, rel((w >> 5) & 0x7ffff, 19)),
+                  width=64 if kind == 1 else 32, size=32 if kind == 0 else 64)
     if w & 0x1f200000 == 0x0b000000:
         if sh == 3 or amt >= bits:
             raise ValueError("Invalid addition shift")

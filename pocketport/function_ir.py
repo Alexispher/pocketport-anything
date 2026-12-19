@@ -23,6 +23,7 @@ class Reg:
     shift: str = ""
     amount: int = 0
     invert: bool = False
+    extend: str = ""
 
 
 @dataclass(frozen=True)

@@ -74,6 +74,11 @@ def lower(i: Insn, arm: bool):
         if isinstance(x, Mem):
             return f"pp_load64(ptr,{size})"
         v = trunc(reg(x.index), bits)
+        if x.extend:
+            ext_width = min(int(x.extend[1:]), bits)
+            v = (f"pp_sx64({v},{ext_width})" if x.extend.startswith("s")
+                 else trunc(v, ext_width))
+            v = trunc(v, bits)
         if x.shift and x.amount:
             v = trunc(shift(x.shift, v, x.amount, bits), bits)
         if x.invert:
@@ -196,6 +201,12 @@ def lower(i: Insn, arm: bool):
         if op in ("lsl", "lsr", "asr", "ror"):
             add(f"unsigned k=(unsigned)y & {n-1}u;")
             expression = shift(op, "x", "k", n)
+        elif op in ("udiv", "sdiv"):
+            expression = f"pp_div64(x,y,{n},{int(op=='sdiv')})"
+        elif op in ("adc", "sbc", "sbb"):
+            add("if (!(s->valid & PP64_C)) return PP64_FLAGS;")
+            add(f"unsigned carry=!!(s->flags & PP64_C) {'^ 1u' if op=='sbc' else ''};")
+            expression = f"x {'+' if op=='adc' else '-'} y {'+' if op=='adc' else '-'} carry"
         elif op in ("madd", "msub"):
             expression = f"{value(i.aux)} {'+' if op == 'madd' else '-'} x*y"
         else:
@@ -208,6 +219,8 @@ def lower(i: Insn, arm: bool):
                 sub = int(op in ("sub", "dec", "cmp"))
                 keep = int(op in ("inc", "dec"))
                 add(f"pp_arithmetic(s,x,y,v,{n},{sub},{int(not arm)},{keep});")
+            elif op in ("adc", "sbc", "sbb"):
+                add(f"pp_carry_arithmetic(s,x,y,v,{n},{int(op!='adc')},{int(not arm)},carry);")
             elif op == "imul":
                 add(f"pp_imul_flags(s,x,y,{n});")
             elif op in ("lsl", "lsr", "asr"):

@@ -218,3 +218,30 @@ uint64_t run(uint64_t x,uint64_t y) {{ return mix(x,y); }}
                     x,y = rng.getrandbits(64),rng.getrandbits(64)
                     self.assertEqual(m.start(x,y).run(), 0)
                     self.assertEqual(m.s.r[0], native(x,y))
+
+    def test_arm_extended_operands_division_and_carry(self):
+        import struct
+        def words(*w):
+            return struct.pack("<"+"I"*len(w), *w).hex()
+        m = self.machine(words(0x8b21c800,0x9ac20c00,0xd65f03c0))
+        for x,y,z,expected in [(20,-3,2,4), (20,-3,-2,-4), (0,0,0,0),
+                                (1<<63,0,-1,1<<63)]:
+            self.assertEqual(m.start(x,y,z).run(),0)
+            self.assertEqual(m.s.r[0],expected&MASK)
+        # adds x2,x0,x1; adc x0,x2,x1; ret
+        m = self.machine(words(0xab010002,0x9a010040,0xd65f03c0))
+        self.assertEqual(m.start(MASK,1).run(),0)
+        self.assertEqual(m.s.r[0],2)
+        # sbcs x0,x0,x1 after subs x2,x0,x1
+        m = self.machine(words(0xeb010002,0xfa010000,0xd65f03c0))
+        self.assertEqual(m.start(0,0).run(),0)
+        self.assertEqual(m.s.r[0],0)
+        self.assertEqual(m.start(0,1).run(),0)
+        self.assertEqual(m.s.r[0],MASK-1)
+        self.assertEqual(m.s.flags & 2,0)
+        # LDR x0, literal guest address at PC+0x7000.
+        m = self.machine(words(0x58038000,0xd65f03c0))
+        m.start()
+        struct.pack_into("<Q",m.ram,0,0xfedcba9876543210)
+        self.assertEqual(m.run(),0)
+        self.assertEqual(m.s.r[0],0xfedcba9876543210)

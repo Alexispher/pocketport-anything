@@ -81,3 +81,22 @@ static inline void pp_shift_flags(PP64State *s, uint64_t x, uint64_t v,
     s->flags=pp_nzp(v,n,1) | (carry ? PP64_C : 0u) | (k==1 && overflow ? PP64_V : 0u);
     s->valid=PP64_N | PP64_Z | PP64_P | PP64_C | (k==1 ? PP64_V : 0u);
 }
+
+static inline uint64_t pp_div64(uint64_t x, uint64_t y, unsigned n, int is_signed) {
+    uint64_t mask=pp_mask(n), sign=UINT64_C(1) << (n-1);
+    if (!y) return 0;
+    if (!is_signed) return x/y;
+    int negative=!!((x^y)&sign);
+    if (x&sign) x=(0-x)&mask;
+    if (y&sign) y=(0-y)&mask;
+    uint64_t q=x/y;
+    return negative ? (0-q)&mask : q;
+}
+static inline void pp_carry_arithmetic(PP64State *s, uint64_t x, uint64_t y,
+        uint64_t v, unsigned n, int sub, int x86, unsigned carry) {
+    pp_arithmetic(s,x,y,v,n,sub,x86,0);
+    unsigned c=sub ? (x<y || (carry && x==y))
+                   : (v<x || (carry && v==x));
+    if (sub && !x86) c=!c;
+    s->flags=(s->flags & ~PP64_C) | (c ? PP64_C : 0);
+}
