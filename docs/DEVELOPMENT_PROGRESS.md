@@ -2,6 +2,8 @@
 
 The README panel counts completed items in each named track, with equal weight per item. It measures this explicitly scoped checklist, not instruction coverage, arbitrary game compatibility, or an estimate of time remaining. A checked item refers only to the documented scope. Add or change milestones openly as scope evolves. Update the checklist and run `python scripts/render_progress.py`; CI checks that the panel matches this file.
 
+v0.6.0 function-level evidence: [three-ISA host, native build and Azahar](https://github.com/Alexispher/pocketport-anything/actions/runs/50485826139). The graphics milestone now explicitly measures reusable native pools and materials rather than arbitrary foreign engine adaptation. Physical hardware remains UNVERIFIED_ON_HW.
+
 Baseline evidence: [host, native and Azahar CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50446681794) · [native scene CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50446681971).
 
 ## Source engineering
@@ -61,12 +63,12 @@ Baseline evidence: [host, native and Azahar CI](https://github.com/Alexispher/po
 - [x] Native dual-screen framebuffer ownership
 - [x] Portable input and touch state machine
 - [x] Native original game frontend
-- [ ] General engine graphics and material adapter
+- [x] Reusable native vertex pools, texture packing and ordered material batching
 - [ ] Physical-device display and touch evidence
 
 ## MIPS translation
 
-[Technical scope](PSX_INTEGRATION.md)
+[Technical scope](FUNCTION_PIPELINE.md) · [PS1 integration](PSX_INTEGRATION.md)
 
 - [x] Scoped register and control-flow lifting
 - [x] Guest memory and delayed-load handling
@@ -76,27 +78,27 @@ Baseline evidence: [host, native and Azahar CI](https://github.com/Alexispher/po
 
 ## ARM64 translation
 
-[Technical scope](UNIVERSAL_FRONTIER.md)
+[Technical scope](FUNCTION_PIPELINE.md)
 
 - [x] Bounded instruction subset to C99
 - [x] Owned multi-ISA fixture coverage
-- [ ] Broad instruction and memory semantics
+- [x] Broad scalar instruction, guest memory, flags and function control-flow semantics
 - [ ] Executable ABI and external service integration
 - [ ] Substantial guest program integration
 
 ## x86-64 translation
 
-[Technical scope](UNIVERSAL_FRONTIER.md)
+[Technical scope](FUNCTION_PIPELINE.md)
 
 - [x] Bounded instruction subset to C99
 - [x] Owned multi-ISA fixture coverage
-- [ ] Broad instruction and memory semantics
+- [x] Broad scalar instruction, guest memory, flags and function control-flow semantics
 - [ ] Executable ABI and external service integration
 - [ ] Substantial guest program integration
 
 ## Native delivery
 
-[Technical scope](VALIDATION.md)
+[Technical scope](FUNCTION_PIPELINE.md) · [Evidence](VALIDATION.md)
 
 - [x] Host regression pipeline
 - [x] Native devkitARM artifact pipeline

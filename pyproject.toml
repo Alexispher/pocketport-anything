@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pocketport-anything"
-version = "0.5.0"
+version = "0.6.0"
 description = "Evidence-first Nintendo 3DS porting orchestration, examples, and a scoped IR translator"
 requires-python = ">=3.10"
 readme = "README.md"
@@ -13,6 +13,9 @@ authors = [{name = "PocketPort Anything contributors"}]
 
 [project.scripts]
 pocketport = "pocketport.cli:main"
+
+[tool.setuptools.package-data]
+pocketport = ["guest64.h", "function_runner.c"]
 
 [tool.setuptools.packages.find]
 include = ["pocketport*"]

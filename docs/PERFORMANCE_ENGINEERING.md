@@ -87,3 +87,6 @@ Never optimize a game by dropping simulation ticks, changing collision, skipping
 **Verified:** 237/237 host regression tests passed, all three performance-helper fixture checks passed on the host, and devkitARM compiled and packaged the native performance fixture. [CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/49625463648) · [Download performance.3dsx artifact](https://github.com/Alexispher/pocketport-anything/actions/runs/49625463648/artifacts/16919657716). The artifact has not been executed on hardware or in an emulator; real per-game FPS gains remain unmeasured.
 
 Implementation revision: `60bbda4b5d61775b4ff732e38c45c013c6c645c7`. SHA-256 of unzipped performance.3dsx: `60e6c99775c2a5a8796bd401f52e7e21c78a292c577ed345de5326e40a4b6327`.
+
+
+See [cycle 2](PERFORMANCE_CYCLE2.md) for telemetry capture, a Core 1 worker helper and an external attribute-aware LOD adapter. Actual asynchronous engine streaming and gameplay integration still require title-specific work.

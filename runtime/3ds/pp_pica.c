@@ -38,3 +38,42 @@ int pp_pica_draw(const PPVertex *vertices, size_t count, C3D_Tex *texture,
     C3D_DrawArrays(GPU_TRIANGLES, 0, (int)count);
     return 1;
 }
+
+#include <stdlib.h>
+#include <string.h>
+int pp_pica_pool_init(PPPicaPool *p,size_t vertices,size_t ranges) {
+    if(!p||vertices<3||vertices>65535||!ranges||ranges>vertices/3)return 0;
+    memset(p,0,sizeof(*p));
+    PPVertex *v=linearAlloc(vertices*sizeof(*v));
+    PPBatchRange *r=calloc(ranges,sizeof(*r));
+    if(!v||!r||!pp_batch_init(&p->batch,v,vertices,r,ranges)) {
+        if(v)linearFree(v);
+        free(r); return 0;
+    }
+    return 1;
+}
+void pp_pica_pool_close(PPPicaPool *p) {
+    if(!p)return;
+    if(p->batch.vertices)linearFree(p->batch.vertices);
+    free(p->batch.ranges);memset(p,0,sizeof(*p));
+}
+int pp_pica_pool_draw(const PPPicaPool *p,const PPPicaDrawState *states,size_t count) {
+    if(!p||!states)return 0;
+    for(size_t i=0;i<p->batch.range_count;++i) {
+        PPBatchRange r=p->batch.ranges[i];
+        if(r.material>=count)return 0;
+        const PPPicaDrawState *s=&states[r.material];
+        if(!pp_pica_draw(p->batch.vertices+r.first,r.count,s->texture,s->material,
+                         s->blend,s->depth,s->depth_write)) return 0;
+    }
+    return 1;
+}
+int pp_pica_upload_rgba8(C3D_Tex *t,const uint8_t *rgba,size_t bytes,unsigned w,unsigned h) {
+    if(!t||!rgba||w<8||h<8||w>1024||h>1024||(w&(w-1))||(h&(h-1))||bytes!=(size_t)w*h*4)return 0;
+    if(!C3D_TexInit(t,w,h,GPU_RGBA8))return 0;
+    if(!pp_texture_rgba8(rgba,bytes,t->data,bytes,w,h)) { C3D_TexDelete(t);return 0; }
+    C3D_TexFlush(t);
+    C3D_TexSetFilter(t,GPU_LINEAR,GPU_LINEAR);
+    C3D_TexSetWrap(t,GPU_CLAMP_TO_EDGE,GPU_CLAMP_TO_EDGE);
+    return 1;
+}

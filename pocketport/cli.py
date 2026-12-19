@@ -33,6 +33,7 @@ from .performance import diagnose as perf_diagnose, compare as perf_compare
 from .session_performance import analyze_session
 from .scene_integrity import audit_pack, compare_events
 from .fsm_compile import compile_file as compile_fsm_file
+from .mesh_lod import simplify as mesh_lod
 from .geometry_budget import compact_mesh, budget_file as texture_budget_file
 from .port_build import native_build, package_native
 from .screens import load_profile, assess_profile, write_header
@@ -57,6 +58,9 @@ from .community_qa import azahar_test, luma_snapshot
 from .community_native import stereo_shift, rt64_build
 from .reconstruction import reconstruct_ds
 from .updater import check_update, update
+from . import function_project as fp
+from .asset_lz4 import encode_asset
+from .mips_relocate import relocate_file as relocate_mips
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -67,6 +71,18 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "mips-relocate":
+        return relocate_mips(args.input,args.manifest,args.out)
+    if args.cmd == "asset-lz4":
+        return encode_asset(args.input,args.out)
+    if args.cmd == "lift-function":
+        return fp.lift_file(args.input,args.out,args.isa,args.abi,args.base,args.entry,args.endian)
+    if args.cmd == "function-project":
+        return fp.create(args.input,args.out,isa=args.isa,abi=args.abi,base=args.base,entry=args.entry,
+                         endian=args.endian,ram_base=args.ram_base,ram_bytes=args.ram_bytes,
+                         image=args.ram_image,args=args.arg,expected=args.expect,steps=args.steps)
+    if args.cmd == "function-build":
+        return fp.build(args.project,native=args.native,trusted=args.execute_trusted_build,timeout=args.timeout)
     if args.cmd == "pack-audit":
         return audit_pack(Path(args.contract), Path(args.manifest), Path(args.root))
     if args.cmd == "scene-compare":
@@ -145,6 +161,8 @@ def run(args: argparse.Namespace) -> dict:
         return analyze_residency(Path(args.manifest))
     if args.cmd == "doctor":
         return doctor()
+    if args.cmd == "mesh-lod":
+        return mesh_lod(args.file,args.out,args.tool,args.triangles,args.error,args.execute_trusted_tools)
     if args.cmd == "mesh-compact":
         return compact_mesh(Path(args.file),Path(args.out))
     if args.cmd == "texture-budget":
@@ -334,6 +352,36 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    reloc=commands.add_parser("mips-relocate",help="Relocate an explicit MIPS32 overlay with resolved symbols")
+    reloc.add_argument("input")
+    reloc.add_argument("manifest")
+    reloc.add_argument("--out",required=True)
+    lz4=commands.add_parser("asset-lz4",help="Encode a resource for the native bounded LZ4 streaming cache")
+    lz4.add_argument("input")
+    lz4.add_argument("--out",required=True)
+    def number(x): return int(x,0)
+    for command,help_text in (("lift-function","Decode raw CPU code and generate C99 with a control-flow report"),
+                              ("function-project","Generate a buildable guest-function project with RAM inputs")):
+        lift=commands.add_parser(command,help=help_text)
+        lift.add_argument("input")
+        lift.add_argument("--out",required=True)
+        lift.add_argument("--isa",required=True,choices=("arm64","x86-64","mips32"))
+        lift.add_argument("--abi",choices=("aapcs64","sysv","win64","o32"))
+        lift.add_argument("--base",type=number,default=0x1000)
+        lift.add_argument("--entry",type=number)
+        lift.add_argument("--endian",choices=("big","little"),default="big")
+        if command=="function-project":
+            lift.add_argument("--ram-base",type=number,default=0x8000)
+            lift.add_argument("--ram-bytes",type=number,default=65536)
+            lift.add_argument("--ram-image")
+            lift.add_argument("--arg",type=number,action="append",default=[])
+            lift.add_argument("--expect",type=number)
+            lift.add_argument("--steps",type=number,default=100000)
+    fb=commands.add_parser("function-build",help="Build and execute host or cross-compile native function project")
+    fb.add_argument("project")
+    fb.add_argument("--native",action="store_true")
+    fb.add_argument("--execute-trusted-build",action="store_true")
+    fb.add_argument("--timeout",type=int,default=300)
     pack_audit = commands.add_parser("pack-audit", help="Verify local pack ABI, required assets, headers and hashes")
     for name in ("contract", "manifest", "root"):
         pack_audit.add_argument(name)
@@ -465,6 +513,13 @@ def parser() -> argparse.ArgumentParser:
     verify_pack_cmd.add_argument("pack")
     residency = commands.add_parser("residency-budget", help="Analyze declared scene and transition memory budgets")
     residency.add_argument("manifest")
+    ml = commands.add_parser("mesh-lod",help="Generate a protected visual LOD using a trusted meshoptimizer adapter")
+    ml.add_argument("file")
+    ml.add_argument("--out",required=True)
+    ml.add_argument("--tool",required=True)
+    ml.add_argument("--triangles",type=int,required=True)
+    ml.add_argument("--error",type=float,default=.01)
+    ml.add_argument("--execute-trusted-tools",action="store_true")
     mc = commands.add_parser("mesh-compact",help="Deduplicate exact static PPMG vertices preserving ordered triangle attributes")
     mc.add_argument("file")
     mc.add_argument("--out",required=True)

@@ -1,4 +1,14 @@
-# Current release evidence — v0.5.0 Universal Frontier
+# Current release evidence — v0.6.0 Native Function Pipeline
+
+- Local host suite: 302 tests passed.
+- [Function delivery checkpoint CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50485826139): host, native and Azahar succeeded for three generated function projects plus existing fixtures.
+- [MIPS/LZ4 checkpoint CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50485408414): host, native and emulator succeeded.
+- Physical console: `UNVERIFIED_ON_HW`.
+- Release workflow records the exact final main commit, CI runs, artifact hashes, and release payload.
+
+---
+
+# Historical release evidence — v0.5.0 Universal Frontier
 
 Performance Engineering PR #18, tested revision `60bbda4b5d61775b4ff732e38c45c013c6c645c7`: **Verified:** 237/237 host regression tests passed, all three performance-helper fixture checks passed on the host, and devkitARM compiled and packaged the native performance fixture. [CI evidence](https://github.com/Alexispher/pocketport-anything/actions/runs/49625463648) · [Download performance.3dsx artifact](https://github.com/Alexispher/pocketport-anything/actions/runs/49625463648/artifacts/16919657716). The artifact has not been executed on hardware or in an emulator; real per-game FPS gains remain unmeasured.
 
