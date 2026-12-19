@@ -1,0 +1,114 @@
+name: Publish PocketPort Anything v0.5.0
+
+on:
+  push:
+    branches: ["release/v0.5.0-publish"]
+    paths: [".github/workflows/publish-v0.5.0.yml"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: pocketport-release-v0.5.0
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'Alexispher/pocketport-anything'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Alexispher/pocketport-anything
+      RELEASE_TAG: v0.5.0
+      SOURCE_SHA: 0f84e36f3a35825897cef9ef9a3d05117810f341
+    steps:
+      - name: Verify source and collect exact CI artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/commits/$SOURCE_SHA" --jq '.sha' | grep -Fx "$SOURCE_SHA"
+          for id in 50185792257 50185792390; do
+            test "$(gh api "repos/$GH_REPO/actions/runs/$id" --jq '.head_sha')" = "$SOURCE_SHA"
+            test "$(gh api "repos/$GH_REPO/actions/runs/$id" --jq '.conclusion')" = success
+          done
+          mkdir release-assets
+          cd release-assets
+          collect() {
+            local id="$1" filename="$2" sha="$3"
+            gh api "repos/$GH_REPO/actions/artifacts/$id/zip" > "$filename"
+            printf '%s  %s\n' "$sha" "$filename" | sha256sum --check
+            unzip -tq "$filename"
+          }
+          collect 17177915430 pocketport-psx-fixture-3dsx.zip ea848758c949aa5272428d17a808f2f01eff25feecd505dd1fee6c157ffa466f
+          collect 17176783266 pocketport-frontier-3dsx.zip a05e6449bec1bd8ebed30e642ee09f42803db20b0d3d00fc566ea1c32c681a08
+          collect 17175749174 pocketport-performance-3dsx.zip f8f3a41f0206fef88ad4ae2f60dca237cc4238380f64a23b070a404071e10a48
+          collect 17176962429 pocketport-azahar-performance-evidence.zip f2651d170c294477913c06d738d873a1f6603b295f762918e410cdb7a04da557
+          collect 17176188058 pocketport-star-catcher-dual-screen-3dsx.zip cdad428fdf9a6fbc158493f3f892f402f270c08e0e2723072cde93d592c289a4
+          sha256sum *.zip > SHA256SUMS.txt
+      - name: Publish the first official release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to overwrite it."
+            exit 1
+          fi
+          if gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" >/dev/null 2>&1; then
+            test "$(gh api "repos/$GH_REPO/git/ref/tags/$RELEASE_TAG" --jq '.object.sha')" = "$SOURCE_SHA"
+          fi
+          cat > release-notes.md <<'NOTES'
+          ## PocketPort Anything v0.5.0 — Universal Frontier
+
+          **First official downloadable release of PocketPort Anything (PPA).** An open-source, AI-assisted engineering framework for researching, adapting, profiling and validating Nintendo 3DS ports and original homebrew. MIT licensed. Experimental toolchain, not a universal game converter or emulator.
+
+          ### Highlights
+
+          - 22 platform research profiles, executable/container inspection and scoped machine-code-to-C99 translation.
+          - Evidence-driven port workflows and integrations for REA, established external recompilers, PSX2CTR and native reconstruction.
+          - Asset conversion, resource residency, texture budgeting, mesh compaction, visibility and performance diagnostics.
+          - Gameplay session telemetry for repeated workloads, memory trends, effect/entity timings and suspend/resume latency.
+          - Native C99 runtime helpers and documented community tool integrations.
+          - Explicit update checks and guarded fast-forward updates for clean official Git checkouts.
+
+          ### Get started
+
+          Download **Source code (zip)** below and extract it, or clone this repository and check out `v0.5.0`. Requires Python 3.10+; Nintendo 3DS builds require devkitPro/devkitARM and relevant SDK libraries.
+
+          ```sh
+          python -m pip install -e . -r requirements-optional.txt
+          python -m pocketport doctor
+          python -m pocketport --help
+          ```
+
+          See the [README](https://github.com/Alexispher/pocketport-anything/blob/v0.5.0/README.md), [agent skill](https://github.com/Alexispher/pocketport-anything/blob/v0.5.0/SKILL.md), and [changelog](https://github.com/Alexispher/pocketport-anything/blob/v0.5.0/CHANGELOG.md).
+
+          ### Downloads
+
+          | Asset | Purpose |
+          | --- | --- |
+          | Source code (zip / tar.gz) | Complete framework, documentation, fixtures and source templates |
+          | pocketport-psx-fixture-3dsx.zip | Original synthetic PS1 translation benchmark |
+          | pocketport-frontier-3dsx.zip | Original multi-ISA benchmark |
+          | pocketport-performance-3dsx.zip | Original native performance helper fixture |
+          | pocketport-star-catcher-dual-screen-3dsx.zip | Original dual-screen demonstration |
+          | pocketport-azahar-performance-evidence.zip | Emulator test logs and screenshot evidence for the performance fixture |
+          | SHA256SUMS.txt | SHA-256 checksums of the attached ZIP archives |
+
+          ### Validation
+
+          This release is pinned to commit `0f84e36f3a35825897cef9ef9a3d05117810f341` (December 17, 2026).
+          - **262/262 host regression tests passed**, including the update guards.
+          - Native devkitARM builds, original multi-ISA checks, FFmpeg and tex3ds smoke tests passed.
+          - The original performance fixture passed the automated Azahar emulator gate.
+          - [Host, native and emulator CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50185792257) and [Skyrim/native demo CI](https://github.com/Alexispher/pocketport-anything/actions/runs/50185792390) completed successfully.
+          - Attached artifact archives are the exact CI outputs; each was checked against its published SHA-256 digest.
+
+          **Scope and limitations:** No arbitrary commercial game compatibility, full ISA/ABI support, universal recompilation or physical console performance is established. The native builds and automated emulator result cover original fixtures, not complete commercial games. Use authorized game files only. No commercial ROMs or game assets are distributed in these release attachments.
+
+          Contributions, reproducible test reports and technical feedback are welcome.
+          NOTES
+          gh release create "$RELEASE_TAG" release-assets/* --target "$SOURCE_SHA" --title "PocketPort Anything v0.5.0 — Universal Frontier" --notes-file release-notes.md --draft
+          test "$(gh release view "$RELEASE_TAG" --json assets --jq '.assets | length')" = 6
+          gh release edit "$RELEASE_TAG" --draft=false --latest
+          gh release view "$RELEASE_TAG" --json url,tagName,isDraft,isPrerelease,assets
