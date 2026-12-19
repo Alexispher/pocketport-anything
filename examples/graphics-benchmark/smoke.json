@@ -1,0 +1,1 @@
+{"name":"ppa-native-graphics","steps":[{"log_contains":{"text":"PPA_GRAPHICS_SUBMITTED","timeout":"20s"}},{"press":"RIGHT","for":"300ms"},{"screenshot":{"screen":"both","output":"graphics.png"}}]}

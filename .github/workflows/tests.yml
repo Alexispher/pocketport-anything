@@ -237,6 +237,20 @@ jobs:
           path: examples/performance-benchmark/performance.3dsx
           if-no-files-found: error
 
+      - name: Cross-compile native textured scene and dual-screen HUD
+        run: |
+          export PATH="$DEVKITARM/bin:$DEVKITPRO/tools/bin:$PATH"
+          make -C examples/graphics-benchmark
+          test "$(head -c 4 examples/graphics-benchmark/graphics.3dsx)" = "3DSX"
+          sha256sum examples/graphics-benchmark/graphics.3dsx
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketport-graphics-3dsx
+          path: |
+            examples/graphics-benchmark/graphics.3dsx
+            examples/graphics-benchmark/smoke.json
+          if-no-files-found: error
+
   emulator:
     needs: native
     runs-on: ubuntu-latest
@@ -278,4 +292,21 @@ jobs:
         with:
           name: pocketport-azahar-function-evidence
           path: function-qa/
+          if-no-files-found: error
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketport-graphics-3dsx
+          path: graphics-qa
+      - name: Run native textured scene and capture both screens
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/graphics-qa:/work" -w /work --entrypoint sh ghcr.io/michvllni/mcp-azahar:0.1.1 -euc '
+            trap "mcp-azahar logs --tail 200 > emulator.log 2>&1 || true; mcp-azahar stop || true" EXIT
+            mcp-azahar launch graphics.3dsx
+            mcp-azahar sequence smoke.json --json > sequence-report.json
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pocketport-azahar-graphics-evidence
+          path: graphics-qa/
           if-no-files-found: error
