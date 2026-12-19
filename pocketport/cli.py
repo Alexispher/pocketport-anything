@@ -60,6 +60,7 @@ from .reconstruction import reconstruct_ds
 from .updater import check_update, update
 from . import function_project as fp
 from .asset_lz4 import encode_asset
+from .mips_relocate import relocate_file as relocate_mips
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -70,6 +71,8 @@ def _project_source(args: argparse.Namespace) -> tuple[Path, dict]:
 
 
 def run(args: argparse.Namespace) -> dict:
+    if args.cmd == "mips-relocate":
+        return relocate_mips(args.input,args.manifest,args.out)
     if args.cmd == "asset-lz4":
         return encode_asset(args.input,args.out)
     if args.cmd == "lift-function":
@@ -349,6 +352,10 @@ def run(args: argparse.Namespace) -> dict:
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="pocketport", description="Evidence-first Nintendo 3DS porting framework")
     commands = p.add_subparsers(dest="cmd", required=True)
+    reloc=commands.add_parser("mips-relocate",help="Relocate an explicit MIPS32 overlay with resolved symbols")
+    reloc.add_argument("input")
+    reloc.add_argument("manifest")
+    reloc.add_argument("--out",required=True)
     lz4=commands.add_parser("asset-lz4",help="Encode a resource for the native bounded LZ4 streaming cache")
     lz4.add_argument("input")
     lz4.add_argument("--out",required=True)

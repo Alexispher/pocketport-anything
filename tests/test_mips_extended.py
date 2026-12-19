@@ -70,3 +70,16 @@ class MipsExtended(unittest.TestCase):
         s,ram=self.run_code(code,(0x8000,),ram_data=struct.pack(">ff",2.,3.))
         self.assertEqual(s.fcc,1)
         self.assertEqual(struct.unpack_from(">f",ram,8)[0],6.)
+
+    def test_overlay_relocation_jump_and_sign_carry(self):
+        from pocketport.mips_relocate import relocate
+        for endian in ("big","little"):
+            order=">" if endian=="big" else "<"
+            code=struct.pack(order+"4I",0x3c020000,0x24420000,0x08000000,0)
+            records=[{"kind":"HI16_LO16","offset":0,"lo_offset":4,"value":0x1234ffff},
+                     {"kind":"R_MIPS_26","offset":8,"value":0x10000020},
+                     {"kind":"R_MIPS_32","offset":12,"value":0xdeadbeef}]
+            self.assertEqual(struct.unpack(order+"4I",relocate(code,0x10000000,endian,records)),
+                             (0x3c021235,0x2442ffff,0x08000008,0xdeadbeef))
+            with self.assertRaises(ValueError):relocate(code,0x20000000,endian,records)
+            with self.assertRaises(ValueError):relocate(code,0x10000000,endian,records+records[:1])
